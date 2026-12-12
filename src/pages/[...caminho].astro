@@ -1,0 +1,34 @@
+---
+/*
+ * Gera todas as páginas do mapa do site que usam um MODELO
+ * (campo "modelo" em src/config/navegacao.js). Páginas com conteúdo próprio
+ * têm arquivo em src/pages/.
+ */
+import Secao from "../layouts/Secao.astro";
+import Pessoas from "../modelos/Pessoas.astro";
+import Catalogo from "../modelos/Catalogo.astro";
+import Laboratorios from "../modelos/Laboratorios.astro";
+import EmConstrucao from "../modelos/EmConstrucao.astro";
+import { paginas, navegacao } from "../config/navegacao.js";
+import { href } from "../scripts/caminhos.js";
+
+const modelos = { pessoas: Pessoas, catalogo: Catalogo, laboratorios: Laboratorios, emConstrucao: EmConstrucao };
+
+export function getStaticPaths() {
+  const comModelo = paginas.filter((p) => p.modelo).map((p) => ({
+    params: { caminho: p.caminho.replace(/\/$/, "") },
+    props: { pagina: p }
+  }));
+  // /departamento/, /ensino/… levam à primeira subpágina do grupo.
+  const grupos = navegacao.filter((g) => g.filhos?.length).map((g) => ({
+    params: { caminho: g.caminho.replace(/\/$/, "") },
+    props: { destino: g.filhos[0].caminho }
+  }));
+  return [...comModelo, ...grupos];
+}
+const { pagina, destino } = Astro.props;
+const Modelo = pagina && modelos[pagina.modelo];
+---
+{destino
+  ? <html lang="pt-BR"><head><meta charset="utf-8" /><meta http-equiv="refresh" content={`0;url=${href(destino)}`} /><title>Redirecionando…</title></head><body><a href={href(destino)}>Continuar</a></body></html>
+  : <Secao caminho={pagina.caminho}><Modelo {...pagina.props} /></Secao>}

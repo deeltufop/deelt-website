@@ -1,0 +1,10 @@
+---
+import Base from "../layouts/Base.astro";
+import { href } from "../scripts/caminhos.js";
+---
+<Base titulo="Página não encontrada">
+  <div class="container secao texto-corrido">
+    <h1>Página não encontrada</h1>
+    <p>O endereço pode ter mudado. <a href={href()}>Voltar ao início</a>.</p>
+  </div>
+</Base>

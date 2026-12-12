@@ -1,0 +1,17 @@
+---
+import Secao from "../layouts/Secao.astro";
+import ListaPlanilha from "../components/ListaPlanilha.astro";
+import { site } from "../config/site.js";
+---
+<Secao caminho="contatos/" descricao="Secretaria, chefia e localização do departamento.">
+  <div class="grade-contato">
+    <section class="card-topico">
+      <h2>Secretaria do {site.sigla}</h2>
+      <p>{Object.values(site.contato).map((c) => <><span class:list={{ "valor-pendente": c.wip }}>{c.texto}</span><br /></>)}</p>
+      <address>{site.instituto}<br />{site.endereco.linhas.map((l) => <>{l}<br /></>)}<span class:list={{ "valor-pendente": site.endereco.sala.wip }}>{site.endereco.sala.texto}</span></address>
+    </section>
+    <iframe class="mapa" title="Mapa do ICEA" src={site.endereco.mapaEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+  <h2 class="subtitulo">Chefia do departamento</h2>
+  <ListaPlanilha tipo="integrantes" filtros={{ orgao: "Chefia DEELT" }} vazio="Chefia não cadastrada." />
+</Secao>

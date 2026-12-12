@@ -1,0 +1,25 @@
+---
+/* Modelo: laboratórios (conteúdo estático de src/data/laboratorios.js). */
+import { laboratorios } from "../data/laboratorios.js";
+import circuito from "../assets/images/circuito.svg";
+interface Props { tipo: string; titulo: string }
+const { tipo, titulo } = Astro.props;
+const lista = laboratorios.filter((l) => l.tipo === tipo);
+---
+<h2 class="subtitulo">{titulo}</h2>
+<div class="grade-laboratorios">
+  {lista.map((l, i) => (
+    <article class="card-laboratorio">
+      <img src={l.foto || circuito.src} alt={l.foto ? `Foto do ${l.nome}` : ""} loading="lazy" />
+      <div>
+        <h3>{i + 1}. {l.nome}</h3>
+        <dl>
+          <div><dt>Local</dt><dd>Sala {l.sala}</dd></div>
+          {l.coordenador && <div><dt>Coordenador</dt><dd>{l.coordenador}</dd></div>}
+          {l.tecnico && <div><dt>Técnico</dt><dd>{l.tecnico}</dd></div>}
+        </dl>
+        {l.tour360 && <a class="link-seta" href={l.tour360}>Visita 360° ↗</a>}
+      </div>
+    </article>
+  ))}
+</div>

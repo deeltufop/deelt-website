@@ -1,0 +1,64 @@
+---
+/*
+ * TODAS as páginas de TODOS os colegiados saem deste arquivo,
+ * a partir de src/config/colegiados.js. Nada é copiado por colegiado.
+ */
+import Secao from "../../../layouts/Secao.astro";
+import ListaPlanilha from "../../../components/ListaPlanilha.astro";
+import CalendarioReunioes from "../../../components/CalendarioReunioes.astro";
+import { colegiados, secoesColegiado } from "../../../config/colegiados.js";
+
+export function getStaticPaths() {
+  return colegiados.flatMap((c) => secoesColegiado.map((s) => ({
+    params: { colegiado: c.slug, secao: s.caminho.replace(/\/$/, "") || undefined },
+    props: { c, s }
+  })));
+}
+const { c, s } = Astro.props;
+const caminho = `colegiados/${c.slug}/${s.caminho}`;
+---
+<Secao caminho={caminho} titulo={s.id === "noticias" ? c.nome : `${s.rotulo} · ${c.sigla}`}
+       descricao={s.id === "noticias" ? c.descricao : undefined}>
+
+  {s.id === "noticias" && <>
+    <h2 class="subtitulo">Notícias do {c.sigla}</h2>
+    <ListaPlanilha tipo="noticias" filtros={{ origem: c.sigla }} vazio="Nenhuma notícia do colegiado por enquanto." />
+  </>}
+
+  {s.id === "documentos" && <>
+    <nav class="atalhos-ancora" aria-label="Categorias">
+      {c.categoriasDocumentos.map((cat) => <a href={`#${cat.id}`}>{cat.rotulo}</a>)}
+    </nav>
+    {c.categoriasDocumentos.map((cat) => (
+      <details class="sanfona" id={cat.id}>
+        <summary>{cat.rotulo}{cat.codigo && <span class="sanfona-codigo">{cat.codigo}</span>}</summary>
+        <div class="sanfona-corpo">
+          {cat.wip && <p class="nota-wip">Em construção: {cat.wip}</p>}
+          <p>{cat.orientacao}</p>
+          <h3>Documentos</h3>
+          <ListaPlanilha tipo="documentos" filtros={{ origem: c.sigla, categoria: cat.rotulo }} vazio="Nenhum documento nesta categoria." />
+        </div>
+      </details>
+    ))}
+    <script>
+      // Abre a categoria indicada no endereço (#tcc, #estagio…), vinda dos atalhos do Início.
+      const abrir = () => { const el = document.getElementById(location.hash.slice(1)); if (el instanceof HTMLDetailsElement) el.open = true; };
+      abrir(); addEventListener("hashchange", abrir);
+    </script>
+  </>}
+
+  {s.id === "integrantes" && c.orgaosIntegrantes.map((o) => <>
+    <h2 class="subtitulo">{o.titulo}</h2>
+    <ListaPlanilha tipo="integrantes" filtros={{ orgao: o.orgao }} vazio="Nenhum integrante cadastrado." />
+  </>)}
+
+  {s.id === "reunioes" && <>
+    <p class="texto-apoio">O calendário de reuniões ordinárias é aprovado a cada semestre e pode sofrer alterações.</p>
+    <CalendarioReunioes orgao={c.sigla} />
+  </>}
+
+  {s.id === "formularios" && <>
+    <p class="texto-apoio">Todos os formulários do {c.sigla}. Eles também aparecem, por categoria, em Documentos.</p>
+    <ListaPlanilha tipo="documentos" filtros={{ origem: c.sigla, tipo: "Formulário" }} vazio="Nenhum formulário publicado." />
+  </>}
+</Secao>

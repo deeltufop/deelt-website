@@ -1,0 +1,124 @@
+---
+/*
+ * Estrutura comum a TODAS as páginas: barra UFOP, banner, menu principal e rodapé.
+ * Menu e rodapé são gerados de src/config/navegacao.js e src/config/site.js.
+ */
+import { site } from "../config/site.js";
+import { navegacao, destinoDoGrupo } from "../config/navegacao.js";
+import { href } from "../scripts/caminhos.js";
+import logo from "../assets/images/logoDeelt.svg";
+import "../styles/global.css";
+
+interface Props {
+  titulo: string;
+  descricao?: string;
+  grupo?: string;
+}
+const { titulo, descricao = site.descricao, grupo = "inicio" } = Astro.props;
+const tituloCompleto = grupo === "inicio" ? `${site.sigla} · ${site.nome} · UFOP` : `${titulo} · ${site.sigla} · UFOP`;
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1b1b20" />
+    <meta name="description" content={descricao} />
+    <link rel="icon" type="image/svg+xml" href={logo.src} />
+    <title>{tituloCompleto}</title>
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+    <header class="topo">
+      <div class="faixa-ufop">
+        <div class="container faixa-ufop-linha">
+          <a href="https://ufop.br/">{site.universidade}</a>
+          <nav aria-label="Acessos institucionais">
+            {site.linksTopo.map((l) => l.href
+              ? <a href={l.href}>{l.rotulo}</a>
+              : <span class="link-pendente" title="Link a definir">{l.rotulo}</span>)}
+          </nav>
+        </div>
+      </div>
+
+      <div class="banner">
+        <div class="container banner-linha">
+          <a class="marca" href={href()}>
+            <img class="marca-logo" src={logo.src} width="88" height="88" alt="" />
+            <span class="marca-texto">
+              <span class="marca-sigla">{site.sigla}</span>
+              <strong>{site.nome}</strong>
+              <small>ICEA · UFOP · {site.campus}</small>
+            </span>
+          </a>
+          <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal">
+            <span aria-hidden="true">☰</span> Menu
+          </button>
+        </div>
+      </div>
+
+      <nav class="menu" id="menu-principal" aria-label="Navegação principal">
+        <ul class="container menu-lista">
+          {navegacao.map((g) => (
+            <li class:list={["menu-item", { "tem-sub": g.filhos }]}>
+              <a href={href(destinoDoGrupo(g))} aria-current={g.id === grupo ? "page" : undefined}>{g.rotulo}</a>
+              {g.filhos && (
+                <ul class="submenu">
+                  {g.filhos.map((f) => <li><a href={href(f.caminho)}>{f.rotulo}</a></li>)}
+                </ul>
+              )}
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+
+    <main id="conteudo" tabindex="-1"><slot /></main>
+
+    <footer class="rodape">
+      <div class="container rodape-grade">
+        <section>
+          <h2>Localização</h2>
+          <address>
+            {site.instituto}<br />
+            {site.endereco.linhas.map((l) => <>{l}<br /></>)}
+            <span class:list={{ "valor-pendente": site.endereco.sala.wip }}>{site.endereco.sala.texto}</span>
+          </address>
+          <a class="link-seta" href={site.endereco.mapaLink}>Ver no mapa ↗</a>
+        </section>
+        <section>
+          <h2>Contato</h2>
+          <p>
+            {Object.values(site.contato).map((c) => <><span class:list={{ "valor-pendente": c.wip }}>{c.texto}</span><br /></>)}
+          </p>
+          <a class="link-seta" href={href("contatos/")}>Todos os contatos →</a>
+        </section>
+        <section>
+          <h2>Links úteis</h2>
+          <ul>{site.linksUteis.map((l) => <li><a href={l.href}>{l.rotulo}</a></li>)}</ul>
+        </section>
+        <section>
+          <h2>Sugestões e atualizações</h2>
+          <p>{site.sugestoes.texto}</p>
+          {site.sugestoes.href
+            ? <a class="botao-contorno" href={site.sugestoes.href}>Formulário</a>
+            : <span class="botao-contorno valor-pendente">Formulário (a definir)</span>}
+        </section>
+      </div>
+      <div class="rodape-base">
+        <div class="container">{site.sigla} · {site.instituto} · {site.universidade}</div>
+      </div>
+    </footer>
+
+    <script>
+      const botao = document.querySelector<HTMLButtonElement>(".menu-botao");
+      const menu = document.querySelector<HTMLElement>("#menu-principal");
+      botao?.addEventListener("click", () => {
+        const aberto = botao.getAttribute("aria-expanded") === "true";
+        botao.setAttribute("aria-expanded", String(!aberto));
+        menu?.classList.toggle("aberto", !aberto);
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+---
+import SectionLayout from "./SectionLayout.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  section: string;
+}
+
+const { title, description, section } = Astro.props;
+---
+<SectionLayout title={title} description={description} group="colegiado" section={section}><slot /></SectionLayout>

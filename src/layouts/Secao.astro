@@ -1,0 +1,64 @@
+---
+/*
+ * Páginas internas: breadcrumb + menu lateral + (abas, nos colegiados) + título.
+ * Tudo derivado do mapa do site a partir do "caminho" da página.
+ */
+import Base from "./Base.astro";
+import EmConstrucao from "../components/EmConstrucao.astro";
+import { localizar } from "../config/navegacao.js";
+import { href } from "../scripts/caminhos.js";
+
+interface Props {
+  caminho: string;
+  titulo?: string;
+  descricao?: string;
+  wip?: string;
+}
+const { caminho } = Astro.props;
+const { grupo, pagina, aba } = localizar(caminho);
+const titulo = Astro.props.titulo ?? (aba ? `${pagina.rotulo} · ${aba.rotulo}` : pagina.rotulo);
+const wip = Astro.props.wip ?? pagina.wip;
+const migalhas = [
+  { rotulo: "Início", caminho: "" },
+  ...(grupo !== pagina ? [{ rotulo: grupo.rotulo, caminho: grupo.filhos?.[0]?.caminho ?? grupo.caminho }] : []),
+  { rotulo: pagina.rotulo, caminho: pagina.caminho },
+  ...(aba && aba.caminho !== pagina.caminho ? [{ rotulo: aba.rotulo, caminho: aba.caminho }] : [])
+];
+const lateral = grupo.filhos ?? [];
+---
+<Base titulo={titulo} descricao={Astro.props.descricao} grupo={grupo.id}>
+  <div class="container secao">
+    <nav class="migalhas" aria-label="Você está em">
+      {migalhas.map((m, i) => i < migalhas.length - 1
+        ? <><a href={href(m.caminho)}>{m.rotulo}</a><span aria-hidden="true">›</span></>
+        : <span aria-current="page">{m.rotulo}</span>)}
+    </nav>
+
+    <div class:list={["secao-grade", { "sem-lateral": lateral.length === 0 }]}>
+      {lateral.length > 0 && (
+        <aside class="lateral">
+          <details class="lateral-caixa" open>
+            <summary>{grupo.rotulo}</summary>
+            <nav aria-label={`Menu: ${grupo.rotulo}`}>
+              {lateral.map((p) => <a href={href(p.caminho)} aria-current={p === pagina ? "page" : undefined}>{p.rotulo}</a>)}
+            </nav>
+          </details>
+        </aside>
+      )}
+
+      <div class="secao-conteudo">
+        {pagina.abas && (
+          <nav class="abas" aria-label={`Seções: ${pagina.rotulo}`}>
+            {pagina.abas.map((a) => <a href={href(a.caminho)} aria-current={a === aba ? "page" : undefined}>{a.rotulo}</a>)}
+          </nav>
+        )}
+        <header class="secao-titulo">
+          <h1>{titulo}</h1>
+          {Astro.props.descricao && <p>{Astro.props.descricao}</p>}
+        </header>
+        {wip && <EmConstrucao>{wip}</EmConstrucao>}
+        <slot />
+      </div>
+    </div>
+  </div>
+</Base>

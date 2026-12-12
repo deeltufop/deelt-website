@@ -1,0 +1,23 @@
+---
+/*
+ * Contêiner de uma lista que vem da planilha. O conteúdo é montado no
+ * navegador por src/scripts/listas.js (sem rebuild quando a planilha muda).
+ *
+ *   tipo:    noticias | eventos | pessoas | integrantes | documentos | catalogo
+ *   filtros: colunas e valores exigidos, ex.: { origem: "COEE" }
+ */
+interface Props {
+  tipo: "noticias" | "eventos" | "pessoas" | "integrantes" | "documentos" | "catalogo";
+  filtros?: Record<string, string | string[]>;
+  limite?: number;
+  vazio?: string;
+}
+const { tipo, filtros = {}, limite, vazio } = Astro.props;
+---
+<div class="lista-planilha" data-lista={tipo} data-filtros={JSON.stringify(filtros)} data-limite={limite} data-vazio={vazio} aria-busy="true" aria-live="polite">
+  <p class="lista-carregando">Carregando…</p>
+  <noscript><p class="lista-vazia">Ative o JavaScript para ver esta lista.</p></noscript>
+</div>
+<script>
+  import "../scripts/listas.js";
+</script>

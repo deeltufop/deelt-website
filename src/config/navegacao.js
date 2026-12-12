@@ -1,0 +1,108 @@
+/*
+ * Mapa do site — FONTE ÚNICA (equivale à aba "mapa-site" do plano).
+ * Daqui saem: menu do topo, submenus, menu lateral, breadcrumb, menu do celular
+ * e as páginas geradas por modelo (src/pages/[...caminho].astro).
+ *
+ * Campos de cada página:
+ *   id, rotulo, caminho (relativo à raiz, com "/" no fim)
+ *   modelo   → página gerada a partir de um modelo (src/modelos/). Sem modelo = arquivo próprio em src/pages/.
+ *   props    → parâmetros do modelo (ex.: filtro da planilha)
+ *   fonte    → "estatico" | "planilha" | "drive"  (legenda do plano)
+ *   wip      → texto curto do que falta decidir (mostra a faixa "Em construção")
+ */
+import { colegiados, secoesColegiado } from "./colegiados.js";
+
+export const navegacao = [
+  { id: "inicio", rotulo: "Início", caminho: "" },
+  {
+    id: "departamento", rotulo: "Departamento", caminho: "departamento/",
+    filhos: [
+      { id: "historia", rotulo: "História", caminho: "departamento/historia/", fonte: "estatico", wip: "Texto da história do departamento a escrever." },
+      { id: "tecnicos", rotulo: "Técnicos", caminho: "departamento/tecnicos/", fonte: "planilha",
+        modelo: "pessoas", props: { vinculo: "Técnico", titulo: "Equipe técnica e administrativa" } },
+      { id: "docentes", rotulo: "Docentes", caminho: "departamento/docentes/", fonte: "planilha",
+        modelo: "pessoas", props: { vinculo: "Docente", titulo: "Docentes" } },
+      { id: "infraestrutura", rotulo: "Infraestrutura", caminho: "departamento/infraestrutura/", fonte: "estatico",
+        modelo: "laboratorios", props: { tipo: "ensino", titulo: "Laboratórios de ensino" },
+        wip: "Lista de laboratórios, fotos, coordenadores e a hospedagem da foto 360° a definir." }
+    ]
+  },
+  {
+    id: "ensino", rotulo: "Ensino", caminho: "ensino/",
+    filhos: [
+      { id: "graduacao", rotulo: "Graduação", caminho: "ensino/graduacao/", fonte: "estatico" },
+      { id: "pos-graduacao", rotulo: "Pós-graduação", caminho: "ensino/pos-graduacao/", fonte: "estatico",
+        modelo: "emConstrucao", wip: "Conteúdo da pós-graduação não foi discutido." }
+    ]
+  },
+  {
+    id: "pesquisa", rotulo: "Pesquisa", caminho: "pesquisa/",
+    filhos: [
+      { id: "iniciacao-cientifica", rotulo: "Iniciação científica", caminho: "pesquisa/iniciacao-cientifica/", fonte: "planilha",
+        modelo: "catalogo", props: { secao: "Iniciação científica" }, wip: "Campos da planilha (aba catalogo) ainda são uma proposta." },
+      { id: "grupos", rotulo: "Grupos de pesquisa", caminho: "pesquisa/grupos/", fonte: "planilha",
+        modelo: "catalogo", props: { secao: "Grupo de pesquisa" }, wip: "Campos da planilha (aba catalogo) ainda são uma proposta." },
+      { id: "publicacoes", rotulo: "Publicações", caminho: "pesquisa/publicacoes/", fonte: "planilha",
+        modelo: "catalogo", props: { secao: "Publicação" }, wip: "Campos da planilha (aba catalogo) ainda são uma proposta." },
+      { id: "laboratorios", rotulo: "Laboratórios", caminho: "pesquisa/laboratorios/", fonte: "estatico",
+        modelo: "laboratorios", props: { tipo: "pesquisa", titulo: "Laboratórios de pesquisa" },
+        wip: "Lista de laboratórios de pesquisa a definir." }
+    ]
+  },
+  {
+    id: "extensao", rotulo: "Extensão", caminho: "extensao/",
+    filhos: [
+      { id: "editais", rotulo: "Editais", caminho: "extensao/editais/", fonte: "planilha",
+        modelo: "catalogo", props: { secao: "Edital" }, wip: "Campos da planilha (aba catalogo) ainda são uma proposta." },
+      { id: "projetos", rotulo: "Projetos", caminho: "extensao/projetos/", fonte: "planilha",
+        modelo: "catalogo", props: { secao: "Projeto de extensão" }, wip: "Campos da planilha (aba catalogo) ainda são uma proposta." },
+      { id: "links", rotulo: "Links", caminho: "extensao/links/", fonte: "planilha",
+        modelo: "catalogo", props: { secao: "Link de extensão" }, wip: "Campos da planilha (aba catalogo) ainda são uma proposta." }
+    ]
+  },
+  {
+    id: "colegiados", rotulo: "Colegiados", caminho: "colegiados/",
+    // Gerado a partir de config/colegiados.js — não editar aqui.
+    filhos: colegiados.map((c) => ({
+      id: c.slug, rotulo: c.sigla, caminho: `colegiados/${c.slug}/`, fonte: "planilha",
+      abas: secoesColegiado.map((s) => ({ id: s.id, rotulo: s.rotulo, caminho: `colegiados/${c.slug}/${s.caminho}` }))
+    }))
+  },
+  {
+    id: "comunicacao", rotulo: "Comunicação", caminho: "comunicacao/",
+    filhos: [
+      { id: "noticias", rotulo: "Notícias", caminho: "comunicacao/noticias/", fonte: "planilha" },
+      { id: "eventos", rotulo: "Eventos", caminho: "comunicacao/eventos/", fonte: "planilha" }
+    ]
+  },
+  { id: "contatos", rotulo: "Contatos", caminho: "contatos/", fonte: "estatico" }
+];
+
+/** Todas as páginas em lista plana, com o grupo (item do menu do topo) de cada uma. */
+export const paginas = navegacao.flatMap((grupo) =>
+  grupo.filhos ? grupo.filhos.map((pagina) => ({ ...pagina, grupo })) : [{ ...grupo, grupo }]
+);
+
+/** Seções da aba "catalogo" da planilha (lista suspensa), derivadas do menu. */
+export const secoesCatalogo = paginas.filter((p) => p.modelo === "catalogo").map((p) => p.props.secao);
+
+/** Endereço do item do topo: a primeira subpágina, quando houver. */
+export const destinoDoGrupo = (grupo) => (grupo.filhos?.[0]?.caminho ?? grupo.caminho);
+
+export const buscarGrupo = (id) => navegacao.find((g) => g.id === id);
+
+/**
+ * Localiza uma página pelo caminho. Devolve { grupo, pagina, aba }.
+ * "aba" só existe nas subpáginas dos colegiados (Notícias, Documentos…).
+ */
+export function localizar(caminho) {
+  for (const grupo of navegacao) {
+    if (!grupo.filhos && grupo.caminho === caminho) return { grupo, pagina: grupo };
+    for (const pagina of grupo.filhos ?? []) {
+      if (pagina.caminho === caminho) return { grupo, pagina, aba: pagina.abas?.[0] };
+      const aba = pagina.abas?.find((a) => a.caminho === caminho);
+      if (aba) return { grupo, pagina, aba };
+    }
+  }
+  throw new Error(`Página fora do mapa do site (src/config/navegacao.js): "${caminho}"`);
+}

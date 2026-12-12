@@ -1,0 +1,7 @@
+publicar,origem,tipo,categoria,titulo,descricao,link,acesso,data
+sim,COEE,Norma,TCC,Regulamento de TCC (exemplo),,https://example.org/,Público,01/08/2025
+sim,COEE,Formulário,TCC,Formulário de proposta de TCC (exemplo),,https://example.org/,Público,01/08/2025
+sim,COEE,Formulário,Estágio,Plano de atividades de estágio (exemplo),,https://example.org/,Público,01/08/2025
+sim,COEE,Formulário,Atividades extracurriculares,Requerimento de atividades complementares (exemplo),,https://example.org/,Requer conta UFOP,01/08/2025
+sim,COEE,Resolução,Extensão,Resolução de curricularização da extensão (exemplo),,https://example.org/,Público,01/08/2025
+sim,COEE,Formulário,Aproveitamento de estudos,Formulário de aproveitamento de estudos (exemplo),,https://example.org/,Requer conta UFOP,01/08/2025

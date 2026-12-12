@@ -1,0 +1,11 @@
+---
+import ColegiadoLayout from "../layouts/ColegiadoLayout.astro";
+import DocumentList from "../components/DocumentList.astro";
+import data from "../data/site.js";
+---
+<ColegiadoLayout title="Resoluções" section="documentos" description="Consulte as resoluções relacionadas às atividades do Colegiado.">
+  <section class="content-section" id="documentos" aria-label="Documentos do Colegiado">
+    <p>Os documentos abaixo são exemplos e ainda não possuem endereços oficiais.</p>
+    <DocumentList documents={data.colegiadoDocuments.filter((document) => document.title === "Resoluções do curso")} />
+  </section>
+</ColegiadoLayout>

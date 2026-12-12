@@ -1,0 +1,8 @@
+---
+/* Modelo: pessoas de um vínculo (Docentes, Técnicos). Fonte: aba "pessoas". */
+import ListaPlanilha from "../components/ListaPlanilha.astro";
+interface Props { vinculo: string; titulo: string }
+const { vinculo, titulo } = Astro.props;
+---
+<h2 class="subtitulo">{titulo}</h2>
+<ListaPlanilha tipo="pessoas" filtros={{ vinculo }} vazio="Nenhuma pessoa cadastrada." />

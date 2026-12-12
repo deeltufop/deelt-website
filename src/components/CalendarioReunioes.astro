@@ -1,0 +1,79 @@
+---
+/* Calendário de reuniões de um órgão (aba "reunioes" da planilha), montado no navegador. */
+interface Props { orgao: string }
+const { orgao } = Astro.props;
+---
+<div class="calendario" data-calendario={orgao} aria-busy="true">
+  <div class="calendario-painel">
+    <div class="calendario-cabecalho">
+      <h2 class="calendario-mes" aria-live="polite">Carregando…</h2>
+      <div class="calendario-controles">
+        <button type="button" data-passo="-1" aria-label="Mês anterior">←</button>
+        <button type="button" data-passo="1" aria-label="Próximo mês">→</button>
+      </div>
+    </div>
+    <div class="calendario-semana" aria-hidden="true">{["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"].map((d) => <span>{d}</span>)}</div>
+    <div class="calendario-dias"></div>
+    <p class="calendario-legenda"><span class="ponto" aria-hidden="true"></span> Dia com reunião</p>
+  </div>
+  <div class="calendario-lista">
+    <h2>Reuniões do mês</h2>
+    <div class="calendario-itens"></div>
+  </div>
+</div>
+<script>
+  import { carregarAba } from "../scripts/planilha.js";
+  import { esc, dataLonga, partesData, hojeIso } from "../scripts/formatos.js";
+
+  document.querySelectorAll<HTMLElement>("[data-calendario]").forEach(async (raiz) => {
+    const orgao = raiz.dataset.calendario;
+    const titulo = raiz.querySelector<HTMLElement>(".calendario-mes")!;
+    const dias = raiz.querySelector<HTMLElement>(".calendario-dias")!;
+    const itens = raiz.querySelector<HTMLElement>(".calendario-itens")!;
+    let reunioes: Record<string, string>[] = [];
+    try {
+      reunioes = (await carregarAba("reunioes")).filter((r) => r.orgao === orgao).sort((a, b) => a.data.localeCompare(b.data));
+    } catch {
+      itens.innerHTML = '<p class="lista-vazia lista-erro">Não foi possível carregar as reuniões.</p>';
+    }
+    // Começa no mês da próxima reunião (ou no mês atual).
+    const proxima = reunioes.find((r) => r.data >= hojeIso());
+    let [ano, mes] = (proxima?.data ?? hojeIso()).split("-").map(Number);
+
+    const desenhar = () => {
+      const chave = `${ano}-${String(mes).padStart(2, "0")}`;
+      const primeiro = new Date(Date.UTC(ano, mes - 1, 1));
+      const total = new Date(Date.UTC(ano, mes, 0)).getUTCDate();
+      titulo.textContent = new Intl.DateTimeFormat("pt-BR", { month: "long", year: "numeric", timeZone: "UTC" }).format(primeiro);
+      const doMes = reunioes.filter((r) => r.data.startsWith(chave));
+      let html = "<span></span>".repeat(primeiro.getUTCDay());
+      for (let d = 1; d <= total; d++) {
+        const iso = `${chave}-${String(d).padStart(2, "0")}`;
+        const r = doMes.find((x) => x.data === iso);
+        html += r
+          ? `<a class="dia com-reuniao" href="#reuniao-${iso}" aria-label="${dataLonga(iso)}: ${esc(r.titulo)}">${d}<span class="ponto"></span></a>`
+          : `<span class="dia${iso === hojeIso() ? " hoje" : ""}">${d}</span>`;
+      }
+      dias.innerHTML = html;
+      itens.innerHTML = doMes.length ? doMes.map((r) => {
+        const p = partesData(r.data);
+        return `<article class="reuniao" id="reuniao-${r.data}">
+          <div class="data-bloco"><strong>${p.dia}</strong><span>${p.mes}</span></div>
+          <div><h3>${esc(r.titulo)}</h3>
+            <p class="card-meta">${dataLonga(r.data)}${r.hora ? ` · ${esc(r.hora)}` : ""}${r.local ? ` · ${esc(r.local)}` : ""}</p>
+            <p class="reuniao-links">${r.pauta ? `<a href="${esc(r.pauta)}">Pauta ↗</a>` : ""}${r.ata ? `<a href="${esc(r.ata)}">Ata ↗</a>` : '<span class="card-meta">Ata ainda não publicada</span>'}</p>
+          </div></article>`;
+      }).join("") : '<p class="lista-vazia">Nenhuma reunião neste mês.</p>';
+    };
+
+    raiz.addEventListener("click", (ev) => {
+      const b = (ev.target as Element).closest<HTMLButtonElement>("[data-passo]");
+      if (!b) return;
+      const d = new Date(Date.UTC(ano, mes - 1 + Number(b.dataset.passo), 1));
+      ano = d.getUTCFullYear(); mes = d.getUTCMonth() + 1;
+      desenhar();
+    });
+    desenhar();
+    raiz.removeAttribute("aria-busy");
+  });
+</script>

@@ -1,0 +1,55 @@
+# Site do DEELT — UFOP / ICEA
+
+Site do Departamento de Engenharia Elétrica (DEELT) do ICEA/UFOP, em João Monlevade. O antigo site do COEE foi incorporado: o colegiado agora é a seção *Colegiados › COEE*.
+
+O plano completo (decisões, mapa do site, planilha e pendências) está em **[plan/plan.md](./plan/plan.md)**. Os wireframes estão em `plan/site DEELT.drawio`.
+
+## Rodar localmente
+
+```sh
+npm install
+npm run dev          # abre em http://localhost:4321/deelt-website/
+npm run build        # gera dist/
+npm run preview      # serve o dist/
+```
+
+No Windows com fnm: `fnm env --shell powershell | Out-String | Invoke-Expression` antes do `npm run dev`.
+
+## Onde mexer
+
+| Quero mudar… | Arquivo |
+|---|---|
+| Menu, páginas, o que é estático ou planilha | `src/config/navegacao.js` |
+| Endereço, contatos, links do topo/rodapé, acesso rápido, destaque | `src/config/site.js` |
+| Colegiados (criar um novo, categorias de documentos) | `src/config/colegiados.js` |
+| Colunas da planilha | `src/config/planilha.js` → depois `npm run planilha` |
+| Ligar a planilha do Google | `googleSheetId` em `src/config/planilha.js` |
+| Cores e visual | `src/styles/global.css` |
+| Cards das listas (notícia, pessoa, documento…) | `src/scripts/listas.js` |
+
+## Planilha
+
+- `planilha/base-deelt.xlsx`: planilha para subir no Google Planilhas.
+- `npm run planilha`: gera de novo o .xlsx e os CSV de exemplo (`public/dados/`) a partir do esquema. **Sobrescreve o .xlsx.**
+- `npm run planilha:csv`: atualiza os CSV de `public/dados/` com o que foi preenchido no .xlsx, para testar localmente.
+
+Enquanto `googleSheetId` estiver vazio, o site mostra os dados de exemplo de `public/dados/`.
+
+## Pastas
+
+```
+plan/        plano (plan.md) e wireframes (.drawio)
+planilha/    planilha .xlsx e linhas de exemplo
+scripts/     geração da planilha e dos CSV
+public/dados CSV de exemplo (mesmas colunas da planilha)
+src/config/  fontes únicas: site, navegação, colegiados, planilha
+src/layouts/ Base (topo/rodapé) e Secao (páginas internas)
+src/components/, src/modelos/  blocos e modelos de página reutilizáveis
+src/pages/   páginas com conteúdo próprio + rotas geradas
+src/scripts/ leitura da planilha, listas, Google Docs
+old/         arquivos que não são mais usados (site antigo do COEE, capturas). Pode ser apagada depois de conferida.
+```
+
+## Publicação
+
+GitHub Pages via `.github/workflows/deploy.yml` (push na `main`). Ajuste `site` e `base` em `astro.config.mjs` quando o endereço definitivo for escolhido.

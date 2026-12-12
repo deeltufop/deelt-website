@@ -1,0 +1,27 @@
+---
+/* Bloco único de acesso rápido (itens em src/config/site.js → acessoRapido). */
+import { site } from "../config/site.js";
+import { href } from "../scripts/caminhos.js";
+
+const icones: Record<string, string> = {
+  tcc: "M3 9l9-5 9 5-9 5-9-5zm4 3v4c3 2 7 2 10 0v-4",
+  estagio: "M4 8h16v11H4zM9 8V5h6v3",
+  atividades: "M5 4h14v16H5zM8 9h8M8 13h8M8 17h5",
+  matriz: "M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z",
+  formularios: "M6 3h9l4 4v14H6zM9 12h7M9 16h7",
+  manual: "M5 4h10a3 3 0 013 3v13H8a3 3 0 01-3-3zM5 17a3 3 0 013-3h10",
+  bolsas: "M12 3v18M7 7h7a3 3 0 010 6H9a3 3 0 000 6h8",
+  moodle: "M3 5h18v11H3zM8 20h8M12 16v4",
+  portal: "M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-4 4-6 8-6s7 2 8 6"
+};
+---
+<ul class="acesso-rapido">
+  {site.acessoRapido.map((a) => {
+    const destino = a.interno ? href(a.interno) : a.href;
+    const conteudo = <>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icones[a.icone]} /></svg>
+      <span><strong>{a.rotulo}</strong><small>{a.wip && !destino ? "Link a definir" : a.descricao}</small></span>
+    </>;
+    return <li>{destino ? <a href={destino}>{conteudo}</a> : <span class="valor-pendente">{conteudo}</span>}</li>;
+  })}
+</ul>

@@ -1,0 +1,7 @@
+id,nome,vinculo,cargo,area,email,sala,lattes,foto,ativo
+ana.martins@ufop.edu.br,Ana Martins (exemplo),Docente,Professora Adjunta,Sistemas de potência,ana.martins@ufop.edu.br,A-101,,,sim
+bruno.costa@ufop.edu.br,Bruno Costa (exemplo),Docente,Professor Associado,Eletrônica de potência,bruno.costa@ufop.edu.br,A-102,,,sim
+daniela.lima@ufop.edu.br,Daniela Lima (exemplo),Docente,Professora Adjunta,Controle e automação,daniela.lima@ufop.edu.br,A-103,,,sim
+eduardo.reis@ufop.edu.br,Eduardo Reis (exemplo),Técnico,Técnico de Laboratório,Eletrotécnica,eduardo.reis@ufop.edu.br,H-202,,,sim
+fernanda.alves@ufop.edu.br,Fernanda Alves (exemplo),Técnico,Secretária do Departamento,,fernanda.alves@ufop.edu.br,Secretaria,,,sim
+camila.souza@aluno.ufop.edu.br,Camila Souza (exemplo),Discente,Estudante,,,,,,sim

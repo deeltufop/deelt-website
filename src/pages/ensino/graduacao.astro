@@ -1,0 +1,18 @@
+---
+import Secao from "../../layouts/Secao.astro";
+import { graduacao } from "../../data/ensino.js";
+import { href } from "../../scripts/caminhos.js";
+---
+<Secao caminho="ensino/graduacao/" titulo="Graduação em Engenharia Elétrica" descricao={graduacao.intro}>
+  <div class="grade-topicos">
+    {graduacao.topicos.map((t) => (
+      <section class="card-topico" id={t.id}>
+        <h2>{t.titulo}</h2>
+        <p>{t.texto}</p>
+        {t.wip && <p class="nota-wip">Em construção: {t.wip}</p>}
+        {t.link && <a class="link-seta" href={t.link}>{t.rotuloLink} ↗</a>}
+        {t.interno && <a class="link-seta" href={href(t.interno)}>{t.rotuloLink} →</a>}
+      </section>
+    ))}
+  </div>
+</Secao>
