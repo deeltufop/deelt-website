@@ -33,7 +33,7 @@ No Windows com fnm: `fnm env --shell powershell | Out-String | Invoke-Expression
 - `npm run planilha`: gera de novo o .xlsx e os CSV de exemplo (`public/dados/`) a partir do esquema. **Sobrescreve o .xlsx.**
 - `npm run planilha:csv`: atualiza os CSV de `public/dados/` com o que foi preenchido no .xlsx, para testar localmente.
 
-Enquanto `googleSheetId` estiver vazio, o site mostra os dados de exemplo de `public/dados/`.
+O site tenta ler as abas da planilha do Google e usa o CSV correspondente de `public/dados/` como fallback se uma aba falhar ou não tiver as colunas esperadas.
 
 ## Pastas
 

@@ -11,10 +11,10 @@ import { secoesCatalogo } from "./navegacao.js";
 export const fontePlanilha = {
   /*
    * ID da planilha no Google (o trecho entre /d/ e /edit do endereço).
-   * Vazio → o site usa os CSV locais de public/dados/ (dados de exemplo).
+   * Se a aba não puder ser lida, o site usa o CSV local correspondente em public/dados/.
    * A planilha precisa estar compartilhada como "qualquer pessoa com o link pode ver".
    */
-  googleSheetId: "",
+  googleSheetId: "1Yy8QwGOga-guXowU9tWV0mU1r-86lqqraDFgb5OQSHw",
   /*
    * Chave da API do Google (restrita ao domínio do site) para ler o corpo das
    * notícias nos Google Docs. Vazio → a página da notícia mostra o resumo e um link para o Docs.

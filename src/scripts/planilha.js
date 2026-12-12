@@ -13,9 +13,37 @@ export const usandoGoogle = () => Boolean(fontePlanilha.googleSheetId);
 
 function urlDaAba(aba) {
   if (usandoGoogle()) {
-    return `https://docs.google.com/spreadsheets/d/${fontePlanilha.googleSheetId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(aba)}`;
+    return `https://docs.google.com/spreadsheets/d/${fontePlanilha.googleSheetId}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(aba)}`;
   }
   return `${base}dados/${aba}.csv`;
+}
+
+function tratarResposta(aba, texto) {
+  const matriz = lerCsv(texto);
+  const cabecalho = (matriz[0] ?? []).map((coluna) => normalizar(coluna).toLowerCase());
+  const faltando = abas[aba].colunas
+    .filter((coluna) => !cabecalho.includes(coluna.nome))
+    .map((coluna) => coluna.nome);
+  if (faltando.length) {
+    throw new Error(`Colunas ausentes: ${faltando.join(", ")}`);
+  }
+  return tratar(aba, matriz);
+}
+
+async function buscarAba(aba, url) {
+  const resposta = await fetch(url, { cache: "no-cache" });
+  if (!resposta.ok) throw new Error(`HTTP ${resposta.status}`);
+  return tratarResposta(aba, await resposta.text());
+}
+
+async function carregarDados(aba) {
+  if (!usandoGoogle()) return buscarAba(aba, urlDaAba(aba));
+  try {
+    return await buscarAba(aba, urlDaAba(aba));
+  } catch (erro) {
+    console.warn(`[planilha] Não foi possível ler "${aba}" do Google; usando o CSV local.`, erro);
+    return buscarAba(aba, `${base}dados/${aba}.csv`);
+  }
 }
 
 /** CSV → matriz (aceita aspas, vírgulas e quebras de linha dentro de células). */
@@ -78,9 +106,7 @@ function tratar(aba, matriz) {
 export function carregarAba(aba) {
   if (!abas[aba]) return Promise.reject(new Error(`Aba desconhecida: ${aba}`));
   if (!cache.has(aba)) {
-    cache.set(aba, fetch(urlDaAba(aba), { cache: "no-cache" })
-      .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.text(); })
-      .then((texto) => tratar(aba, lerCsv(texto))));
+    cache.set(aba, carregarDados(aba));
   }
   return cache.get(aba);
 }
