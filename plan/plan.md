@@ -162,7 +162,7 @@ Falta decidir ou validar:
 - [ ] Fotos das pessoas: pasta pública no Drive? É preciso converter o link do Drive em link direto de imagem.
 
 **Publicação**
-- [ ] Endereço final: repositório e domínio do DEELT. Hoje está `base: "/deelt-website"` em `astro.config.mjs`.
+- [x] Endereço previsto: [deeltufop/delt-website](https://github.com/deeltufop/delt-website), https://deeltufop.github.io/delt-website/.
 - [ ] Quem mantém a planilha e quem tem acesso de edição.
 
 **Referências do Draw.io que não vão para o site:** rodapé do DECSI (e-mail, telefone, "Visão Jr."), ata da Eng. de Computação, banner "Tecnólogos" e rodapé da UTFPR. São só referências visuais.
