@@ -38,6 +38,8 @@ O site tenta ler as abas da planilha do Google e usa o CSV correspondente de `pu
 
 Na aba `pessoas`, a coluna `foto` aceita um link direto de imagem ou um link de compartilhamento de arquivo do Google Drive. No Drive, permita a visualização por qualquer pessoa com o link.
 
+As colunas `lattes`, `linkedin`, `github` e `site` são opcionais e aceitam URLs completas com `https://` ou `http://`. Quando preenchidas, aparecem como ícones no card. No modelo `.xlsx` anterior, acrescente manualmente as três últimas colunas; modelos gerados novamente já as incluem.
+
 Na aba `noticias`, coloque em `docs` o link do Google Docs e compartilhe o documento para visualização por qualquer pessoa com o link. O navegador carrega seu conteúdo sem chave de API; se a leitura falhar, a notícia mostra o resumo e um link para o documento.
 
 ## Pastas

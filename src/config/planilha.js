@@ -59,6 +59,9 @@ export const abas = {
       { nome: "email", tipo: "texto" },
       { nome: "sala", tipo: "texto" },
       { nome: "lattes", tipo: "link" },
+      { nome: "linkedin", tipo: "link", cabecalhoOpcional: true },
+      { nome: "github", tipo: "link", cabecalhoOpcional: true },
+      { nome: "site", tipo: "link", cabecalhoOpcional: true },
       { nome: "foto", tipo: "link", nota: "Link público da imagem ou link de compartilhamento do arquivo no Drive." },
       { nome: "ativo", tipo: "lista", opcoes: SIM_NAO, obrigatoria: true }
     ]

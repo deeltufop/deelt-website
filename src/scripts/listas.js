@@ -6,6 +6,7 @@
 import { carregarAba, sim } from "./planilha.js";
 import { esc, dataCurta, partesData, hojeIso, idPublicacao, urlFoto } from "./formatos.js";
 import { corDaArea, montarDocentes } from "./docentes.js";
+import { linksPessoa } from "./links-pessoa.js";
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const url = (caminho) => `${base}${caminho}`;
@@ -54,8 +55,8 @@ const card = {
       <ul class="card-pessoa-contato">
         ${p.email ? `<li><a href="mailto:${esc(p.email)}">${esc(p.email)}</a></li>` : ""}
         ${p.sala ? `<li>Sala ${esc(p.sala)}</li>` : ""}
-        ${p.lattes ? `<li><a href="${esc(p.lattes)}">Currículo Lattes ↗</a></li>` : ""}
       </ul>
+      ${linksPessoa(p)}
     </article>`,
 
   documentos: (d) => `

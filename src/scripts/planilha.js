@@ -22,7 +22,7 @@ function tratarResposta(aba, texto) {
   const matriz = lerCsv(texto);
   const cabecalho = (matriz[0] ?? []).map((coluna) => normalizar(coluna).toLowerCase());
   const faltando = abas[aba].colunas
-    .filter((coluna) => !cabecalho.includes(coluna.nome))
+    .filter((coluna) => !coluna.cabecalhoOpcional && !cabecalho.includes(coluna.nome))
     .map((coluna) => coluna.nome);
   if (faltando.length) {
     throw new Error(`Colunas ausentes: ${faltando.join(", ")}`);

@@ -76,7 +76,7 @@ Legenda das fontes: **E** = estático (muda com deploy) · **P** = planilha · *
 |---|---|---|
 | `noticias` | publicar*, data*, titulo*, resumo, autor, origem*, destaque, docs | `destaque = sim` fixa a notícia no topo. O corpo vem do Docs |
 | `eventos` | publicar*, titulo*, data_inicio*, data_fim, horario, local, resumo, origem*, link_inscricao, docs | Próximos primeiro, depois os passados. `docs` é opcional |
-| `pessoas` | id*, nome*, vinculo*, cargo, area, email, sala, lattes, foto, ativo* | Um registro por pessoa. id sugerido: e-mail |
+| `pessoas` | id*, nome*, vinculo*, cargo, area, email, sala, lattes, linkedin, github, site, foto, ativo* | Um registro por pessoa. id sugerido: e-mail |
 | `funcoes` | pessoa*, orgao*, funcao*, inicio, fim | Uma linha por participação. Quando `fim` passa, a pessoa sai da página e o histórico fica |
 | `documentos` | publicar*, origem*, tipo*, categoria, titulo*, descricao, link*, acesso, data | `categoria` = nome de uma categoria da página Documentos |
 | `reunioes` | orgao*, data*, hora, titulo*, local, pauta, ata | Alimenta o calendário |

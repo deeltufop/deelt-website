@@ -144,6 +144,10 @@ main { min-height: 55vh; }
 .papel { padding: 3px 10px; border-radius: 20px; background: #f6e9ea; color: var(--vinho-escuro); font-size: .74rem; font-weight: 700; }
 .card-pessoa > p { margin: 10px 0 0; color: var(--suave); font-size: .84rem; }
 .card-pessoa-contato { margin: 10px 0 0; padding: 0; list-style: none; color: var(--suave); font-size: .8rem; overflow-wrap: anywhere; }
+.card-pessoa-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
+.card-pessoa-links a { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid var(--linha); border-radius: 50%; color: var(--vinho-escuro); }
+.card-pessoa-links a:hover { border-color: var(--vinho); background: #f8eeee; }
+.card-pessoa-links svg { display: block; width: 22px; height: 22px; fill: currentColor; }
 .area-telecomunicacoes { --cor-area: var(--area-telecomunicacoes); }
 .area-potencia { --cor-area: var(--area-potencia); }
 .area-controle { --cor-area: var(--area-controle); }
