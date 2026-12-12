@@ -52,4 +52,6 @@ old/         arquivos que não são mais usados (site antigo do COEE, capturas).
 
 ## Publicação
 
-GitHub Pages via `.github/workflows/deploy.yml` (push na `main`). Ajuste `site` e `base` em `astro.config.mjs` quando o endereço definitivo for escolhido.
+Site no GitHub Pages: [https://deeltufop.github.io/delt-website/](https://deeltufop.github.io/delt-website/).
+
+Publicação via `.github/workflows/deploy.yml` (push na `main`). Ajuste `site` e `base` em `astro.config.mjs` se o endereço definitivo mudar.
