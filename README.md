@@ -35,6 +35,8 @@ No Windows com fnm: `fnm env --shell powershell | Out-String | Invoke-Expression
 
 O site tenta ler as abas da planilha do Google e usa o CSV correspondente de `public/dados/` como fallback se uma aba falhar ou não tiver as colunas esperadas.
 
+Na aba `pessoas`, a coluna `foto` aceita um link direto de imagem ou um link de compartilhamento de arquivo do Google Drive. No Drive, permita a visualização por qualquer pessoa com o link.
+
 ## Pastas
 
 ```

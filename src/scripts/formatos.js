@@ -2,6 +2,15 @@
 
 export const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
+export function urlFoto(url) {
+  const arquivo = url.match(/^https?:\/\/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)(?:[/?#]|$)/i);
+  if (!arquivo) return url;
+  const recurso = new URL(url).searchParams.get("resourcekey");
+  const parametros = new URLSearchParams({ id: arquivo[1], sz: "w400" });
+  if (recurso) parametros.set("resourcekey", recurso);
+  return `https://drive.google.com/thumbnail?${parametros}`;
+}
+
 export const slug = (s) => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "")
   .toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80);
 

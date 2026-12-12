@@ -4,7 +4,7 @@
  * O componente <ListaPlanilha> cria o contêiner; este script preenche.
  */
 import { carregarAba, sim } from "./planilha.js";
-import { esc, dataCurta, partesData, hojeIso, idPublicacao } from "./formatos.js";
+import { esc, dataCurta, partesData, hojeIso, idPublicacao, urlFoto } from "./formatos.js";
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const url = (caminho) => `${base}${caminho}`;
@@ -46,7 +46,7 @@ const card = {
 
   pessoa: (p, papel) => `
     <article class="card-pessoa">
-      <div class="retrato">${p.foto ? `<img src="${esc(p.foto)}" alt="Foto de ${esc(p.nome)}" loading="lazy">` : AVATAR}</div>
+      <div class="retrato">${p.foto ? `<img src="${esc(urlFoto(p.foto))}" alt="Foto de ${esc(p.nome)}" loading="lazy">` : AVATAR}</div>
       <h3>${esc(p.nome)}</h3>
       ${papel ? `<span class="papel">${esc(papel)}</span>` : ""}
       ${p.area ? `<p>${esc(p.area)}</p>` : ""}
