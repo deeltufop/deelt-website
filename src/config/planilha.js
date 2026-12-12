@@ -17,6 +17,8 @@ export const fontePlanilha = {
   googleSheetId: "1Yy8QwGOga-guXowU9tWV0mU1r-86lqqraDFgb5OQSHw"
 };
 
+export const abasAoVivo = ["noticias", "eventos", "reunioes"];
+
 const SIM_NAO = ["sim", "não"];
 
 export const abas = {

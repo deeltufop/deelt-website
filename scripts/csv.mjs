@@ -5,8 +5,10 @@ const PASTA = "public/dados";
 
 const celula = (v) => {
   const s = v == null ? "" : String(v);
-  return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+  return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
 };
+
+export const formatarCsv = (linhas) => linhas.map((linha) => linha.map(celula).join(",")).join("\n") + "\n";
 
 /** Datas AAAA-MM-DD viram DD/MM/AAAA, como na planilha. */
 const formatar = (coluna, valor) => {
@@ -22,6 +24,6 @@ export function escreverCsvs(abas, dadosPorAba) {
   for (const [nome, aba] of Object.entries(abas)) {
     const linhas = [aba.colunas.map((c) => c.nome)];
     for (const linha of dadosPorAba[nome] ?? []) linhas.push(aba.colunas.map((c) => formatar(c, linha[c.nome])));
-    writeFileSync(`${PASTA}/${nome}.csv`, linhas.map((l) => l.map(celula).join(",")).join("\n") + "\n");
+    writeFileSync(`${PASTA}/${nome}.csv`, formatarCsv(linhas));
   }
 }

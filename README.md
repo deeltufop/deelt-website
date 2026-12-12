@@ -34,9 +34,13 @@ No Windows com fnm: `fnm env --shell powershell | Out-String | Invoke-Expression
 - `npm run planilha`: gera de novo o .xlsx e os CSV de exemplo (`public/dados/`) a partir do esquema. **Sobrescreve o .xlsx.**
 - `npm run planilha:csv`: atualiza os CSV de `public/dados/` com o que foi preenchido no .xlsx, para testar localmente.
 
-O site tenta ler as abas da planilha do Google e usa o CSV correspondente de `public/dados/` como fallback se uma aba falhar ou não tiver as colunas esperadas.
+No site publicado, `noticias`, `eventos` e `reunioes` são lidas ao vivo da planilha, com os CSV de `public/dados/` como fallback. As demais abas e as fotos de pessoas ativas são copiadas durante o deploy e servidas pelo próprio site. A cópia contém as colunas conhecidas do esquema e é pública; não coloque dados confidenciais na planilha.
 
-Na aba `pessoas`, a coluna `foto` aceita um link direto de imagem ou um link de compartilhamento de arquivo do Google Drive. No Drive, permita a visualização por qualquer pessoa com o link.
+A cada push na `main`, o deploy atualiza essa cópia. Para atualizar sem alterar código, no GitHub abra **Actions → Publicar no GitHub Pages → Run workflow**, selecione `main` e execute. Se a planilha ou alguma foto ativa não puder ser baixada, a publicação falha e a versão anterior continua no ar. A cópia faz parte do site publicado, não é um backup histórico no repositório.
+
+No desenvolvimento local (`npm run dev`), todas as abas continuam sendo lidas ao vivo. Para testar a cópia localmente, rode `npm run planilha:baixar` e depois, no PowerShell, `$env:PUBLIC_COPIA_PLANILHA="true"; npm run build`. A cópia gerada em `public/dados/copia/` é ignorada pelo Git.
+
+Na aba `pessoas`, a coluna `foto` aceita um link direto de imagem ou um link de compartilhamento de arquivo do Google Drive. No Drive, permita a visualização por qualquer pessoa com o link. Para a cópia no deploy, as fotos devem ser PNG, JPEG, GIF ou WebP, com até 10 MB.
 
 As colunas `lattes`, `linkedin`, `github` e `site` são opcionais e aceitam URLs completas com `https://` ou `http://`. Quando preenchidas, aparecem como ícones no card. No modelo `.xlsx` anterior, acrescente manualmente as três últimas colunas; modelos gerados novamente já as incluem.
 

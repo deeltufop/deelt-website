@@ -13,7 +13,7 @@ Itens marcados **[EM CONSTRUÇÃO]** ainda não foram discutidos ou decididos. N
 4. **A planilha é o índice e o Google Docs é o corpo do texto.**
    - Notícias e eventos: a planilha guarda título, data, autor, origem, destaque, se é para publicar e o link do Docs. O Docs guarda o texto, a formatação e as imagens.
    - Perfis das pessoas e suas classificações (técnico, docente, colegiado, NDE…) também ficam na planilha.
-5. **Sem rebuild.** O navegador lê a planilha (e os Docs) toda vez que alguém abre a página. A secretária edita a planilha, e o site mostra a mudança no próximo carregamento, sem deploy.
+5. **Dados dinâmicos e cópias.** Notícias, eventos e reuniões são lidos ao vivo; as demais abas e fotos são copiadas no deploy. Alterações nessas cópias exigem novo deploy, inclusive pelo acionamento manual do workflow.
 6. **Base técnica:** Astro (site estático) publicado no GitHub Pages. Partes do site do COEE foram reaproveitadas, como os cards de pessoas, o calendário de reuniões e o visual.
 
 ---
@@ -118,6 +118,7 @@ Legenda das fontes: **E** = estático (muda com deploy) · **P** = planilha · *
 **Leitura dos dados** (`src/scripts/planilha.js`):
 - Com `googleSheetId` vazio, o site lê `public/dados/<aba>.csv`.
 - Com o ID preenchido, lê `docs.google.com/spreadsheets/d/<id>/gviz/tq?tqx=out:csv&sheet=<aba>`.
+- No deploy, `pessoas`, `funcoes`, `documentos` e `catalogo` usam a cópia gerada em `public/dados/copia/`, incluindo as fotos das pessoas ativas; notícias, eventos e reuniões continuam ao vivo.
 
 ---
 
