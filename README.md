@@ -8,7 +8,7 @@ O plano completo (decisões, mapa do site, planilha e pendências) está em **[p
 
 ```sh
 npm install
-npm run dev          # abre em http://localhost:4321/delt-website/
+npm run dev          # abre em http://localhost:4321/deelt-website/
 npm run build        # gera dist/
 npm run preview      # serve o dist/
 ```
@@ -52,6 +52,6 @@ old/         arquivos que não são mais usados (site antigo do COEE, capturas).
 
 ## Publicação
 
-Endereço do site no GitHub Pages: [https://deeltufop.github.io/delt-website/](https://deeltufop.github.io/delt-website/). A publicação depende de o GitHub Pages estar configurado para usar GitHub Actions.
+Endereço do site no GitHub Pages: [https://deeltufop.github.io/deelt-website/](https://deeltufop.github.io/deelt-website/). A publicação depende de o GitHub Pages estar configurado para usar GitHub Actions.
 
 Publicação via `.github/workflows/deploy.yml` (push na `main`). Ajuste `site` e `base` em `astro.config.mjs` se o endereço definitivo mudar.
