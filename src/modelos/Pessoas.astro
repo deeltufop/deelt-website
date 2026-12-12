@@ -5,4 +5,15 @@ interface Props { vinculo: string; titulo: string }
 const { vinculo, titulo } = Astro.props;
 ---
 <h2 class="subtitulo">{titulo}</h2>
-<ListaPlanilha tipo="pessoas" filtros={{ vinculo }} vazio="Nenhuma pessoa cadastrada." />
+{vinculo === "Docente" && (
+  <form id="filtro-docentes" class="filtro" role="search">
+    <label>Buscar <input type="search" name="texto" placeholder="Nome, área ou contato" /></label>
+    <label>Ordenar
+      <select name="ordem">
+        <option value="area">Área</option>
+        <option value="nome">Nome (A–Z)</option>
+      </select>
+    </label>
+  </form>
+)}
+<ListaPlanilha tipo="pessoas" filtros={{ vinculo }} vazio="Nenhuma pessoa cadastrada." organizarDocentes={vinculo === "Docente"} />

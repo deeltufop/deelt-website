@@ -5,6 +5,7 @@
  */
 import { carregarAba, sim } from "./planilha.js";
 import { esc, dataCurta, partesData, hojeIso, idPublicacao, urlFoto } from "./formatos.js";
+import { corDaArea, montarDocentes } from "./docentes.js";
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const url = (caminho) => `${base}${caminho}`;
@@ -44,12 +45,12 @@ const card = {
     </article>`;
   },
 
-  pessoa: (p, papel) => `
+  pessoa: (p, papel, colorirArea = false) => `
     <article class="card-pessoa">
       <div class="retrato">${p.foto ? `<img src="${esc(urlFoto(p.foto))}" alt="Foto de ${esc(p.nome)}" loading="lazy">` : AVATAR}</div>
       <h3>${esc(p.nome)}</h3>
       ${papel ? `<span class="papel">${esc(papel)}</span>` : ""}
-      ${p.area ? `<p>${esc(p.area)}</p>` : ""}
+      ${p.area ? `<p${colorirArea ? ` class="area-cor area-${corDaArea(p.area)}"` : ""}>${esc(p.area)}</p>` : ""}
       <ul class="card-pessoa-contato">
         ${p.email ? `<li><a href="mailto:${esc(p.email)}">${esc(p.email)}</a></li>` : ""}
         ${p.sala ? `<li>Sala ${esc(p.sala)}</li>` : ""}
@@ -123,6 +124,12 @@ async function montar(el) {
   const filtros = JSON.parse(el.dataset.filtros || "{}");
   const limite = el.dataset.limite ? Number(el.dataset.limite) : undefined;
   try {
+    if (el.dataset.organizarDocentes === "true") {
+      const pessoas = filtrar(await carregarAba("pessoas"), filtros);
+      montarDocentes(el, pessoas, card.pessoa);
+      el.removeAttribute("aria-busy");
+      return;
+    }
     const { html, total, classe, tag = "div" } = await tipos[lista]({ filtros, limite });
     el.innerHTML = total ? `<${tag} class="${classe}">${html}</${tag}>` : `<p class="lista-vazia">${esc(vazio)}</p>`;
   } catch (erro) {

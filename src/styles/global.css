@@ -16,6 +16,11 @@
   --linha: #e4e1dc;
   --wip-fundo: #fff6d6;
   --wip-borda: #e0b52a;
+  --area-telecomunicacoes: #c9c9ff;
+  --area-potencia: #7ff5f5;
+  --area-controle: #ff9955;
+  --area-eletronica: #a9d8ff;
+  --area-outra: #e4e1dc;
   --largura: 1180px;
   --raio: 8px;
   font-family: "Segoe UI", system-ui, Arial, sans-serif;
@@ -139,6 +144,17 @@ main { min-height: 55vh; }
 .papel { padding: 3px 10px; border-radius: 20px; background: #f6e9ea; color: var(--vinho-escuro); font-size: .74rem; font-weight: 700; }
 .card-pessoa > p { margin: 10px 0 0; color: var(--suave); font-size: .84rem; }
 .card-pessoa-contato { margin: 10px 0 0; padding: 0; list-style: none; color: var(--suave); font-size: .8rem; overflow-wrap: anywhere; }
+.area-telecomunicacoes { --cor-area: var(--area-telecomunicacoes); }
+.area-potencia { --cor-area: var(--area-potencia); }
+.area-controle { --cor-area: var(--area-controle); }
+.area-eletronica { --cor-area: var(--area-eletronica); }
+.area-outra { --cor-area: var(--area-outra); }
+.area-cor { background: var(--cor-area); color: var(--tinta); }
+.card-pessoa > p.area-cor { padding: 3px 9px; border-radius: 6px; color: var(--tinta); }
+.grupo-docentes { margin-bottom: 14px; }
+.grupo-docentes summary { cursor: pointer; padding: 10px 14px; border-radius: var(--raio); font-weight: 700; }
+.grupo-docentes summary span { font-size: .85em; font-weight: 400; }
+.grupo-docentes .grade-pessoas { margin-top: 12px; }
 
 .lista-documentos { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .item-documento { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; padding: 10px 13px; border: 1px solid var(--linha); border-radius: 6px; background: #fff; font-size: .9rem; }

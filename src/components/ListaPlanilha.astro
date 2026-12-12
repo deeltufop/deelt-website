@@ -11,10 +11,11 @@ interface Props {
   filtros?: Record<string, string | string[]>;
   limite?: number;
   vazio?: string;
+  organizarDocentes?: boolean;
 }
-const { tipo, filtros = {}, limite, vazio } = Astro.props;
+const { tipo, filtros = {}, limite, vazio, organizarDocentes = false } = Astro.props;
 ---
-<div class="lista-planilha" data-lista={tipo} data-filtros={JSON.stringify(filtros)} data-limite={limite} data-vazio={vazio} aria-busy="true" aria-live="polite">
+<div class="lista-planilha" data-lista={tipo} data-filtros={JSON.stringify(filtros)} data-limite={limite} data-vazio={vazio} data-organizar-docentes={organizarDocentes ? "true" : undefined} aria-busy="true" aria-live="polite">
   <p class="lista-carregando">Carregando…</p>
   <noscript><p class="lista-vazia">Ative o JavaScript para ver esta lista.</p></noscript>
 </div>

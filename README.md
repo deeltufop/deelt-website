@@ -25,6 +25,7 @@ No Windows com fnm: `fnm env --shell powershell | Out-String | Invoke-Expression
 | Colunas da planilha | `src/config/planilha.js` → depois `npm run planilha` |
 | Ligar a planilha do Google | `googleSheetId` em `src/config/planilha.js` |
 | Cores e visual | `src/styles/global.css` |
+| Cores e nomes das áreas dos docentes | variáveis `--area-*` em `src/styles/global.css` e nomes em `src/config/areas-docentes.js` |
 | Cards das listas (notícia, pessoa, documento…) | `src/scripts/listas.js` |
 
 ## Planilha
