@@ -121,18 +121,17 @@ Legenda das fontes: **E** = estático (muda com deploy) · **P** = planilha · *
 
 ---
 
-## 5. Notícias com Google Docs [EM CONSTRUÇÃO]
+## 5. Notícias com Google Docs
 
-Fluxo previsto:
+Fluxo:
 1. A secretária escreve a notícia num Google Docs (com texto, negrito, sublinhado e imagens) e compartilha como "qualquer pessoa com o link".
 2. Ela acrescenta uma linha na aba `noticias` com o link do Docs.
-3. O visitante abre a notícia. O navegador baixa o Docs como HTML pela API do Drive e converte para o estilo do site (`src/scripts/docs.js`), mantendo negrito, itálico, sublinhado, títulos, listas, links, tabelas e imagens.
+3. O visitante abre a notícia. O navegador baixa o HTML público do Docs, sem chave de API, e o converte para o estilo do site (`src/scripts/docs.js`), preservando formatação básica, listas, links, tabelas e imagens.
 
-Já implementado, mas **não testado com um Docs real**. Hoje, sem chave de API, a página mostra o resumo e um link para o Docs.
+Se o documento não puder ser carregado, a página mostra o resumo e um link para ele. O acesso depende de o documento estar compartilhado para visualização por qualquer pessoa com o link e de o Google continuar permitindo a exportação no navegador.
 
 Falta decidir ou validar:
-- [ ] Criar uma chave da API do Google, restrita ao domínio do site, e colocar em `googleApiKey` (`src/config/planilha.js`).
-- [ ] Confirmar que o navegador consegue baixar o Docs pela API (CORS) e que as imagens do Docs continuam aparecendo com o tempo.
+- [ ] Validar a apresentação de diferentes documentos e formatos de imagem ao longo do tempo.
 - [ ] Miniatura na lista de notícias = primeira imagem do Docs? Hoje a lista não tem imagem, porque buscar o Docs de cada card pesa.
 - [ ] Tempo de carregamento e cache.
 - [ ] Plano B, se o Docs não funcionar bem: coluna `texto` em Markdown na planilha e imagens por link.
@@ -175,6 +174,6 @@ Falta decidir ou validar:
 2. ~~Planilha (.xlsx) e leitura no navegador com dados de exemplo.~~ ✔
 3. ~~Páginas dos wireframes: Início, Notícias, Departamento, Colegiados (COEE migrado).~~ ✔
 4. Ensino, Pesquisa, Extensão, Contatos: estrutura pronta, conteúdo [EM CONSTRUÇÃO].
-5. Notícias via Google Docs: protótipo com um Docs real e a chave da API.
+5. Notícias via Google Docs: validar a exportação pública com documentos reais.
 6. Subir a planilha real e ligar o `googleSheetId`.
 7. Preencher as pendências da seção 6 e publicar no endereço definitivo.

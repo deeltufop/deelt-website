@@ -1,25 +1,38 @@
-/*
- * EM CONSTRUÇÃO — corpo das notícias vindo do Google Docs.
- * Baixa o Docs como HTML pela API do Drive (precisa de googleApiKey em
- * src/config/planilha.js e do Docs compartilhado com "qualquer pessoa com o link")
- * e converte para HTML limpo, no estilo do site: mantém negrito, itálico,
- * sublinhado, títulos, listas, links, tabelas e imagens.
- * Ainda não testado com um Docs real — ver plan/plan.md.
- */
-import { fontePlanilha } from "../config/planilha.js";
-
-export const idDoDocs = (link) => (String(link).match(/\/document\/d\/([\w-]+)/) || [])[1] || "";
+/* Exporta um Google Docs público e adapta seu HTML ao estilo do site. */
+export function idDoDocs(link) {
+  try {
+    const url = new URL(link);
+    if (url.protocol !== "https:" || url.hostname !== "docs.google.com") return "";
+    return url.pathname.match(/^\/document\/d\/([\w-]+)(?:\/|$)/)?.[1] || "";
+  } catch {
+    return "";
+  }
+}
 
 export async function baixarDocs(link) {
   const id = idDoDocs(link);
-  if (!id || !fontePlanilha.googleApiKey) return null;
-  const url = `https://www.googleapis.com/drive/v3/files/${id}/export?mimeType=text%2Fhtml&key=${fontePlanilha.googleApiKey}`;
-  const resp = await fetch(url);
-  if (!resp.ok) throw new Error(`Drive API: HTTP ${resp.status}`);
-  return limparHtmlDoDocs(await resp.text());
+  if (!id) throw new Error("Link do Google Docs inválido.");
+  const url = `https://docs.google.com/document/d/${id}/export?format=html`;
+  const resp = await fetch(url, { credentials: "omit" });
+  if (!resp.ok) throw new Error(`Google Docs: HTTP ${resp.status}`);
+  const corpo = limparHtmlDoDocs(await resp.text());
+  if (!corpo.trim()) throw new Error("O documento não contém texto ou imagens.");
+  return corpo;
 }
 
 const PERMITIDAS = new Set(["P", "H1", "H2", "H3", "H4", "UL", "OL", "LI", "A", "IMG", "TABLE", "TBODY", "TR", "TD", "TH", "BR", "HR", "STRONG", "EM", "U", "SPAN", "BLOCKQUOTE"]);
+const DESCARTADAS = new Set(["SCRIPT", "STYLE", "IFRAME", "OBJECT", "EMBED", "SVG", "MATH", "FORM", "TEMPLATE"]);
+
+function urlSegura(valor, imagem = false) {
+  if (imagem && /^data:image\/(?:png|jpeg|gif|webp);base64,/i.test(valor)) return valor;
+  try {
+    const url = new URL(valor);
+    const protocolos = imagem ? ["https:", "http:"] : ["https:", "http:", "mailto:", "tel:"];
+    return protocolos.includes(url.protocol) ? url.href : "";
+  } catch {
+    return "";
+  }
+}
 
 export function limparHtmlDoDocs(html) {
   const doc = new DOMParser().parseFromString(html, "text/html");
@@ -38,6 +51,7 @@ export function limparHtmlDoDocs(html) {
 
   const limpar = (no) => {
     for (const filho of [...no.children]) {
+      if (DESCARTADAS.has(filho.tagName)) { filho.remove(); continue; }
       limpar(filho);
       if (filho.tagName === "SPAN") {
         let alvo = filho;
@@ -50,8 +64,20 @@ export function limparHtmlDoDocs(html) {
       }
       if (!PERMITIDAS.has(filho.tagName)) { filho.replaceWith(...filho.childNodes); continue; }
       if (filho.tagName === "A") {
-        const real = new URL(filho.getAttribute("href") || "", "https://x").searchParams.get("q");
-        if (real) filho.setAttribute("href", real);
+        const href = filho.getAttribute("href") || "";
+        let destino = href;
+        try {
+          const url = new URL(href);
+          if (url.hostname === "www.google.com" && url.pathname === "/url") destino = url.searchParams.get("q") || href;
+        } catch { /* Link inválido será removido abaixo. */ }
+        const seguro = urlSegura(destino);
+        if (seguro) filho.setAttribute("href", seguro);
+        else filho.removeAttribute("href");
+      }
+      if (filho.tagName === "IMG") {
+        const seguro = urlSegura(filho.getAttribute("src") || "", true);
+        if (!seguro) { filho.remove(); continue; }
+        filho.setAttribute("src", seguro);
       }
       for (const attr of [...filho.attributes]) {
         if (!["href", "src", "alt", "colspan", "rowspan"].includes(attr.name)) filho.removeAttribute(attr.name);

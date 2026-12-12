@@ -1,7 +1,7 @@
 ---
 /*
  * Página de UMA notícia: /comunicacao/noticia/?id=<data>-<titulo>
- * Metadados vêm da planilha; o corpo vem do Google Docs (em construção).
+ * Metadados vêm da planilha; o corpo vem do Google Docs público.
  */
 import Base from "../../layouts/Base.astro";
 import { href } from "../../scripts/caminhos.js";
@@ -24,15 +24,17 @@ import { href } from "../../scripts/caminhos.js";
 <script>
   import { carregarAba } from "../../scripts/planilha.js";
   import { esc, dataLonga, idPublicacao } from "../../scripts/formatos.js";
-  import { baixarDocs } from "../../scripts/docs.js";
+  import { baixarDocs, idDoDocs } from "../../scripts/docs.js";
 
   const artigo = document.querySelector<HTMLElement>(".noticia")!;
   const campo = (nome: string) => artigo.ownerDocument.querySelector<HTMLElement>(`[data-campo="${nome}"]`)!;
   const id = new URLSearchParams(location.search).get("id");
 
-  const corpoSemDocs = (n: Record<string, string>) =>
-    `${n.resumo ? `<p class="noticia-resumo">${esc(n.resumo)}</p>` : ""}
-     <p class="nota-wip">Em construção: o texto completo virá do Google Docs da notícia.${n.docs ? ` Por enquanto, <a href="${esc(n.docs)}">abra o documento ↗</a>.` : ""}</p>`;
+  const corpoSemDocs = (n: Record<string, string>) => {
+    const id = idDoDocs(n.docs);
+    return `${n.resumo ? `<p class="noticia-resumo">${esc(n.resumo)}</p>` : ""}
+      <p class="nota-wip">Não foi possível carregar o texto completo.${id ? ` <a href="https://docs.google.com/document/d/${id}/edit">Abra o documento ↗</a>.` : ""}</p>`;
+  };
 
   (async () => {
     try {
