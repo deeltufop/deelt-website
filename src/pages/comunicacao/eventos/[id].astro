@@ -1,0 +1,10 @@
+---
+import Publicacao from "../../../layouts/Publicacao.astro";
+import { publicacoes } from "../../../scripts/publicacoes.js";
+
+export async function getStaticPaths() {
+  return (await publicacoes("eventos")).map((p) => ({ params: { id: p.id }, props: p }));
+}
+const { meta, html } = Astro.props;
+---
+<Publicacao tipo="eventos" meta={meta} html={html} />

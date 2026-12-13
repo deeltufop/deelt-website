@@ -1,60 +1,25 @@
 ---
-/*
- * Página de UMA notícia: /comunicacao/noticia/?id=<data>-<titulo>
- * Metadados vêm da planilha; o corpo vem do Google Docs público.
- */
 import Base from "../../layouts/Base.astro";
 import { href } from "../../scripts/caminhos.js";
 ---
 <Base titulo="Notícia" grupo="comunicacao">
   <div class="container secao">
-    <nav class="migalhas" aria-label="Você está em">
-      <a href={href()}>Início</a><span aria-hidden="true">›</span>
-      <a href={href("comunicacao/noticias/")}>Notícias</a><span aria-hidden="true">›</span>
-      <span aria-current="page" data-campo="titulo-curto">Notícia</span>
-    </nav>
-    <article class="noticia" aria-busy="true">
-      <p class="card-meta"><span class="etiqueta" data-campo="origem"></span> <time data-campo="data"></time> <span data-campo="autor"></span></p>
-      <h1 data-campo="titulo">Carregando…</h1>
-      <div class="noticia-corpo" data-campo="corpo"></div>
-      <p><a class="link-seta" href={href("comunicacao/noticias/")}>← Todas as notícias</a></p>
-    </article>
+    <h1>Notícia não encontrada</h1>
+    <p>Esta notícia pode ter sido removida ou ainda não ter sido migrada.</p>
+    <p><a href={href("comunicacao/noticias/")}>Ver todas as notícias</a></p>
   </div>
 </Base>
 <script>
-  import { carregarAba } from "../../scripts/planilha.js";
-  import { esc, dataLonga, idPublicacao } from "../../scripts/formatos.js";
-  import { baixarDocs, idDoDocs } from "../../scripts/docs.js";
-
-  const artigo = document.querySelector<HTMLElement>(".noticia")!;
-  const campo = (nome: string) => artigo.ownerDocument.querySelector<HTMLElement>(`[data-campo="${nome}"]`)!;
+  import { idPublicacao } from "../../scripts/formatos.js";
+  import { href } from "../../scripts/caminhos.js";
   const id = new URLSearchParams(location.search).get("id");
-
-  const corpoSemDocs = (n: Record<string, string>) => {
-    const id = idDoDocs(n.docs);
-    return `${n.resumo ? `<p class="noticia-resumo">${esc(n.resumo)}</p>` : ""}
-      <p class="nota-wip">Não foi possível carregar o texto completo.${id ? ` <a href="https://docs.google.com/document/d/${id}/edit">Abra o documento ↗</a>.` : ""}</p>`;
-  };
-
-  (async () => {
-    try {
-      const n = (await carregarAba("noticias")).find((x) => idPublicacao(x) === id);
-      if (!n) { campo("titulo").textContent = "Notícia não encontrada"; return; }
-      document.title = `${n.titulo} · DEELT · UFOP`;
-      campo("titulo").textContent = n.titulo;
-      campo("titulo-curto").textContent = n.titulo;
-      campo("origem").textContent = n.origem;
-      campo("data").textContent = dataLonga(n.data);
-      campo("data").setAttribute("datetime", n.data);
-      campo("autor").textContent = n.autor ? `· ${n.autor}` : "";
-      let corpo = null;
-      try { corpo = n.docs ? await baixarDocs(n.docs) : null; } catch (e) { console.error(e); }
-      campo("corpo").innerHTML = corpo ?? corpoSemDocs(n);
-    } catch (e) {
-      console.error(e);
-      campo("titulo").textContent = "Não foi possível carregar a notícia";
-    } finally {
-      artigo.removeAttribute("aria-busy");
-    }
-  })();
+  if (id) {
+    fetch(href("dados/publicacoes/noticias.json"))
+      .then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.json(); })
+      .then((noticias) => {
+        const noticia = noticias.find((n) => idPublicacao(n) === id);
+        if (noticia) location.replace(href(`comunicacao/noticias/${encodeURIComponent(noticia.id)}/`));
+      })
+      .catch((erro) => console.error("Não foi possível consultar as notícias:", erro));
+  }
 </script>

@@ -4,18 +4,6 @@
  * Datas no formato AAAA-MM-DD.
  */
 export const exemplos = {
-  noticias: [
-    { publicar: "sim", data: "2026-12-10", titulo: "Processo seletivo para tutoria (exemplo)", resumo: "Inscrições abertas para tutoria de disciplinas do ciclo básico.", autor: "Secretaria DEELT", origem: "DEELT", destaque: "sim", docs: "" },
-    { publicar: "sim", data: "2026-12-04", titulo: "Calendário de defesas de TCC 2026/2 (exemplo)", resumo: "Confira datas, horários e salas das bancas do semestre.", autor: "COEE", origem: "COEE", destaque: "não", docs: "" },
-    { publicar: "sim", data: "2026-11-25", titulo: "Laboratório recebe novos equipamentos (exemplo)", resumo: "Bancadas didáticas foram instaladas para as aulas práticas.", autor: "Secretaria DEELT", origem: "DEELT", destaque: "não", docs: "" },
-    { publicar: "sim", data: "2026-11-12", titulo: "Prazo para solicitação de estágio (exemplo)", resumo: "Documentação deve ser enviada ao colegiado antes do início das atividades.", autor: "COEE", origem: "COEE", destaque: "não", docs: "" },
-    { publicar: "não", data: "2026-11-01", titulo: "Rascunho que não aparece no site (exemplo)", resumo: "Linha com publicar = não.", autor: "", origem: "DEELT", destaque: "não", docs: "" }
-  ],
-  eventos: [
-    { publicar: "sim", titulo: "Semana da Engenharia Elétrica (exemplo)", data_inicio: "2027-03-23", data_fim: "2027-03-25", horario: "8h às 18h", local: "ICEA", resumo: "Palestras, minicursos e visitas técnicas.", origem: "DEELT", link_inscricao: "", docs: "" },
-    { publicar: "sim", titulo: "Pint of Science (exemplo)", data_inicio: "2027-05-19", data_fim: "2027-05-21", horario: "19h", local: "João Monlevade", resumo: "Divulgação científica em bares da cidade.", origem: "DEELT", link_inscricao: "", docs: "" },
-    { publicar: "sim", titulo: "Reunião aberta com estudantes (exemplo)", data_inicio: "2027-02-18", data_fim: "", horario: "14h", local: "Auditório do ICEA", resumo: "Apresentação das normas de TCC e estágio.", origem: "COEE", link_inscricao: "", docs: "" }
-  ],
   pessoas: [
     { id: "ana.martins@ufop.edu.br", nome: "Ana Martins (exemplo)", vinculo: "Docente", cargo: "Professora Adjunta", area: "Sistemas de potência", email: "ana.martins@ufop.edu.br", sala: "A-101", lattes: "", foto: "", ativo: "sim" },
     { id: "bruno.costa@ufop.edu.br", nome: "Bruno Costa (exemplo)", vinculo: "Docente", cargo: "Professor Associado", area: "Eletrônica de potência", email: "bruno.costa@ufop.edu.br", sala: "A-102", lattes: "", foto: "", ativo: "sim" },

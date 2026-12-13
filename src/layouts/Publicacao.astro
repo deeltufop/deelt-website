@@ -1,0 +1,46 @@
+---
+import Base from "./Base.astro";
+import { href } from "../scripts/caminhos.js";
+import { dataCurta, dataLonga } from "../scripts/formatos.js";
+const { tipo, meta, html } = Astro.props;
+const noticia = tipo === "noticias";
+const variosDias = !noticia && meta.data_fim && meta.data_fim !== meta.data_inicio;
+---
+<Base titulo={meta.titulo} grupo="comunicacao">
+  <div class="container secao">
+    <nav class="migalhas" aria-label="Você está em">
+      <a href={href()}>Início</a><span aria-hidden="true">›</span>
+      <a href={href(`comunicacao/${tipo}/`)}>{noticia ? "Notícias" : "Eventos"}</a><span aria-hidden="true">›</span>
+      <span aria-current="page">{meta.titulo}</span>
+    </nav>
+    <article class="noticia">
+      {noticia
+        ? <p class="card-meta"><span class="etiqueta">{meta.origem}</span> <time datetime={meta.data}>{dataLonga(meta.data)}</time>{meta.autor && ` · ${meta.autor}`}</p>
+        : <p class="card-meta">Publicado em: <time datetime={meta.data}>{dataCurta(meta.data)}</time></p>}
+      <h1>{meta.titulo}</h1>
+      <div class="noticia-corpo" set:html={html}></div>
+      {!noticia && <section class="evento-informacoes" aria-label="Informações do evento">
+        <div class="evento-informacoes-grade">
+          <div class="evento-informacao">
+            <h2>Quando</h2>
+            <div class="evento-informacao-valor">
+              <dl class="evento-datas">
+                <div><dt>{variosDias ? "Início" : "Data"}</dt><dd><time datetime={meta.data_inicio}>{dataCurta(meta.data_inicio)}</time></dd></div>
+                {variosDias && <div><dt>Fim</dt><dd><time datetime={meta.data_fim}>{dataCurta(meta.data_fim)}</time></dd></div>}
+                {meta.horario && <div><dt>Horário</dt><dd>{meta.horario}</dd></div>}
+              </dl>
+            </div>
+          </div>
+          {meta.local && <div class="evento-informacao">
+            <h2>Onde</h2>
+            <div class="evento-informacao-valor">{meta.local}</div>
+          </div>}
+        </div>
+        {meta.resumo && <div class="evento-resumo"><h2>Resumo</h2><p>{meta.resumo}</p></div>}
+        {(meta.autor || meta.origem) && <p class="card-meta">{[meta.autor, meta.origem].filter(Boolean).join(" · ")}</p>}
+      </section>}
+      {!noticia && meta.link_inscricao && <p><a class="link-seta" href={meta.link_inscricao}>Inscrição ↗</a></p>}
+      <p><a class="link-seta" href={href(`comunicacao/${tipo}/`)}>← {noticia ? "Todas as notícias" : "Todos os eventos"}</a></p>
+    </article>
+  </div>
+</Base>

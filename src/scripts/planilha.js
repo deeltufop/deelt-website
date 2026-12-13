@@ -1,5 +1,5 @@
 /*
- * Leitura da planilha no navegador (sem rebuild).
+ * Leitura da planilha ou da cópia gerada no deploy.
  * Fonte: Google Planilhas (se fontePlanilha.googleSheetId estiver preenchido)
  * ou os CSV locais de public/dados/ (exemplos).
  * Valida cada linha pelo esquema de src/config/planilha.js e descarta as inválidas.

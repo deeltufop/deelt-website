@@ -12,7 +12,8 @@
     "planilha:csv": "node scripts/xlsx-para-csv.mjs"
   },
   "dependencies": {
-    "astro": "^7.4.12"
+    "astro": "^7.4.12",
+    "satteri": "^0.11.7"
   },
   "engines": {
     "node": ">=22.23.4"

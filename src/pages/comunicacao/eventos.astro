@@ -1,7 +1,7 @@
 ---
 import Secao from "../../layouts/Secao.astro";
-import ListaPlanilha from "../../components/ListaPlanilha.astro";
+import ExplorarPublicacoes from "../../components/ExplorarPublicacoes.astro";
 ---
-<Secao caminho="comunicacao/eventos/" descricao="Próximos eventos primeiro; os já realizados aparecem em seguida.">
-  <ListaPlanilha tipo="eventos" vazio="Nenhum evento publicado." />
+<Secao caminho="comunicacao/eventos/" descricao="Consulte os próximos eventos ou pesquise por período.">
+  <ExplorarPublicacoes tipo="eventos" />
 </Secao>

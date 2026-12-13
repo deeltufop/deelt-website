@@ -4,12 +4,11 @@
  * O componente <ListaPlanilha> cria o contêiner; este script preenche.
  */
 import { carregarAba, sim } from "./planilha.js";
-import { esc, dataCurta, partesData, hojeIso, idPublicacao, urlFoto } from "./formatos.js";
+import { esc, dataCurta, hojeIso, urlFoto } from "./formatos.js";
 import { corDaArea, montarDocentes } from "./docentes.js";
 import { linksPessoa } from "./links-pessoa.js";
-
-const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
-const url = (caminho) => `${base}${caminho}`;
+import { carregarPublicacoes, cardNoticia, cardEvento } from "./cards-publicacoes.js";
+import { filtrarPublicacoes } from "./busca-publicacoes.js";
 
 const AVATAR = '<svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="33" r="16"/><path d="M17 86c1-20 13-31 31-31s30 11 31 31"/></svg>';
 
@@ -21,30 +20,8 @@ const porData = (campo) => (a, b) => (b[campo] || "").localeCompare(a[campo] || 
 /* ---------- Modelos de card ---------- */
 
 const card = {
-  noticias: (n) => `
-    <article class="card-noticia">
-      <div class="card-noticia-topo"><span class="etiqueta">${esc(n.origem)}</span>${sim(n.destaque) ? '<span class="etiqueta etiqueta-destaque">Destaque</span>' : ""}</div>
-      <h3><a href="${url(`comunicacao/noticia/?id=${encodeURIComponent(idPublicacao(n))}`)}">${esc(n.titulo)}</a></h3>
-      ${n.resumo ? `<p>${esc(n.resumo)}</p>` : ""}
-      <p class="card-meta"><time datetime="${n.data}">${dataCurta(n.data)}</time>${n.autor ? ` · ${esc(n.autor)}` : ""}</p>
-    </article>`,
-
-  eventos: (e) => {
-    const p = partesData(e.data_inicio);
-    const periodo = e.data_fim && e.data_fim !== e.data_inicio ? `${dataCurta(e.data_inicio)} a ${dataCurta(e.data_fim)}` : dataCurta(e.data_inicio);
-    return `
-    <article class="card-evento">
-      <div class="data-bloco"><strong>${p.dia}</strong><span>${p.mes}</span><small>${p.ano}</small></div>
-      <div>
-        <span class="etiqueta">${esc(e.origem)}</span>
-        <h3>${esc(e.titulo)}</h3>
-        <p class="card-meta">${periodo}${e.horario ? ` · ${esc(e.horario)}` : ""}${e.local ? ` · ${esc(e.local)}` : ""}</p>
-        ${e.resumo ? `<p>${esc(e.resumo)}</p>` : ""}
-        ${e.link_inscricao ? `<a class="link-seta" href="${esc(e.link_inscricao)}">Inscrição ↗</a>` : ""}
-        ${e.docs ? `<a class="link-seta" href="${esc(e.docs)}">Mais informações ↗</a>` : ""}
-      </div>
-    </article>`;
-  },
+  noticias: cardNoticia,
+  eventos: cardEvento,
 
   pessoa: (p, papel, colorirArea = false) => `
     <article class="card-pessoa">
@@ -78,18 +55,18 @@ const card = {
 
 const tipos = {
   noticias: async ({ filtros, limite }) => {
-    const linhas = filtrar(await carregarAba("noticias"), filtros)
+    const linhas = filtrarPublicacoes("noticias", filtrar(await carregarPublicacoes("noticias"), filtros))
       .sort((a, b) => sim(b.destaque) - sim(a.destaque) || porData("data")(a, b));
     return { html: linhas.slice(0, limite).map(card.noticias).join(""), total: linhas.length, classe: "grade-noticias" };
   },
 
   eventos: async ({ filtros, limite }) => {
-    const hoje = hojeIso();
-    const todas = filtrar(await carregarAba("eventos"), filtros);
-    const proximos = todas.filter((e) => (e.data_fim || e.data_inicio) >= hoje).sort((a, b) => a.data_inicio.localeCompare(b.data_inicio));
-    const passados = todas.filter((e) => (e.data_fim || e.data_inicio) < hoje).sort(porData("data_inicio"));
-    const linhas = [...proximos, ...passados];
-    return { html: linhas.slice(0, limite).map(card.eventos).join(""), total: linhas.length, classe: "lista-eventos" };
+    const linhas = filtrarPublicacoes("eventos", filtrar(await carregarPublicacoes("eventos"), filtros))
+      .sort((a, b) => a.data_inicio.localeCompare(b.data_inicio));
+    const html = limite
+      ? linhas.slice(0, limite).map(card.eventos).join("")
+      : linhas.map(card.eventos).join("");
+    return { html, total: linhas.length, classe: "lista-eventos" };
   },
 
   pessoas: async ({ filtros }) => {

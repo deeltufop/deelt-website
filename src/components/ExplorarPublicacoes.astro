@@ -1,0 +1,46 @@
+---
+import { origens } from "../config/colegiados.js";
+interface Props { tipo: "noticias" | "eventos" }
+const { tipo } = Astro.props;
+const noticias = tipo === "noticias";
+---
+<div data-explorar-publicacoes={tipo} aria-busy="true">
+  <form class="filtro-publicacoes" role="search">
+    <label>Buscar por título <input type="search" name="texto" placeholder={noticias ? "Nome da notícia" : "Nome do evento"} /></label>
+    {noticias && <label>Origem
+      <select name="origem"><option value="">Todas</option>{origens.map((origem) => <option value={origem}>{origem}</option>)}</select>
+    </label>}
+    <label>De <input type="date" name="de" /></label>
+    <label>Até <input type="date" name="ate" /></label>
+    <button class="botao-contorno" type="reset">Limpar filtros</button>
+  </form>
+  <p class="texto-apoio busca-ajuda">Use o período para encontrar {noticias ? "notícias expiradas pela data de publicação" : "eventos anteriores pela data de realização"}.</p>
+  <p class="lista-vazia lista-erro" data-erro-periodo role="alert" hidden>A data inicial deve ser anterior ou igual à data final.</p>
+  {noticias ? (
+    <div data-resultados aria-live="polite"><p class="lista-carregando">Carregando…</p></div>
+  ) : (
+    <div class="calendario calendario-eventos">
+      <div class="calendario-painel">
+        <div class="calendario-cabecalho">
+          <h2 class="calendario-mes" aria-live="polite">Carregando…</h2>
+          <div class="calendario-controles">
+            <button type="button" data-passo="-1" aria-label="Mês anterior">←</button>
+            <button type="button" data-passo="1" aria-label="Próximo mês">→</button>
+          </div>
+        </div>
+        <div class="calendario-semana" aria-hidden="true">{["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"].map((dia) => <span>{dia}</span>)}</div>
+        <div class="calendario-dias"></div>
+        <p class="calendario-legenda"><span class="ponto" aria-hidden="true"></span> Dia com evento</p>
+        <p class="calendario-instrucao">Selecione um dia para buscar eventos nessa data.</p>
+      </div>
+      <div class="calendario-lista">
+        <h2 data-titulo-resultados>Próximos eventos</h2>
+        <div data-resultados aria-live="polite"><p class="lista-carregando">Carregando…</p></div>
+      </div>
+    </div>
+  )}
+  <noscript><p class="lista-vazia">Ative o JavaScript para pesquisar e visualizar as publicações.</p></noscript>
+</div>
+<script>
+  import "../scripts/explorar-publicacoes.js";
+</script>

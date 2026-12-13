@@ -17,39 +17,11 @@ export const fontePlanilha = {
   googleSheetId: "1Yy8QwGOga-guXowU9tWV0mU1r-86lqqraDFgb5OQSHw"
 };
 
-export const abasAoVivo = ["noticias", "eventos", "reunioes"];
+export const abasAoVivo = ["reunioes"];
 
 const SIM_NAO = ["sim", "não"];
 
 export const abas = {
-  noticias: {
-    descricao: "Uma linha por notícia. O texto completo (com imagens e formatação) fica no Google Docs indicado na coluna docs.",
-    colunas: [
-      { nome: "publicar", tipo: "lista", opcoes: SIM_NAO, obrigatoria: true, nota: "Só aparece no site com 'sim'." },
-      { nome: "data", tipo: "data", obrigatoria: true },
-      { nome: "titulo", tipo: "texto", obrigatoria: true },
-      { nome: "resumo", tipo: "texto", nota: "1 a 2 linhas; aparece no card da lista." },
-      { nome: "autor", tipo: "texto" },
-      { nome: "origem", tipo: "lista", opcoes: origens, obrigatoria: true, nota: "Define onde a notícia aparece (DEELT = site todo)." },
-      { nome: "destaque", tipo: "lista", opcoes: SIM_NAO, nota: "'sim' fixa a notícia no topo do Início." },
-      { nome: "docs", tipo: "link", nota: "Link do Google Docs com o corpo da notícia (compartilhado: qualquer pessoa com o link)." }
-    ]
-  },
-  eventos: {
-    descricao: "Uma linha por evento. Mesmo mecanismo das notícias; docs é opcional.",
-    colunas: [
-      { nome: "publicar", tipo: "lista", opcoes: SIM_NAO, obrigatoria: true },
-      { nome: "titulo", tipo: "texto", obrigatoria: true },
-      { nome: "data_inicio", tipo: "data", obrigatoria: true },
-      { nome: "data_fim", tipo: "data", nota: "Vazio = evento de um dia." },
-      { nome: "horario", tipo: "texto" },
-      { nome: "local", tipo: "texto" },
-      { nome: "resumo", tipo: "texto" },
-      { nome: "origem", tipo: "lista", opcoes: origens, obrigatoria: true },
-      { nome: "link_inscricao", tipo: "link" },
-      { nome: "docs", tipo: "link", nota: "Opcional: página completa do evento no Google Docs." }
-    ]
-  },
   pessoas: {
     descricao: "Um registro por pessoa. Participações em colegiados, NDE etc. ficam na aba funcoes.",
     colunas: [

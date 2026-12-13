@@ -1,17 +1,7 @@
 ---
 import Secao from "../../layouts/Secao.astro";
-import ListaPlanilha from "../../components/ListaPlanilha.astro";
-import { origens } from "../../config/colegiados.js";
+import ExplorarPublicacoes from "../../components/ExplorarPublicacoes.astro";
 ---
 <Secao caminho="comunicacao/noticias/" descricao="Notícias do departamento e dos colegiados.">
-  <form class="filtro" role="search" data-filtro-para="#lista-noticias">
-    <label>Buscar <input type="search" name="texto" placeholder="Título ou assunto" /></label>
-    <label>Origem
-      <select name="origem"><option value="">Todas</option>{origens.map((o) => <option>{o}</option>)}</select>
-    </label>
-  </form>
-  <div id="lista-noticias"><ListaPlanilha tipo="noticias" vazio="Nenhuma notícia publicada." /></div>
+  <ExplorarPublicacoes tipo="noticias" />
 </Secao>
-<script>
-  import "../../scripts/filtro.js";
-</script>

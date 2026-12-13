@@ -223,13 +223,38 @@ main { min-height: 55vh; }
 .filtro { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 12px; margin-bottom: 18px; }
 .filtro label { display: grid; gap: 5px; font-size: .82rem; font-weight: 700; }
 .filtro input, .filtro select { min-height: 44px; padding: 8px 12px; border: 1px solid #c8c3bd; border-radius: 6px; background: #fff; font: inherit; font-size: .9rem; }
+.filtro-publicacoes { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+.filtro-publicacoes label { display: grid; flex: 1 1 145px; min-width: 0; gap: 5px; font-size: .82rem; font-weight: 700; }
+.filtro-publicacoes label:first-child { flex-basis: 210px; }
+.filtro-publicacoes input, .filtro-publicacoes select { width: 100%; min-width: 0; min-height: 44px; padding: 8px 12px; border: 1px solid #c8c3bd; border-radius: 6px; background: #fff; font: inherit; font-size: .9rem; }
+.filtro-publicacoes button { min-height: 44px; background: transparent; cursor: pointer; }
+.busca-ajuda { margin: 10px 0 18px; font-size: .85rem; }
+.calendario-eventos .dia { width: 100%; padding: 0; border: 0; background: transparent; font: inherit; font-size: .84rem; cursor: pointer; }
+.calendario-eventos .dia.com-reuniao { background: #f8eabf; font-weight: 800; }
+.calendario-eventos .dia.selecionado { outline: 2px solid var(--vinho); outline-offset: -2px; }
+.calendario-instrucao { margin: 10px 0 0; color: var(--suave); font-size: .75rem; }
 
 /* Página da notícia */
 .noticia { max-width: 760px; }
 .noticia h1 { margin: 10px 0 18px; font-size: clamp(1.8rem, 4vw, 2.6rem); }
 .noticia-corpo { margin-bottom: 26px; font-size: 1.02rem; }
+.noticia-corpo p { text-align: justify; }
 .noticia-corpo img { height: auto; border-radius: 6px; }
+.noticia-corpo table { display: block; max-width: 100%; margin: 0 0 1em; overflow-x: auto; border-collapse: collapse; }
+.noticia-corpo th, .noticia-corpo td { padding: 8px 12px; border: 1px solid #c8c3bd; text-align: left; }
+.noticia-corpo th { background: var(--superficie); }
 .noticia-resumo { font-size: 1.1rem; color: #45444d; }
+.evento-informacoes { margin: 32px 0 24px; }
+.evento-informacoes-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; }
+.evento-informacao { display: flex; flex-direction: column; }
+.evento-informacao h2, .evento-resumo h2 { margin: 0 0 8px; font-size: 1.3rem; }
+.evento-informacao-valor { flex: 1; padding: 14px 16px; border-radius: var(--raio); background: var(--vinho); color: #fff; overflow-wrap: anywhere; }
+.evento-datas { display: grid; gap: 8px; margin: 0; }
+.evento-datas div { display: grid; grid-template-columns: 65px 1fr; gap: 8px; }
+.evento-datas dt { font-weight: 700; }
+.evento-datas dd { margin: 0; }
+.evento-resumo { margin-top: 24px; }
+.evento-resumo p { margin-bottom: 12px; padding: 14px 16px; border: 1px solid var(--linha); border-radius: var(--raio); background: var(--superficie); text-align: justify; }
 
 /* ---------- Início ---------- */
 .inicio { padding-block: 28px 70px; }
