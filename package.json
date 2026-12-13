@@ -12,6 +12,7 @@
     "planilha:csv": "node scripts/xlsx-para-csv.mjs"
   },
   "dependencies": {
+    "@photo-sphere-viewer/core": "^5.15.1",
     "astro": "^7.4.12",
     "satteri": "^0.11.7"
   },

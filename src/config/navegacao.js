@@ -12,6 +12,14 @@
  */
 import { colegiados, secoesColegiado } from "./colegiados.js";
 
+const caminhoLaboratorioDigital = "departamento/infraestrutura/eletronica-digital/";
+const secoesLaboratorio = [
+  { id: "normas", rotulo: "Normas e funcionamento", sufixo: "" },
+  { id: "equipe", rotulo: "Equipe", sufixo: "equipe/" },
+  { id: "calendario", rotulo: "Calendário e turmas", sufixo: "calendario/" },
+  { id: "monitoria", rotulo: "Monitoria", sufixo: "monitoria/" }
+];
+
 export const navegacao = [
   { id: "inicio", rotulo: "Início", caminho: "" },
   {
@@ -24,7 +32,11 @@ export const navegacao = [
         modelo: "pessoas", props: { vinculo: "Docente", titulo: "Docentes" } },
       { id: "infraestrutura", rotulo: "Infraestrutura", caminho: "departamento/infraestrutura/", fonte: "estatico",
         modelo: "laboratorios", props: { tipo: "ensino", titulo: "Laboratórios de ensino" },
-        wip: "Lista de laboratórios, fotos, coordenadores e a hospedagem da foto 360° a definir." }
+        wip: "Os demais laboratórios serão incluídos posteriormente.",
+        subpaginas: [{
+          id: "eletronica-digital", rotulo: "Laboratório de Eletrônica Digital", caminho: caminhoLaboratorioDigital,
+          abas: secoesLaboratorio.map(({ id, rotulo, sufixo }) => ({ id, rotulo, caminho: `${caminhoLaboratorioDigital}${sufixo}` }))
+        }] }
     ]
   },
   {
@@ -93,7 +105,7 @@ export const buscarGrupo = (id) => navegacao.find((g) => g.id === id);
 
 /**
  * Localiza uma página pelo caminho. Devolve { grupo, pagina, aba }.
- * "aba" só existe nas subpáginas dos colegiados (Notícias, Documentos…).
+ * "subpagina" identifica páginas dentro de uma seção, como um laboratório.
  */
 export function localizar(caminho) {
   for (const grupo of navegacao) {
@@ -102,6 +114,10 @@ export function localizar(caminho) {
       if (pagina.caminho === caminho) return { grupo, pagina, aba: pagina.abas?.[0] };
       const aba = pagina.abas?.find((a) => a.caminho === caminho);
       if (aba) return { grupo, pagina, aba };
+      for (const subpagina of pagina.subpaginas ?? []) {
+        const abaSubpagina = subpagina.abas.find((a) => a.caminho === caminho);
+        if (abaSubpagina) return { grupo, pagina, subpagina, aba: abaSubpagina };
+      }
     }
   }
   throw new Error(`Página fora do mapa do site (src/config/navegacao.js): "${caminho}"`);

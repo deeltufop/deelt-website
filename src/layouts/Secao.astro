@@ -15,14 +15,16 @@ interface Props {
   wip?: string;
 }
 const { caminho } = Astro.props;
-const { grupo, pagina, aba } = localizar(caminho);
-const titulo = Astro.props.titulo ?? (aba ? `${pagina.rotulo} · ${aba.rotulo}` : pagina.rotulo);
+const { grupo, pagina, subpagina, aba } = localizar(caminho);
+const titulo = Astro.props.titulo ?? (subpagina ? subpagina.rotulo : aba ? `${pagina.rotulo} · ${aba.rotulo}` : pagina.rotulo);
 const wip = Astro.props.wip ?? pagina.wip;
+const paginaDasAbas = subpagina ?? pagina;
 const migalhas = [
   { rotulo: "Início", caminho: "" },
   ...(grupo !== pagina ? [{ rotulo: grupo.rotulo, caminho: grupo.filhos?.[0]?.caminho ?? grupo.caminho }] : []),
   { rotulo: pagina.rotulo, caminho: pagina.caminho },
-  ...(aba && aba.caminho !== pagina.caminho ? [{ rotulo: aba.rotulo, caminho: aba.caminho }] : [])
+  ...(subpagina ? [{ rotulo: subpagina.rotulo, caminho: subpagina.caminho }] : []),
+  ...(aba && aba.caminho !== paginaDasAbas.caminho ? [{ rotulo: aba.rotulo, caminho: aba.caminho }] : [])
 ];
 const lateral = grupo.filhos ?? [];
 ---
@@ -47,9 +49,9 @@ const lateral = grupo.filhos ?? [];
       )}
 
       <div class="secao-conteudo">
-        {pagina.abas && (
-          <nav class="abas" aria-label={`Seções: ${pagina.rotulo}`}>
-            {pagina.abas.map((a) => <a href={href(a.caminho)} aria-current={a === aba ? "page" : undefined}>{a.rotulo}</a>)}
+        {paginaDasAbas.abas && (
+          <nav class="abas" aria-label={`Seções: ${paginaDasAbas.rotulo}`}>
+            {paginaDasAbas.abas.map((a) => <a href={href(a.caminho)} aria-current={a === aba ? "page" : undefined}>{a.rotulo}</a>)}
           </nav>
         )}
         <header class="secao-titulo">

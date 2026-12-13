@@ -26,6 +26,7 @@ No Windows com fnm: `fnm env --shell powershell | Out-String | Invoke-Expression
 | Ligar a planilha do Google | `googleSheetId` em `src/config/planilha.js` |
 | Cores e visual | `src/styles/global.css` |
 | Cores e nomes das áreas dos docentes | variáveis `--area-*` em `src/styles/global.css` e nomes em `src/config/areas-docentes.js` |
+| Laboratórios e responsáveis | `src/data/laboratorios.js` (dados fixos até existir aba na planilha) |
 | Cards das listas (notícia, pessoa, documento…) | `src/scripts/listas.js` |
 
 ## Planilha
@@ -43,6 +44,10 @@ No desenvolvimento local (`npm run dev`), todas as abas continuam sendo lidas ao
 Na aba `pessoas`, a coluna `foto` aceita um link direto de imagem ou um link de compartilhamento de arquivo do Google Drive. No Drive, permita a visualização por qualquer pessoa com o link. Para a cópia no deploy, as fotos devem ser PNG, JPEG, GIF ou WebP, com até 10 MB.
 
 As colunas `lattes`, `linkedin`, `github` e `site` são opcionais e aceitam URLs completas com `https://` ou `http://`. Quando preenchidas, aparecem como ícones no card. No modelo `.xlsx` anterior, acrescente manualmente as três últimas colunas; modelos gerados novamente já as incluem.
+
+O laboratório de Eletrônica Digital usa a imagem 360° em `src/assets/images/`, servida pelo próprio site. A visita é aberta ao clicar na foto; o link para a imagem panorâmica funciona como alternativa. Por enquanto, coordenador e técnicos do card são alterados em `src/data/laboratorios.js`, não na planilha.
+
+O card também leva às abas do laboratório. Documentos, equipe, calendário semanal e monitoria são **fictícios**, em `src/data/laboratorio-digital-exemplo.js`; não há arquivos, inscrição ou formulário real associado. A grade mostra uma semana ilustrativa, não disponibilidade para reservas. Para substituir a demonstração por dados oficiais ou integrar a planilha, será necessário atualizar esses dados e os respectivos links e fluxos; nenhuma aba da planilha foi criada.
 
 ## Notícias e eventos
 

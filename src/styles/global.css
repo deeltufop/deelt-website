@@ -209,6 +209,30 @@ main { min-height: 55vh; }
 .card-laboratorio dl div { display: flex; gap: 6px; }
 .card-laboratorio dt { color: var(--suave); }
 .card-laboratorio dd { margin: 0; }
+.laboratorio-foto-360 { position: relative; display: block; width: 100%; padding: 0; border: 0; background: var(--grafite); cursor: pointer; }
+.laboratorio-foto-360 span { position: absolute; right: 12px; bottom: 12px; padding: 6px 10px; border-radius: 4px; background: var(--vinho); color: #fff; font: 700 .8rem "Segoe UI", system-ui, sans-serif; }
+.laboratorio-foto-360:hover span { background: var(--vinho-escuro); }
+.laboratorio-documento .etiqueta, .laboratorio-atendimento .etiqueta { margin-bottom: 10px; }
+.laboratorio-avatar { display: grid; width: 72px; height: 72px; margin-bottom: 12px; place-items: center; border: 2px solid #d5aa40; border-radius: 50%; background: #f3ead4; color: var(--vinho-escuro); font-family: Georgia, serif; font-size: 1.8rem; }
+.laboratorio-agenda-rolagem { overflow-x: auto; border: 1px solid var(--linha); border-radius: var(--raio); background: #fff; }
+.laboratorio-agenda { width: 100%; min-width: 720px; border-collapse: collapse; table-layout: fixed; font-size: .79rem; }
+.laboratorio-agenda caption { padding: 12px 14px; background: var(--superficie); text-align: left; font-weight: 700; }
+.laboratorio-agenda th, .laboratorio-agenda td { padding: 6px; border: 1px solid var(--linha); vertical-align: top; }
+.laboratorio-agenda thead th { background: #fbfaf8; text-align: left; }
+.laboratorio-agenda th:first-child { width: 70px; color: var(--suave); }
+.laboratorio-agenda tbody tr { height: 42px; }
+.laboratorio-agenda td.laboratorio-agenda-ocupado { border-left: 4px solid var(--vinho); background: #f8eeee; color: var(--vinho-escuro); }
+.laboratorio-agenda-ocupado strong, .laboratorio-agenda-ocupado span { display: block; }
+.laboratorio-agenda-ocupado span { margin-top: 3px; font-size: .75rem; }
+.laboratorio-agenda-vazio { color: #aaa5a1; }
+.laboratorio-agenda-ajuda { margin-top: 8px; }
+.panorama-dialogo { width: min(960px, calc(100% - 32px)); max-width: none; max-height: calc(100% - 32px); padding: 20px; border: 1px solid var(--linha); border-radius: var(--raio); color: var(--tinta); }
+.panorama-dialogo::backdrop { background: #1b1b20cc; }
+.panorama-cabecalho { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.panorama-cabecalho h2 { margin: 0; font-size: 1.4rem; }
+.panorama-cabecalho button { cursor: pointer; }
+.panorama-instrucao, .panorama-alternativa { margin: 10px 0; font-size: .85rem; }
+.panorama-visor { width: 100%; height: min(60vh, 550px); min-height: 220px; background: var(--grafite); }
 
 /* Tópicos e contato */
 .grade-topicos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }

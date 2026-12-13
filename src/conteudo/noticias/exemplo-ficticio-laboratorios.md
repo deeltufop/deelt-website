@@ -5,7 +5,7 @@ data_expiracao: ""
 titulo: "[Exemplo fictício] Um olhar sobre os laboratórios"
 resumo: "Exemplo de apresentação das atividades práticas na formação em engenharia."
 autor: "Exemplo fictício"
-origem: "DEELT"
+origem: "COEE"
 destaque: "não"
 ---
 

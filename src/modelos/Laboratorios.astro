@@ -2,24 +2,104 @@
 /* Modelo: laboratórios (conteúdo estático de src/data/laboratorios.js). */
 import { laboratorios } from "../data/laboratorios.js";
 import circuito from "../assets/images/circuito.svg";
+import { paginas } from "../config/navegacao.js";
+import { href } from "../scripts/caminhos.js";
 interface Props { tipo: string; titulo: string }
 const { tipo, titulo } = Astro.props;
 const lista = laboratorios.filter((l) => l.tipo === tipo);
+const detalhes = paginas.find((p) => p.id === "infraestrutura")?.subpaginas ?? [];
 ---
 <h2 class="subtitulo">{titulo}</h2>
 <div class="grade-laboratorios">
   {lista.map((l, i) => (
     <article class="card-laboratorio">
-      <img src={l.foto || circuito.src} alt={l.foto ? `Foto do ${l.nome}` : ""} loading="lazy" />
+      {l.panorama ? (
+        <button type="button" class="laboratorio-foto-360" data-abrir-panorama={l.panorama} aria-label={`Abrir visita 360° do ${l.nome}`}>
+          <img src={l.foto} alt="" loading="lazy" />
+          <span>Ver em 360° ↗</span>
+        </button>
+      ) : <img src={l.foto || circuito.src} alt={l.foto ? `Foto do ${l.nome}` : ""} loading="lazy" />}
       <div>
         <h3>{i + 1}. {l.nome}</h3>
         <dl>
           <div><dt>Local</dt><dd>Sala {l.sala}</dd></div>
           {l.coordenador && <div><dt>Coordenador</dt><dd>{l.coordenador}</dd></div>}
           {l.tecnico && <div><dt>Técnico</dt><dd>{l.tecnico}</dd></div>}
+          {l.tecnicos && <div><dt>Técnicos</dt><dd>{l.tecnicos}</dd></div>}
         </dl>
+        {detalhes.filter((d) => d.id === l.slug).map((d) => <a class="link-seta" href={href(d.caminho)}>Conhecer o laboratório →</a>)}
         {l.tour360 && <a class="link-seta" href={l.tour360}>Visita 360° ↗</a>}
+        {l.panorama && <noscript><a class="link-seta" href={l.panorama}>Ver foto panorâmica ↗</a></noscript>}
       </div>
     </article>
   ))}
 </div>
+{lista.some((l) => l.panorama) && <dialog class="panorama-dialogo" aria-labelledby="panorama-titulo">
+  <div class="panorama-cabecalho">
+    <h2 id="panorama-titulo">Visita 360°</h2>
+    <button type="button" class="botao-contorno" data-fechar-panorama>Fechar</button>
+  </div>
+  <p class="panorama-instrucao">Arraste a imagem ou use as setas do teclado para explorar.</p>
+  <div class="panorama-visor" data-panorama-visor></div>
+  <p data-panorama-estado role="status">Carregando imagem…</p>
+  <p class="panorama-alternativa"><a data-panorama-arquivo href="">Abrir foto panorâmica</a></p>
+</dialog>}
+<script>
+  import "@photo-sphere-viewer/core/index.css";
+
+  const dialogo = document.querySelector<HTMLDialogElement>(".panorama-dialogo");
+  if (dialogo) {
+    const visor = dialogo.querySelector<HTMLElement>("[data-panorama-visor]")!;
+    const estado = dialogo.querySelector<HTMLElement>("[data-panorama-estado]")!;
+    const arquivo = dialogo.querySelector<HTMLAnchorElement>("[data-panorama-arquivo]")!;
+    let visualizador: import("@photo-sphere-viewer/core").Viewer | undefined;
+    let abertura = 0;
+
+    document.querySelectorAll<HTMLButtonElement>("[data-abrir-panorama]").forEach((botao) => {
+      botao.addEventListener("click", async () => {
+        const panorama = botao.dataset.abrirPanorama;
+        if (!panorama) return;
+        const atual = ++abertura;
+        arquivo.href = panorama;
+        estado.hidden = false;
+        estado.textContent = "Carregando imagem…";
+        dialogo.showModal();
+        try {
+          const { Viewer } = await import("@photo-sphere-viewer/core");
+          if (!dialogo.open || atual !== abertura) return;
+          visualizador = new Viewer({
+            container: visor,
+            keyboard: "always",
+            navbar: ["zoom", "move", "fullscreen"],
+            lang: {
+              zoom: "Zoom", zoomOut: "Afastar", zoomIn: "Aproximar",
+              moveUp: "Mover para cima", moveDown: "Mover para baixo",
+              moveLeft: "Mover para a esquerda", moveRight: "Mover para a direita",
+              fullscreen: "Tela cheia", loading: "Carregando…", menu: "Menu", close: "Fechar",
+              loadError: "Não foi possível carregar a imagem.",
+              webglError: "Seu navegador não suporta a visualização 360°."
+            }
+          });
+          visualizador.addEventListener("ready", () => { estado.hidden = true; }, { once: true });
+          await visualizador.setPanorama(panorama);
+        } catch (erro) {
+          console.error("Erro ao iniciar o visualizador 360°:", erro);
+          if (dialogo.open && atual === abertura) estado.textContent = "Não foi possível abrir a visita 360°. Use o link para abrir a foto.";
+        }
+      });
+    });
+    dialogo.querySelector<HTMLButtonElement>("[data-fechar-panorama]")!.addEventListener("click", () => dialogo.close());
+    dialogo.addEventListener("keydown", (evento) => {
+      if (evento.key === "Escape" && !document.fullscreenElement) {
+        evento.preventDefault();
+        evento.stopPropagation();
+        dialogo.close();
+      }
+    }, true);
+    dialogo.addEventListener("close", () => {
+      abertura++;
+      visualizador?.destroy();
+      visualizador = undefined;
+    });
+  }
+</script>
