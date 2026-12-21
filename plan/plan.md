@@ -1,6 +1,6 @@
 # Plano do site do DEELT
 
-Versão em texto do `site DEELT.drawio` (os wireframes continuam no Draw.io), com as decisões tomadas até 12/12/2026.
+Versão em texto do `site DEELT.drawio` (os wireframes continuam no Draw.io), com as decisões tomadas até 12/12/2026. A **seção 8** registra a rodada de 20/12/2026 (conteúdo estático e ajustes de design) e é por onde retomar.
 Itens marcados **[EM CONSTRUÇÃO]** ainda não foram discutidos ou decididos. No site, eles aparecem com uma faixa amarela "Em construção".
 
 ---
@@ -32,7 +32,7 @@ Legenda das fontes: **E** = estático (muda com deploy) · **P** = planilha · *
 | Contatos | Secretaria, endereço, mapa, chefia **E + P** | |
 
 - **Colegiados:** todos usam a mesma rota e o mesmo modelo, `/colegiados/<sigla>/<seção>/`. Para criar um colegiado, basta acrescentar um registro em `src/config/colegiados.js`.
-- **CO_1…CO_4** do Draw.io são os demais colegiados. [EM CONSTRUÇÃO: quais são?]
+- **CO_1…CO_4** do Draw.io são os colegiados dos cursos tecnólogos (um por curso). Ver seção 8.
 - **Notícias de Comunicação e do COEE** vêm dos mesmos arquivos Markdown e são filtradas pelo campo `origem`.
 - **NDE:** aparece em *COEE › Integrantes*, como segundo grupo (órgão `NDE` na aba `funcoes`).
 
@@ -127,14 +127,14 @@ O Google Docs serve para redação e exportação. A secretaria acrescenta o cab
 ## 6. Pendências e conferências
 
 **Conteúdo e dados**
-- [ ] Quais são os colegiados CO_1…CO_4?
+- [x] CO_1…CO_4 = colegiados dos tecnólogos (seção 8). Faltam siglas e nomes oficiais.
 - [ ] E-mail, telefone, horário e sala da secretaria do DEELT (`src/config/site.js`).
 - [ ] Links de "Minha UFOP", "Meu ICEA", Manual do aluno, Bolsas e auxílios, Moodle e Portal do aluno.
 - [ ] Link do formulário de sugestões do rodapé.
 - [ ] O que vai no **Destaque** do Início (no Draw.io era o banner "Tecnólogos", só uma referência) e as fotos do carrossel.
 - [ ] Texto da História do departamento.
 - [ ] Laboratórios: lista real, salas, responsáveis, fotos e onde hospedar a foto 360° (Momento360?).
-- [ ] Pós-graduação: conteúdo.
+- [ ] Pós-graduação: texto curto + link do PPGEE (seção 8).
 
 **Códigos e normas**
 - [ ] Atividades extracurriculares: ATV075 (plano) ou ATV100 (site antigo do COEE)?
@@ -163,3 +163,73 @@ O Google Docs serve para redação e exportação. A secretaria acrescenta o cab
 5. Notícias e eventos via Markdown: migrar as publicações desejadas da planilha antiga.
 6. Subir a planilha real e ligar o `googleSheetId`.
 7. Preencher as pendências da seção 6 e publicar no endereço definitivo.
+
+---
+
+## 8. Rodada de 20/12/2026 — conteúdo estático e ajustes de design
+
+Objetivo: tirar os placeholders das páginas estáticas, usando o texto dos sites antigos ([siteCoee](https://thainanst.github.io/siteCoee/paginas/inicio.html) e [deelt.ufop.br](https://deelt.ufop.br/)) como base. Thainan atualiza os dados depois; as pessoas revisam.
+
+### 8.1 Princípios desta rodada
+
+- **Uma fonte de verdade: o repositório.** Não haverá documentos de texto paralelos. A revisão é feita no site (GitHub Pages ou `npm run dev`). Se algum revisor precisar de um arquivo para comentar, gera-se um PDF/Doc *a partir do site*, descartável.
+- **Tom:** formal, institucional, terceira pessoa, enxuto. Elementos visuais (ex.: linha do tempo) são bem-vindos, sempre com as cores e fontes do `global.css`.
+- **Dado não confirmado** fica escrito, com a faixa "Em construção" dizendo o que conferir.
+- **Não quebrar o que funciona:** mudanças pequenas, uma etapa por vez, cada etapa funcionando sozinha.
+
+### 8.2 Decisões
+
+**Laboratórios** (Departamento › Infraestrutura e Pesquisa › Laboratórios)
+- **Todos** os laboratórios seguem o modelo do Lab de Eletrônica Digital: card + abas (Normas e funcionamento, Equipe, Calendário e turmas, Monitoria). Hoje só o Digital tem abas, com dados fictícios em `src/data/laboratorio-digital-exemplo.js`.
+- Generalizar: as abas passam a ser geradas para cada laboratório a partir de um registro (mesmo padrão DRY de `colegiados.js`), sem copiar páginas.
+- Dados que mudam (coordenador, técnicos) virão da **planilha**. Documentos (normas etc.) entram como **links**. A sincronia com a planilha é feita por Thainan *depois* que o design estiver pronto; até lá, os dados ficam em `src/data/laboratorios.js`.
+- Conteúdo inicial: laboratórios e descrições da [página de infraestrutura do siteCoee](https://thainanst.github.io/siteCoee/paginas/infraestrutura-23599d9846.html) (Sistemas Elétricos Industriais, Controle e Automação, Radiofrequência, Sistemas de Telecomunicações…) e as fotos/nomes de deelt.ufop.br (Máquinas, Telecom).
+
+**Visualização em cards ou linhas**
+- Laboratórios, Técnicos e Docentes ganham um alternador **Cards / Linhas** (lista compacta). Um único componente/estilo serve às três páginas.
+
+**Ensino › Graduação** (segue deelt.ufop.br e o wireframe "Ensino" do Draw.io)
+- Menu lateral: Graduação › **Engenharia Elétrica** e **Tecnólogos**; **Pós-graduação** (no wireframe aparece como "Pesquisa", mas é o link da pós).
+- **Engenharia Elétrica** tem abas: **Disciplinas e ênfase**, **Avaliação do curso**, **Bolsas na graduação**, **FAQs**.
+- **Tecnólogos:** uma página por curso, como em deelt.ufop.br, **sem abas por enquanto** (ainda não há avaliação do curso). Cada página traz seções corridas: apresentação, PPC, matriz curricular, áreas de atuação etc. Referência de organização: página de curso do DECSI (Objetivos, Avaliações e reconhecimento, Estrutura e grade curricular, Áreas de atuação; menu lateral com Estágios, Grade curricular e NDE). Quando houver conteúdo, o mesmo registro do curso pode ganhar abas.
+- **FAQs:** rascunho a partir das dúvidas recorrentes do COEE (TCC, estágio, ênfase, aproveitamento, atividades extracurriculares, extensão), com ideias de organização do site do DECSI. Formato: sanfona (perguntas abertas uma a uma), em arquivo de dados.
+- Proposta DRY: um registro por curso (ex.: `src/config/cursos.js`) gera as páginas e as abas, como em `colegiados.js`. O mesmo registro alimenta o bloco "Cursos" do Início e liga cada curso ao seu colegiado.
+- **Matriz curricular:** [matriz interativa](https://deeltufop.github.io/matriz_curricular_ee/). Por enquanto, link na aba "Disciplinas e ênfase"; integração (iframe ou componente) decidida depois.
+- Tecnólogos (os "novos cursos" do DEELT): Automação Industrial, Eletrônica Industrial, Eletrotécnica Industrial e Energias Renováveis. Texto inicial a partir de deelt.ufop.br.
+
+**Ensino › Pós-graduação**
+- Um ou dois parágrafos sobre o PPGEE e o link para https://ppgee.ufop.br/.
+
+**Colegiados**
+- Um colegiado por curso: COEE + um para cada tecnólogo (CO_1…CO_4). Basta acrescentar registros em `colegiados.js` quando houver siglas e nomes.
+- Os textos de orientação de Documentos já estão como Thainan quer; o que ainda é placeholder será integrado por ele depois. **Fora do escopo desta rodada**, exceto o parágrafo do NDE.
+- **NDE:** continua dentro de cada colegiado, em *Integrantes* (segundo grupo). Acrescentar um parágrafo "O que é o NDE" acima da lista. Sem página própria.
+
+**Início** (no estilo do [DECSI](https://decsi.ufop.br/))
+- Blocos: banner/anúncios, notícias, eventos, acesso rápido, cursos, colegiados, pesquisa e extensão.
+- O banner começa anunciando os **cursos tecnólogos**.
+- É mudança de layout, não só de texto: etapa própria (8.3).
+
+**Departamento › História**
+- Texto institucional + **linha do tempo** como componente reutilizável, com os marcos em arquivo de dados.
+- Fonte: página "História" de deelt.ufop.br e siteCoee. Datas não confirmadas ficam marcadas.
+
+### 8.3 Ordem de execução
+
+Cada etapa termina com o site rodando (`npm run build` sem erro) e é revisada antes da próxima. Commit e push são feitos por Thainan.
+
+1. ✔ **Laboratórios** (20/12): abas geradas para todo laboratório com `slug` em `src/data/laboratorios.js` (ensino e pesquisa, via `modelos/LaboratorioDetalhe.astro`); 6 labs do siteCoee incluídos (descrição, equipamentos, disciplinas); abas vazias mostram aviso; o conteúdo fictício ficou só no Lab de Eletrônica Digital; alternador Cards/Linhas em Infraestrutura, Laboratórios de pesquisa, Técnicos e Docentes. Imagens citadas pelo nome do arquivo (`src/scripts/imagens.js`). **A conferir:** salas, coordenação, técnicos, fotos e o nome "Laboratório de Sistemas Elétricos Industriais" × "Lab de Máquinas" do deelt.ufop.br.
+2. **Ensino:** registro de cursos (EE + tecnólogos), abas, textos; link da matriz; Pós-graduação.
+3. **NDE:** parágrafo em Integrantes.
+4. **História:** texto + componente de linha do tempo.
+5. **Início estilo DECSI:** banner dos tecnólogos, blocos de cursos, colegiados, pesquisa e extensão.
+6. (Thainan) Sincronizar laboratórios com a planilha; integrar textos dos colegiados; ligar a matriz.
+
+### 8.4 Em aberto nesta rodada
+
+- [x] "Pesquisa" no menu lateral do wireframe Ensino = link da Pós-graduação.
+- [x] Tecnólogos: uma página por curso, sem abas por enquanto.
+- [x] FAQs: rascunhar a partir das dúvidas do COEE, com ideias do DECSI.
+- [ ] **Aba de laboratórios na planilha:** colunas propostas `laboratorio*, sala, tipo, coordenador, tecnicos, foto, tour360, publicar` + documentos na aba `documentos` com `origem = <laboratório>`. Validar.
+- [ ] **Avaliação do curso:** link do Guia do Estudante/ENADE/CPA a confirmar.
+- [ ] Siglas e nomes oficiais dos colegiados dos tecnólogos.

@@ -11,14 +11,21 @@
  *   wip      → texto curto do que falta decidir (mostra a faixa "Em construção")
  */
 import { colegiados, secoesColegiado } from "./colegiados.js";
+import { laboratorios, paginaDoTipo } from "../data/laboratorios.js";
 
-const caminhoLaboratorioDigital = "departamento/infraestrutura/eletronica-digital/";
-const secoesLaboratorio = [
+/* Abas que todo laboratório com "slug" tem (src/data/laboratorios.js). */
+export const secoesLaboratorio = [
   { id: "normas", rotulo: "Normas e funcionamento", sufixo: "" },
   { id: "equipe", rotulo: "Equipe", sufixo: "equipe/" },
   { id: "calendario", rotulo: "Calendário e turmas", sufixo: "calendario/" },
   { id: "monitoria", rotulo: "Monitoria", sufixo: "monitoria/" }
 ];
+
+/** Subpáginas (uma por laboratório com slug) de um tipo: gera menu, breadcrumb e abas. */
+const subpaginasLaboratorio = (tipo) => laboratorios.filter((l) => l.tipo === tipo && l.slug).map((l) => {
+  const caminho = `${paginaDoTipo[tipo]}${l.slug}/`;
+  return { id: l.slug, rotulo: l.nome, caminho, abas: secoesLaboratorio.map(({ id, rotulo, sufixo }) => ({ id, rotulo, caminho: `${caminho}${sufixo}` })) };
+});
 
 export const navegacao = [
   { id: "inicio", rotulo: "Início", caminho: "" },
@@ -32,11 +39,8 @@ export const navegacao = [
         modelo: "pessoas", props: { vinculo: "Docente", titulo: "Docentes" } },
       { id: "infraestrutura", rotulo: "Infraestrutura", caminho: "departamento/infraestrutura/", fonte: "estatico",
         modelo: "laboratorios", props: { tipo: "ensino", titulo: "Laboratórios de ensino" },
-        wip: "Os demais laboratórios serão incluídos posteriormente.",
-        subpaginas: [{
-          id: "eletronica-digital", rotulo: "Laboratório de Eletrônica Digital", caminho: caminhoLaboratorioDigital,
-          abas: secoesLaboratorio.map(({ id, rotulo, sufixo }) => ({ id, rotulo, caminho: `${caminhoLaboratorioDigital}${sufixo}` }))
-        }] }
+        wip: "Descrições aproveitadas do site antigo do COEE. Salas, coordenação, técnicos e fotos a confirmar.",
+        subpaginas: subpaginasLaboratorio("ensino") }
     ]
   },
   {
@@ -58,7 +62,8 @@ export const navegacao = [
         modelo: "catalogo", props: { secao: "Publicação" }, wip: "Campos da planilha (aba catalogo) ainda são uma proposta." },
       { id: "laboratorios", rotulo: "Laboratórios", caminho: "pesquisa/laboratorios/", fonte: "estatico",
         modelo: "laboratorios", props: { tipo: "pesquisa", titulo: "Laboratórios de pesquisa" },
-        wip: "Lista de laboratórios de pesquisa a definir." }
+        wip: "Lista de laboratórios de pesquisa a definir.",
+        subpaginas: subpaginasLaboratorio("pesquisa") }
     ]
   },
   {

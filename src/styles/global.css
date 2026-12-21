@@ -212,6 +212,9 @@ main { min-height: 55vh; }
 .laboratorio-foto-360 { position: relative; display: block; width: 100%; padding: 0; border: 0; background: var(--grafite); cursor: pointer; }
 .laboratorio-foto-360 span { position: absolute; right: 12px; bottom: 12px; padding: 6px 10px; border-radius: 4px; background: var(--vinho); color: #fff; font: 700 .8rem "Segoe UI", system-ui, sans-serif; }
 .laboratorio-foto-360:hover span { background: var(--vinho-escuro); }
+.laboratorio-panoramas { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 8px 0 0; color: var(--suave); font-size: .82rem; }
+.botao-link { padding: 0; border: 0; background: none; color: var(--vinho-escuro); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.botao-link:hover { color: var(--vinho); }
 .laboratorio-documento .etiqueta, .laboratorio-atendimento .etiqueta { margin-bottom: 10px; }
 .laboratorio-avatar { display: grid; width: 72px; height: 72px; margin-bottom: 12px; place-items: center; border: 2px solid #d5aa40; border-radius: 50%; background: #f3ead4; color: var(--vinho-escuro); font-family: Georgia, serif; font-size: 1.8rem; }
 .laboratorio-agenda-rolagem { overflow-x: auto; border: 1px solid var(--linha); border-radius: var(--raio); background: #fff; }
@@ -228,11 +231,26 @@ main { min-height: 55vh; }
 .laboratorio-agenda-ajuda { margin-top: 8px; }
 .panorama-dialogo { width: min(960px, calc(100% - 32px)); max-width: none; max-height: calc(100% - 32px); padding: 20px; border: 1px solid var(--linha); border-radius: var(--raio); color: var(--tinta); }
 .panorama-dialogo::backdrop { background: #1b1b20cc; }
-.panorama-cabecalho { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
-.panorama-cabecalho h2 { margin: 0; font-size: 1.4rem; }
-.panorama-cabecalho button { cursor: pointer; }
-.panorama-instrucao, .panorama-alternativa { margin: 10px 0; font-size: .85rem; }
-.panorama-visor { width: 100%; height: min(60vh, 550px); min-height: 220px; background: var(--grafite); }
+.panorama-dialogo [hidden] { display: none !important; }
+.panorama-cabecalho { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+.panorama-cabecalho h2 { margin: 2px 0 0; font-size: 1.5rem; }
+.panorama-cabecalho button { flex: 0 0 auto; cursor: pointer; }
+.panorama-chapeu { color: var(--vinho); font-size: .72rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.panorama-local { margin: 4px 0 0; color: var(--suave); font-size: .88rem; }
+.panorama-moldura { position: relative; overflow: hidden; border-radius: 6px; }
+.panorama-visor { width: 100%; height: min(58vh, 520px); min-height: 220px; background: var(--grafite); }
+.panorama-legenda { position: absolute; top: 12px; left: 12px; z-index: 5; max-width: calc(100% - 24px); padding: 7px 12px; border-left: 3px solid var(--ouro); border-radius: 4px; background: #1b1b20d9; color: #fff; font-size: .85rem; font-weight: 700; pointer-events: none; }
+.panorama-estado { margin: 8px 0 0; color: var(--suave); font-size: .85rem; }
+.panorama-trocar { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 12px 0 0; color: var(--suave); font-size: .82rem; }
+.panorama-trocar button { padding: 5px 11px; border: 1px solid var(--linha); border-radius: 20px; background: #fff; color: var(--vinho-escuro); font: inherit; font-weight: 700; cursor: pointer; }
+.panorama-trocar button[aria-pressed="true"] { border-color: var(--vinho); background: var(--vinho); color: #fff; }
+.panorama-info { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 20px; margin-top: 14px; }
+.panorama-texto { margin: 0; color: #45444d; font-size: .92rem; }
+.panorama-destaques { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+.panorama-destaques li { padding: 3px 10px; border-radius: 20px; background: var(--superficie); color: var(--tinta); font-size: .76rem; }
+.panorama-acoes { display: grid; align-content: start; gap: 6px; font-size: .85rem; }
+.panorama-acoes .link-seta { margin-top: 0; }
+.panorama-instrucao { margin: 4px 0 0; color: var(--suave); font-size: .78rem; }
 
 /* Tópicos e contato */
 .grade-topicos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
@@ -314,6 +332,41 @@ main { min-height: 55vh; }
 .rodape li { margin-bottom: 4px; }
 .rodape-base { padding-block: 12px; background: var(--carvao); color: #cfcdd2; font-size: .76rem; }
 
+/* Laboratório: descrição, equipamentos e disciplinas */
+.card-laboratorio-resumo { margin: 0 0 10px; color: var(--suave); font-size: .86rem; }
+.laboratorio-sobre { margin-bottom: 18px; }
+.laboratorio-listas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 24px; }
+.laboratorio-listas h2 { font-size: 1.05rem; }
+.laboratorio-listas ul { margin: 8px 0 0; padding-left: 18px; color: #45444d; font-size: .88rem; }
+.laboratorio-listas li { margin-bottom: 4px; }
+
+/* Alternar visualização: cards / linhas (components/AlternarVisualizacao.astro) */
+.visualizacao-controle { display: flex; justify-content: flex-end; gap: 0; margin: -4px 0 12px; }
+.visualizacao-controle button { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--linha); background: #fff; color: var(--suave); font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; }
+.visualizacao-controle button:first-child { border-radius: 4px 0 0 4px; }
+.visualizacao-controle button:last-child { border-left: 0; border-radius: 0 4px 4px 0; }
+.visualizacao-controle button[aria-pressed="true"] { border-color: var(--vinho); background: var(--vinho); color: #fff; }
+.visualizacao-controle button:last-child[aria-pressed="true"] { border-left: 1px solid var(--vinho); }
+.visualizacao-controle svg { width: 14px; height: 14px; fill: currentColor; }
+[data-visualizacao="linhas"] .grade-pessoas, [data-visualizacao="linhas"] .grade-laboratorios { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+[data-visualizacao="linhas"] .card-pessoa { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 14px; align-items: start; padding: 10px 14px; text-align: left; }
+[data-visualizacao="linhas"] .card-pessoa > :not(.retrato) { grid-column: 2; }
+[data-visualizacao="linhas"] .card-pessoa .retrato { grid-row: 1 / span 4; width: 56px; height: 56px; margin: 0; }
+[data-visualizacao="linhas"] .card-pessoa .retrato svg { width: 46px; }
+[data-visualizacao="linhas"] .card-pessoa h3 { margin-bottom: 4px; }
+[data-visualizacao="linhas"] .card-pessoa .papel { justify-self: start; }
+[data-visualizacao="linhas"] .card-pessoa > p { margin-top: 4px; }
+[data-visualizacao="linhas"] .card-pessoa > p.area-cor { justify-self: start; }
+[data-visualizacao="linhas"] .card-pessoa-contato { margin-top: 4px; }
+[data-visualizacao="linhas"] .card-pessoa-links { justify-content: flex-start; margin-top: 6px; }
+[data-visualizacao="linhas"] .card-pessoa-links a { width: 30px; height: 30px; }
+[data-visualizacao="linhas"] .card-pessoa-links svg { width: 18px; height: 18px; }
+@media (min-width: 761px) {
+  [data-visualizacao="linhas"] .card-laboratorio { display: grid; grid-template-columns: 200px minmax(0, 1fr); }
+  [data-visualizacao="linhas"] .card-laboratorio img { height: 100%; aspect-ratio: auto; min-height: 110px; }
+  [data-visualizacao="linhas"] .card-laboratorio > div { padding: 10px 16px; }
+}
+
 /* ---------- Responsivo ---------- */
 @media (max-width: 960px) {
   .menu-item > a { padding-inline: 11px; font-size: .86rem; }
@@ -338,6 +391,10 @@ main { min-height: 55vh; }
   .submenu a:hover { background: transparent; color: #fff; }
   .secao-grade { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .lateral-caixa summary { pointer-events: auto; cursor: pointer; }
+  .laboratorio-listas { grid-template-columns: minmax(0, 1fr); }
+  .panorama-info { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .panorama-dialogo { padding: 14px; }
+  .panorama-legenda { top: 8px; left: 8px; padding: 5px 9px; font-size: .74rem; }
   .inicio-topo, .inicio-colunas, .grade-contato, .calendario, .grade-laboratorios, .grade-topicos, .grade-catalogo, .secao .grade-noticias, .filtro { grid-template-columns: minmax(0, 1fr); }
   .calendario-painel { border-right: 0; border-bottom: 1px solid var(--linha); }
   .acesso-rapido { grid-template-columns: minmax(0, 1fr); }

@@ -1,0 +1,10 @@
+---
+/* Abas de cada laboratório de pesquisa (src/data/laboratorios.js). */
+import LaboratorioDetalhe from "../../../modelos/LaboratorioDetalhe.astro";
+import { rotasLaboratorios } from "../../../scripts/laboratorio-paginas.js";
+
+export function getStaticPaths() {
+  return rotasLaboratorios("laboratorios");
+}
+---
+<LaboratorioDetalhe {...Astro.props} />

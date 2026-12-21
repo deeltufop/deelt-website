@@ -1,0 +1,136 @@
+---
+/*
+ * Modelo: páginas de um laboratório (uma por aba).
+ * Usado por pages/departamento/infraestrutura/[...laboratorio].astro e
+ * pages/pesquisa/laboratorios/[...laboratorio].astro.
+ */
+import Secao from "../layouts/Secao.astro";
+import { diasSemana, primeiraHora, montarSemana } from "../scripts/semana-laboratorio.js";
+
+const { laboratorio, aba, conteudo } = Astro.props;
+const { documentos, equipe, utilizacao, monitoria, ficticio } = conteudo;
+const semana = aba.id === "calendario" && utilizacao.length ? montarSemana(utilizacao) : [];
+const local = laboratorio.sala ? `Sala ${laboratorio.sala}` : "Local a confirmar";
+---
+<Secao caminho={aba.caminho} descricao={`${local} · Departamento de Engenharia Elétrica`} wip={laboratorio.wip ?? ""}>
+  {ficticio && <p class="nota-wip"><strong>Conteúdo fictício para demonstração.</strong> Documentos, nomes, turmas e horários desta página não são informações oficiais.</p>}
+
+  {aba.id === "normas" && (
+    <div>
+      {laboratorio.descricao?.length > 0 && (
+        <section class="texto-corrido laboratorio-sobre">
+          <h2 class="subtitulo">Sobre o laboratório</h2>
+          {laboratorio.descricao.map((paragrafo) => <p>{paragrafo}</p>)}
+        </section>
+      )}
+      {(laboratorio.equipamentos?.length > 0 || laboratorio.disciplinas?.length > 0) && (
+        <div class="laboratorio-listas">
+          {laboratorio.equipamentos?.length > 0 && (
+            <section class="card-topico">
+              <h2>Equipamentos</h2>
+              <ul>{laboratorio.equipamentos.map((item) => <li>{item}</li>)}</ul>
+            </section>
+          )}
+          {laboratorio.disciplinas?.length > 0 && (
+            <section class="card-topico">
+              <h2>Disciplinas atendidas</h2>
+              <ul>{laboratorio.disciplinas.map((item) => <li>{item}</li>)}</ul>
+            </section>
+          )}
+        </div>
+      )}
+      <section>
+        <h2 class="subtitulo">Normas e funcionamento</h2>
+        {documentos.length ? (
+          <>
+            <p class="texto-apoio">Documentos que orientam a utilização do laboratório.</p>
+            <div class="grade-catalogo">
+              {documentos.map((documento) => (
+                <article class="card-catalogo laboratorio-documento">
+                  {ficticio && <span class="etiqueta">Documento ilustrativo</span>}
+                  <h3>{documento.link ? <a href={documento.link}>{documento.titulo}</a> : documento.titulo}</h3>
+                  {documento.resumo && <p>{documento.resumo}</p>}
+                  {ficticio && <span class="card-meta">Arquivo não disponível nesta demonstração</span>}
+                  {!ficticio && documento.link && <a class="link-seta" href={documento.link}>Abrir documento ↗</a>}
+                </article>
+              ))}
+            </div>
+          </>
+        ) : <p class="lista-vazia">Os documentos do laboratório (normas de funcionamento, normas de segurança, mapa de riscos) ainda não foram publicados.</p>}
+      </section>
+    </div>
+  )}
+
+  {aba.id === "equipe" && (equipe.length ? equipe.map((grupo) => (
+    <section>
+      <h2 class="subtitulo">{grupo.titulo}</h2>
+      <div class="grade-pessoas">
+        {grupo.pessoas.map((pessoa) => (
+          <article class="card-pessoa">
+            <div class="laboratorio-avatar" aria-hidden="true">{pessoa.nome.replace(/^(Prof(a)?\.\s*)/, "").charAt(0)}</div>
+            <h3>{pessoa.nome}</h3>
+            {pessoa.funcao && <span class="papel">{pessoa.funcao}</span>}
+            {pessoa.titulacao && <p>{pessoa.titulacao}</p>}
+          </article>
+        ))}
+      </div>
+    </section>
+  )) : <p class="lista-vazia">A equipe do laboratório ainda não foi cadastrada.</p>)}
+
+  {aba.id === "calendario" && (
+    <section>
+      <h2 class="subtitulo">Calendário e turmas</h2>
+      {semana.length ? (
+        <>
+          <p class="texto-apoio">{ficticio ? "Exemplo de uma semana de utilização, de segunda a sexta-feira. Horários vazios não indicam disponibilidade real." : "Semana de utilização do laboratório, de segunda a sexta-feira."}</p>
+          <div class="laboratorio-agenda-rolagem" role="region" aria-label="Calendário semanal; role horizontalmente para ver todos os dias" tabindex="0">
+            <table class="laboratorio-agenda">
+              <caption>{ficticio ? "Semana ilustrativa de utilização do laboratório" : "Semana de utilização do laboratório"}</caption>
+              <thead><tr><th scope="col">Horário</th>{diasSemana.map((dia) => <th scope="col">{dia}</th>)}</tr></thead>
+              <tbody>
+                {semana.map((linha, indice) => (
+                  <tr>
+                    <th scope="row">{String(primeiraHora + indice).padStart(2, "0")}h</th>
+                    {linha.map((atividade) => atividade === false ? null : atividade ? (
+                      <td rowspan={atividade.fim - atividade.inicio} class="laboratorio-agenda-ocupado">
+                        <strong>{atividade.titulo}</strong>
+                        <span>{atividade.inicio}h–{atividade.fim}h</span>
+                        <span>{atividade.detalhe}</span>
+                      </td>
+                    ) : <td><span class="laboratorio-agenda-vazio">—</span></td>)}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="card-meta laboratorio-agenda-ajuda">Em telas menores, deslize a tabela para ver os demais dias.</p>
+        </>
+      ) : <p class="lista-vazia">O calendário de turmas do laboratório ainda não foi publicado.</p>}
+    </section>
+  )}
+
+  {aba.id === "monitoria" && (monitoria ? (
+    <div>
+      <section>
+        <h2 class="subtitulo">Seleção</h2>
+        <div class="card-catalogo"><p>{monitoria.selecao}</p>{ficticio && <span class="card-meta">Edital não disponível nesta demonstração</span>}</div>
+      </section>
+      <section>
+        <h2 class="subtitulo">Agenda de atendimento</h2>
+        <div class="grade-catalogo">
+          {monitoria.atendimentos.map((atendimento) => (
+            <article class="card-catalogo laboratorio-atendimento">
+              {ficticio && <span class="etiqueta">Horário ilustrativo</span>}
+              <h3>{atendimento.dia} · {atendimento.horario}</h3>
+              <p>{atendimento.local}<br />{atendimento.responsavel}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section>
+        <h2 class="subtitulo">Solicitar atendimento</h2>
+        <div class="card-catalogo"><p>{monitoria.solicitacao}</p>{ficticio && <span class="card-meta">Formulário não disponível nesta demonstração</span>}</div>
+      </section>
+    </div>
+  ) : <p class="lista-vazia">Não há monitoria cadastrada para este laboratório.</p>)}
+</Secao>

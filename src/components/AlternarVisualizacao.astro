@@ -1,0 +1,39 @@
+---
+/*
+ * Alterna uma lista entre "cards" e "linhas" (lista compacta).
+ * Envolve a lista: <AlternarVisualizacao chave="docentes"> …lista… </AlternarVisualizacao>
+ * O CSS de cada lista em modo linhas fica em global.css ([data-visualizacao="linhas"]).
+ * A escolha fica guardada no navegador por "chave".
+ */
+interface Props { chave: string; rotulo?: string }
+const { chave, rotulo = "Visualização" } = Astro.props;
+---
+<div class="visualizacao" data-visualizacao="cards" data-chave-visualizacao={chave}>
+  <div class="visualizacao-controle" role="group" aria-label={rotulo}>
+    <button type="button" data-modo="cards" aria-pressed="true">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1" /><rect x="9" y="1" width="6" height="6" rx="1" /><rect x="1" y="9" width="6" height="6" rx="1" /><rect x="9" y="9" width="6" height="6" rx="1" /></svg>
+      Cards
+    </button>
+    <button type="button" data-modo="linhas" aria-pressed="false">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="2" width="14" height="3" rx="1" /><rect x="1" y="6.5" width="14" height="3" rx="1" /><rect x="1" y="11" width="14" height="3" rx="1" /></svg>
+      Linhas
+    </button>
+  </div>
+  <slot />
+</div>
+<script>
+  const ler = (chave: string) => { try { return localStorage.getItem(`visualizacao:${chave}`); } catch { return null; } };
+  const gravar = (chave: string, modo: string) => { try { localStorage.setItem(`visualizacao:${chave}`, modo); } catch { /* sem armazenamento */ } };
+
+  document.querySelectorAll<HTMLElement>("[data-chave-visualizacao]").forEach((caixa) => {
+    const chave = caixa.dataset.chaveVisualizacao!;
+    const botoes = caixa.querySelectorAll<HTMLButtonElement>(":scope > .visualizacao-controle [data-modo]");
+    const aplicar = (modo: string) => {
+      caixa.dataset.visualizacao = modo;
+      botoes.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.modo === modo)));
+    };
+    const salvo = ler(chave);
+    if (salvo === "cards" || salvo === "linhas") aplicar(salvo);
+    botoes.forEach((b) => b.addEventListener("click", () => { aplicar(b.dataset.modo!); gravar(chave, b.dataset.modo!); }));
+  });
+</script>

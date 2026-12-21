@@ -9,7 +9,8 @@
     "preview": "astro preview",
     "planilha:baixar": "node scripts/baixar-planilha.mjs",
     "planilha": "node scripts/gerar-planilha.mjs",
-    "planilha:csv": "node scripts/xlsx-para-csv.mjs"
+    "planilha:csv": "node scripts/xlsx-para-csv.mjs",
+    "test": "node --test"
   },
   "dependencies": {
     "@photo-sphere-viewer/core": "^5.15.1",

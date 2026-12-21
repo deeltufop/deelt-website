@@ -6,14 +6,51 @@ O plano completo (decisões, mapa do site, planilha e pendências) está em **[p
 
 ## Rodar localmente
 
-```sh
-npm install
-npm run dev          # abre em http://localhost:4321/deelt-website/
-npm run build        # gera dist/
-npm run preview      # serve o dist/
+Requisitos: Node.js 22 ou superior (`node -v` para conferir).
+
+**1. Abrir o terminal na pasta do projeto** (PowerShell, no Windows):
+
+```powershell
+cd "T:\DOCUMENTS\30 - GITHUB\deelt-website"
 ```
 
-No Windows com fnm: `fnm env --shell powershell | Out-String | Invoke-Expression` antes do `npm run dev`.
+Se o Node foi instalado com o fnm, ative-o antes, em cada terminal novo:
+
+```powershell
+fnm env --shell powershell | Out-String | Invoke-Expression
+```
+
+**2. Instalar as dependências** (só na primeira vez ou quando o `package.json` mudar):
+
+```sh
+npm install
+```
+
+**3. Comandos do dia a dia:**
+
+```sh
+npm run dev          # site de desenvolvimento em http://localhost:4321/deelt-website/ (atualiza ao salvar; Ctrl+C para parar)
+npm run build        # gera o site final em dist/ (apaga o dist/ anterior)
+npm run preview      # serve o dist/ gerado pelo build, para conferir antes de publicar
+npm test             # roda os testes automáticos (src/scripts/*.test.js e scripts/*.test.mjs)
+```
+
+**4. Antes de fazer commit**, confira que nada quebrou:
+
+```sh
+npm test
+npm run build
+```
+
+Os dois devem terminar sem erro (o build informa quantas páginas gerou). Avisos de tamanho de *chunk* podem ser ignorados.
+
+**Planilha** (ver seção *Planilha* abaixo):
+
+```sh
+npm run planilha         # gera de novo planilha/base-deelt.xlsx e os CSV de exemplo (sobrescreve o .xlsx)
+npm run planilha:csv     # atualiza os CSV de public/dados/ a partir do .xlsx preenchido
+npm run planilha:baixar  # baixa a cópia da planilha do Google para public/dados/copia/
+```
 
 ## Onde mexer
 
@@ -26,7 +63,8 @@ No Windows com fnm: `fnm env --shell powershell | Out-String | Invoke-Expression
 | Ligar a planilha do Google | `googleSheetId` em `src/config/planilha.js` |
 | Cores e visual | `src/styles/global.css` |
 | Cores e nomes das áreas dos docentes | variáveis `--area-*` em `src/styles/global.css` e nomes em `src/config/areas-docentes.js` |
-| Laboratórios e responsáveis | `src/data/laboratorios.js` (dados fixos até existir aba na planilha) |
+| Laboratórios (criar um novo, descrição, equipamentos, responsáveis, documentos) | `src/data/laboratorios.js`: um registro por laboratório; com `slug`, as abas são geradas sozinhas (dados fixos até existir aba na planilha) |
+| Alternar cards/linhas | `src/components/AlternarVisualizacao.astro` + regras `[data-visualizacao="linhas"]` em `global.css` |
 | Cards das listas (notícia, pessoa, documento…) | `src/scripts/listas.js` |
 
 ## Planilha

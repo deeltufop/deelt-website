@@ -1,6 +1,7 @@
 ---
 /* Modelo: pessoas de um vínculo (Docentes, Técnicos). Fonte: aba "pessoas". */
 import ListaPlanilha from "../components/ListaPlanilha.astro";
+import AlternarVisualizacao from "../components/AlternarVisualizacao.astro";
 interface Props { vinculo: string; titulo: string }
 const { vinculo, titulo } = Astro.props;
 ---
@@ -16,4 +17,6 @@ const { vinculo, titulo } = Astro.props;
     </label>
   </form>
 )}
-<ListaPlanilha tipo="pessoas" filtros={{ vinculo }} vazio="Nenhuma pessoa cadastrada." organizarDocentes={vinculo === "Docente"} />
+<AlternarVisualizacao chave={`pessoas-${vinculo}`} rotulo={`Visualização: ${titulo}`}>
+  <ListaPlanilha tipo="pessoas" filtros={{ vinculo }} vazio="Nenhuma pessoa cadastrada." organizarDocentes={vinculo === "Docente"} />
+</AlternarVisualizacao>
