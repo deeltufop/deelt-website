@@ -39,10 +39,13 @@ const lateral = grupo.filhos ?? [];
     <div class:list={["secao-grade", { "sem-lateral": lateral.length === 0 }]}>
       {lateral.length > 0 && (
         <aside class="lateral">
-          <details class="lateral-caixa" open>
+          <details class="lateral-caixa" open data-lateral>
             <summary>{grupo.rotulo}</summary>
             <nav aria-label={`Menu: ${grupo.rotulo}`}>
-              {lateral.map((p) => <a href={href(p.caminho)} aria-current={p === pagina ? "page" : undefined}>{p.rotulo}</a>)}
+              {lateral.map((p) => <>
+                <a href={href(p.caminho)} aria-current={p === pagina && !(p.mostrarSubpaginas && subpagina) ? "page" : undefined}>{p.rotulo}</a>
+                {p.mostrarSubpaginas && p.subpaginas?.map((sp) => <a class="lateral-sub" href={href(sp.caminho)} aria-current={sp === subpagina ? "page" : undefined}>{sp.rotulo}</a>)}
+              </>)}
             </nav>
           </details>
         </aside>
@@ -63,4 +66,8 @@ const lateral = grupo.filhos ?? [];
       </div>
     </div>
   </div>
+  <script>
+    // No celular, o menu lateral começa fechado (toque no título para abrir).
+    if (window.matchMedia("(max-width: 760px)").matches) document.querySelector("[data-lateral]")?.removeAttribute("open");
+  </script>
 </Base>

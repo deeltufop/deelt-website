@@ -1,6 +1,6 @@
 ---
 import Secao from "../layouts/Secao.astro";
-import ListaPlanilha from "../components/ListaPlanilha.astro";
+import { href } from "../scripts/caminhos.js";
 import { site } from "../config/site.js";
 ---
 <Secao caminho="contatos/" descricao="Secretaria, chefia e localização do departamento.">
@@ -12,6 +12,5 @@ import { site } from "../config/site.js";
     </section>
     <iframe class="mapa" title="Mapa do ICEA" src={site.endereco.mapaEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
   </div>
-  <h2 class="subtitulo">Chefia do departamento</h2>
-  <ListaPlanilha tipo="integrantes" filtros={{ orgao: "Chefia DEELT" }} vazio="Chefia não cadastrada." />
+  <p><a class="link-seta" href={href("departamento/chefia-e-secretaria/")}>Chefia e secretaria do departamento →</a></p>
 </Secao>

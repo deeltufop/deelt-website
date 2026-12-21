@@ -1,18 +1,24 @@
 ---
+/* Ensino › Graduação: visão geral dos cursos (cada card vem de src/config/cursos.js). */
 import Secao from "../../layouts/Secao.astro";
-import { graduacao } from "../../data/ensino.js";
+import { cursos, caminhoCurso } from "../../config/cursos.js";
+import { graduacaoIntro } from "../../data/ensino.js";
 import { href } from "../../scripts/caminhos.js";
+const dado = (c, rotulo) => c.dados.find((d) => d.rotulo === rotulo);
 ---
-<Secao caminho="ensino/graduacao/" titulo="Graduação em Engenharia Elétrica" descricao={graduacao.intro}>
-  <div class="grade-topicos">
-    {graduacao.topicos.map((t) => (
-      <section class="card-topico" id={t.id}>
-        <h2>{t.titulo}</h2>
-        <p>{t.texto}</p>
-        {t.wip && <p class="nota-wip">Em construção: {t.wip}</p>}
-        {t.link && <a class="link-seta" href={t.link}>{t.rotuloLink} ↗</a>}
-        {t.interno && <a class="link-seta" href={href(t.interno)}>{t.rotuloLink} →</a>}
-      </section>
+<Secao caminho="ensino/graduacao/" titulo="Cursos de graduação" descricao={graduacaoIntro}>
+  <div class="grade-cursos">
+    {cursos.map((c) => (
+      <a class="card-curso" href={href(caminhoCurso(c))}>
+        <span class="etiqueta">{c.grau}</span>
+        <h2>{c.nome}</h2>
+        <p>{c.resumo}</p>
+        <ul class="card-curso-dados">
+          {["Duração", "Turno"].map((r) => dado(c, r)).filter((d) => d && !d.wip).map((d) => <li>{d.valor}</li>)}
+        </ul>
+        <span class="link-seta">Conhecer o curso →</span>
+      </a>
     ))}
   </div>
+  <p class="graduacao-pos">Já é graduado? Conheça a <a href={href("ensino/pos-graduacao/")}>pós-graduação em Engenharia Elétrica</a>.</p>
 </Secao>

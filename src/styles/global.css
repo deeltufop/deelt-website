@@ -67,6 +67,8 @@ h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; lette
 .tem-sub:hover .submenu, .tem-sub:focus-within .submenu { display: block; }
 .submenu a { display: block; padding: 9px 16px; color: var(--tinta); font-size: .88rem; text-decoration: none; }
 .submenu a:hover { background: #faf3f3; color: var(--vinho-escuro); }
+.submenu-alternar { display: none; }
+.submenu a.submenu-sub { padding: 6px 16px 6px 30px; color: #5c5a62; font-size: .84rem; }
 
 /* ---------- Comuns ---------- */
 main { min-height: 55vh; }
@@ -83,6 +85,7 @@ main { min-height: 55vh; }
 .texto-apoio { color: var(--suave); }
 .texto-corrido { max-width: 760px; }
 .texto-corrido p { color: #45444d; }
+.texto-orgao { max-width: 760px; margin: -4px 0 16px; }
 
 /* Em construção */
 .em-construcao { display: flex; gap: 10px; align-items: baseline; margin: 0 0 22px; padding: 11px 14px; border: 1px dashed var(--wip-borda); border-radius: var(--raio); background: var(--wip-fundo); color: #5d4604; font-size: .85rem; }
@@ -103,6 +106,8 @@ main { min-height: 55vh; }
 .lateral-caixa nav a { display: block; padding: 11px 16px; border-top: 1px solid var(--linha); border-left: 3px solid transparent; color: #45434a; font-size: .88rem; font-weight: 600; text-decoration: none; }
 .lateral-caixa nav a:hover { background: #faf4f4; color: var(--vinho-escuro); }
 .lateral-caixa nav a[aria-current="page"] { border-left-color: var(--vinho); background: #f8eeee; color: var(--vinho-escuro); }
+.lateral-caixa nav a.lateral-sub { padding: 8px 16px 8px 30px; border-top-style: dashed; color: #5c5a62; font-size: .84rem; font-weight: 500; }
+.lateral-caixa nav a.lateral-sub::before { content: "› "; color: var(--ouro); font-weight: 800; }
 .abas { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 26px; padding-bottom: 14px; border-bottom: 1px solid var(--linha); }
 .abas a { padding: 7px 13px; border: 1px solid var(--linha); border-radius: 6px; background: #fff; font-size: .85rem; font-weight: 700; text-decoration: none; }
 .abas a:hover { border-color: var(--vinho); }
@@ -340,6 +345,97 @@ main { min-height: 55vh; }
 .laboratorio-listas ul { margin: 8px 0 0; padding-left: 18px; color: #45444d; font-size: .88rem; }
 .laboratorio-listas li { margin-bottom: 4px; }
 
+.chefia-contato { margin-top: 24px; }
+
+/* Ensino: cursos (modelos/Curso.astro e pages/ensino/) */
+.grade-cursos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.card-curso { display: flex; flex-direction: column; gap: 6px; padding: 20px; border: 1px solid var(--linha); border-top: 3px solid var(--vinho); border-radius: var(--raio); background: #fff; color: var(--tinta); text-decoration: none; }
+.card-curso:hover { border-color: var(--vinho); box-shadow: 0 6px 18px #1b1b2014; }
+.card-curso .etiqueta { align-self: flex-start; }
+.card-curso h2 { margin: 4px 0 0; font-size: 1.2rem; }
+.card-curso p { margin: 0; color: var(--suave); font-size: .9rem; }
+.card-curso-dados { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0 0; padding: 0; list-style: none; color: var(--suave); font-size: .8rem; }
+.card-curso-dados li::before { content: "• "; color: var(--ouro); }
+.card-curso .link-seta { margin-top: auto; padding-top: 6px; }
+.graduacao-pos { margin-top: 24px; color: var(--suave); }
+.curso-topo { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 28px; align-items: start; }
+.curso-topo .texto-corrido .subtitulo { margin-top: 0; }
+.ficha-curso { padding: 18px 20px; border: 1px solid var(--linha); border-left: 4px solid var(--ouro); border-radius: var(--raio); background: #fff; }
+.ficha-curso h2 { margin: 0 0 10px; font-size: 1.05rem; }
+.ficha-curso h2 + p, .ficha-curso ul + h2 { margin-top: 14px; }
+.ficha-curso dl { display: grid; gap: 10px; margin: 0; }
+.ficha-curso dt { color: var(--suave); font-size: .74rem; font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+.ficha-curso dd { margin: 2px 0 0; font-size: .92rem; }
+.card-topico h3 { margin-bottom: 6px; font-size: 1.05rem; }
+.lista-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; }
+.lista-chips li { padding: 4px 11px; border-radius: 20px; background: var(--superficie); color: var(--tinta); font-size: .8rem; }
+.lista-links { margin: 6px 0 0; padding: 0; list-style: none; font-size: .9rem; }
+.lista-links li { margin-bottom: 6px; }
+.curso-atuacao, .curso-rodape { margin-top: 16px; }
+.curso-link-extra { margin-left: 14px; }
+.grade-indicadores { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-bottom: 8px; }
+.indicador { display: grid; gap: 2px; padding: 20px; border: 1px solid var(--linha); border-radius: var(--raio); background: #fff; }
+.indicador strong { color: var(--vinho); font-family: Georgia, serif; font-size: 3rem; font-weight: 400; line-height: 1; }
+.indicador span { font-weight: 750; }
+.indicador small { color: var(--suave); }
+.curso-links-avaliacao { margin-top: 18px; }
+.avaliacao-reconhecimento { margin-top: 14px; }
+.historico-enade { display: grid; gap: 8px; max-width: 560px; margin: 0; padding: 0; list-style: none; }
+.historico-enade li { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: center; column-gap: 12px; }
+.historico-enade-ano { color: var(--suave); font-weight: 700; }
+.historico-enade-barra { display: flex; justify-content: flex-end; width: calc(var(--conceito) * 20%); padding: 4px 10px; border-radius: 4px; background: linear-gradient(90deg, #e9c46a, var(--vinho)); color: #fff; }
+.historico-enade small { grid-column: 2; color: var(--suave); font-size: .78rem; }
+
+/* Curso: números, carga horária, ênfases e linha do tempo */
+.curso-numeros { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0; margin: 0 0 28px; padding: 0; overflow: hidden; border-radius: var(--raio); background: linear-gradient(120deg, #23242c, #3a2a30); list-style: none; }
+.curso-numeros li { display: grid; align-content: start; gap: 2px; padding: 20px 22px; border-right: 1px solid #ffffff14; color: #d9d6dc; }
+.curso-numeros li:last-child { border-right: 0; }
+.curso-numeros strong { color: var(--ouro); font-family: Georgia, serif; font-size: 2.6rem; font-weight: 400; line-height: 1; }
+.curso-numeros span { color: #fff; font-weight: 700; }
+.curso-numeros small { color: #a9a5ad; font-size: .78rem; }
+.barra-carga { display: flex; height: 38px; overflow: hidden; margin-top: 10px; border-radius: 6px; }
+.barra-carga span { display: grid; min-width: 44px; place-items: center; color: #fff; font-size: .8rem; font-weight: 800; }
+.barra-carga-0 { background: var(--vinho); }
+.barra-carga-1 { background: #c98a2e; }
+.barra-carga-2 { background: #2b4f7e; }
+.barra-carga-legenda { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 10px 0 18px; padding: 0; list-style: none; color: #45444d; font-size: .86rem; }
+.barra-carga-legenda i { display: inline-block; width: 12px; height: 12px; margin-right: 6px; border-radius: 3px; vertical-align: -1px; }
+.curso-horas { margin-left: 8px; padding: 2px 8px; border-radius: 20px; background: #f6e9ea; color: var(--vinho-escuro); font-family: "Segoe UI", system-ui, sans-serif; font-size: .74rem; font-weight: 800; vertical-align: 2px; }
+.grade-enfases { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.card-enfase { padding: 18px 20px; border: 1px solid var(--linha); border-top: 5px solid var(--cor-area); border-radius: var(--raio); background: #fff; }
+.card-enfase h3 { margin-bottom: 6px; font-size: 1.02rem; }
+.card-enfase p { margin: 0; color: var(--suave); font-size: .88rem; }
+.curso-atribuicoes { max-width: 820px; }
+.linha-tempo { position: relative; margin: 6px 0 0; padding: 0 0 0 4px; list-style: none; }
+.linha-tempo::before { content: ""; position: absolute; top: 6px; bottom: 6px; left: 64px; width: 2px; background: linear-gradient(var(--ouro), var(--vinho)); }
+.linha-tempo li { position: relative; display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 26px; align-items: start; padding-bottom: 14px; }
+.linha-tempo li::before { content: ""; position: absolute; top: 9px; left: 54px; width: 14px; height: 14px; border: 3px solid var(--ouro); border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px #f7f3ec; }
+.linha-tempo-ano { padding-top: 4px; color: var(--vinho); font-family: Georgia, serif; font-size: 1.15rem; text-align: right; }
+.linha-tempo-cartao { padding: 10px 14px; border: 1px solid var(--linha); border-radius: var(--raio); background: #fff; transition: border-color .15s, transform .15s; }
+.linha-tempo li:hover .linha-tempo-cartao { border-color: var(--ouro); transform: translateX(3px); }
+.linha-tempo-cartao p { margin: 4px 0 0; color: var(--suave); font-size: .88rem; }
+
+/* Escada da formação (components/EscadaFormacao.astro) */
+.escada { margin: 8px 0 28px; }
+.escada-degraus { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); align-items: end; gap: 0; margin: 0; padding: 0; list-style: none; }
+.escada-degrau { display: flex; flex-direction: column; justify-content: flex-end; min-height: 100%; padding: 12px 8px 0; background: var(--cor-etapa); transition: filter .2s; }
+.escada-degrau:first-child { border-radius: var(--raio) 0 0 var(--raio); }
+.escada-degrau:last-child { border-radius: 0 var(--raio) var(--raio) 0; }
+.escada-degraus:has(.em-foco) .escada-degrau:not(.em-foco) { filter: saturate(.55) opacity(.75); }
+.escada-temas { display: grid; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
+.escada-tema { display: flex; align-items: center; gap: 9px; width: 100%; padding: 7px 9px; border: 1px solid transparent; border-radius: 8px; background: #ffffffb3; color: var(--tinta); font: inherit; font-size: .82rem; font-weight: 650; text-align: left; cursor: pointer; transition: transform .15s, border-color .15s, background .15s; }
+.escada-tema:hover, .escada-tema:focus-visible, .escada-tema.ativo { border-color: var(--vinho); background: #fff; transform: translateY(-2px); outline: none; }
+.icone-tema { flex: 0 0 28px; width: 28px; height: 28px; color: var(--vinho); }
+.escada-base { position: relative; display: grid; gap: 4px; min-height: calc(92px + var(--altura) * 44px); margin: 0 -8px; padding: 14px 12px 12px; border-top: 5px solid #1b1b20; background: #ffffff59; }
+.escada-numero { display: grid; width: 30px; height: 30px; place-items: center; border-radius: 50%; background: var(--vinho); color: #fff; font-weight: 800; }
+.escada-base strong { font-size: .92rem; line-height: 1.2; }
+.escada-base small { color: #45444d; font-size: .76rem; line-height: 1.35; }
+.escada-degrau:last-child .escada-base::after { content: "🏁"; position: absolute; top: -40px; right: 10px; font-size: 1.6rem; }
+.escada-detalhe { display: grid; gap: 2px; margin-top: 12px; padding: 14px 18px; border-left: 4px solid var(--ouro); border-radius: var(--raio); background: #fff; box-shadow: 0 4px 14px #1b1b2010; }
+.escada-detalhe span { color: var(--vinho); font-size: .74rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; }
+.escada-detalhe strong { font-size: 1.05rem; }
+.escada-detalhe p { margin: 2px 0 0; color: #45444d; }
+
 /* Alternar visualização: cards / linhas (components/AlternarVisualizacao.astro) */
 .visualizacao-controle { display: flex; justify-content: flex-end; gap: 0; margin: -4px 0 12px; }
 .visualizacao-controle button { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid var(--linha); background: #fff; color: var(--suave); font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; }
@@ -349,18 +445,18 @@ main { min-height: 55vh; }
 .visualizacao-controle button:last-child[aria-pressed="true"] { border-left: 1px solid var(--vinho); }
 .visualizacao-controle svg { width: 14px; height: 14px; fill: currentColor; }
 [data-visualizacao="linhas"] .grade-pessoas, [data-visualizacao="linhas"] .grade-laboratorios { grid-template-columns: minmax(0, 1fr); gap: 8px; }
-[data-visualizacao="linhas"] .card-pessoa { display: grid; grid-template-columns: 56px minmax(0, 1fr); column-gap: 14px; align-items: start; padding: 10px 14px; text-align: left; }
+[data-visualizacao="linhas"] .card-pessoa { display: grid; grid-template-columns: 112px minmax(0, 1fr); grid-auto-rows: min-content; column-gap: 20px; align-items: start; padding: 16px 18px; text-align: left; }
 [data-visualizacao="linhas"] .card-pessoa > :not(.retrato) { grid-column: 2; }
-[data-visualizacao="linhas"] .card-pessoa .retrato { grid-row: 1 / span 4; width: 56px; height: 56px; margin: 0; }
-[data-visualizacao="linhas"] .card-pessoa .retrato svg { width: 46px; }
-[data-visualizacao="linhas"] .card-pessoa h3 { margin-bottom: 4px; }
+[data-visualizacao="linhas"] .card-pessoa > h3 { margin: 4px 0 6px; }
+[data-visualizacao="linhas"] .card-pessoa .retrato { grid-row: 1 / span 6; width: 112px; height: 112px; margin: 0; }
+[data-visualizacao="linhas"] .card-pessoa .retrato svg { width: 92px; }
 [data-visualizacao="linhas"] .card-pessoa .papel { justify-self: start; }
-[data-visualizacao="linhas"] .card-pessoa > p { margin-top: 4px; }
+[data-visualizacao="linhas"] .card-pessoa > p { margin: 8px 0 0; }
 [data-visualizacao="linhas"] .card-pessoa > p.area-cor { justify-self: start; }
-[data-visualizacao="linhas"] .card-pessoa-contato { margin-top: 4px; }
-[data-visualizacao="linhas"] .card-pessoa-links { justify-content: flex-start; margin-top: 6px; }
-[data-visualizacao="linhas"] .card-pessoa-links a { width: 30px; height: 30px; }
-[data-visualizacao="linhas"] .card-pessoa-links svg { width: 18px; height: 18px; }
+[data-visualizacao="linhas"] .card-pessoa-contato { margin: 8px 0 0; }
+[data-visualizacao="linhas"] .card-pessoa-links { justify-content: flex-start; margin: 10px 0 0; }
+[data-visualizacao="linhas"] .card-pessoa-links a { width: 32px; height: 32px; }
+[data-visualizacao="linhas"] .card-pessoa-links svg { width: 20px; height: 20px; }
 @media (min-width: 761px) {
   [data-visualizacao="linhas"] .card-laboratorio { display: grid; grid-template-columns: 200px minmax(0, 1fr); }
   [data-visualizacao="linhas"] .card-laboratorio img { height: 100%; aspect-ratio: auto; min-height: 110px; }
@@ -386,14 +482,33 @@ main { min-height: 55vh; }
   .menu.aberto { display: block; }
   .menu-lista { display: block; padding-block: 4px; }
   .menu-item > a { height: 44px; }
-  .submenu { position: static; display: block; min-width: 0; padding: 0 0 6px 14px; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+  .menu-item { display: flex; flex-wrap: wrap; align-items: center; border-bottom: 1px solid #ffffff1f; }
+  .menu-item > a { flex: 1 1 auto; }
+  .submenu-alternar { display: grid; flex: 0 0 44px; width: 44px; height: 44px; place-items: center; padding: 0; border: 0; border-left: 1px solid #ffffff26; background: transparent; color: #fff; font: 700 1.3rem/1 system-ui, sans-serif; cursor: pointer; }
+  .submenu-alternar:hover, .submenu-alternar:focus-visible { background: var(--vinho-escuro); }
+  .submenu, .tem-sub:hover .submenu, .tem-sub:focus-within .submenu { position: static; display: none; flex: 0 0 100%; min-width: 0; padding: 0 0 6px 14px; border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+  .tem-sub.sub-aberto .submenu { display: block; }
   .submenu a { padding: 6px 12px; color: #f3dfe1; }
   .submenu a:hover { background: transparent; color: #fff; }
   .secao-grade { grid-template-columns: minmax(0, 1fr); gap: 18px; }
   .lateral-caixa summary { pointer-events: auto; cursor: pointer; }
   .laboratorio-listas { grid-template-columns: minmax(0, 1fr); }
+  .grade-cursos, .curso-topo { grid-template-columns: minmax(0, 1fr); }
+  .grade-enfases { grid-template-columns: minmax(0, 1fr); }
+  .escada-degraus { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .escada-degrau { flex-direction: column-reverse; border-radius: var(--raio) !important; }
+  .escada-base { min-height: 0; margin: 0 -8px 10px; border-top: 0; border-bottom: 3px solid #1b1b2033; background: transparent; }
+  .escada-degrau:last-child .escada-base::after { content: none; }
+  .escada-degraus:has(.em-foco) .escada-degrau:not(.em-foco) { filter: none; }
+  .escada-temas .escada-detalhe { margin: 0; padding: 10px 14px; }
+  .lateral-caixa summary::after { content: "▾"; float: right; color: var(--vinho); }
+  .lateral-caixa[open] summary::after { content: "▴"; }
+  .curso-numeros strong { font-size: 2rem; }
   .panorama-info { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .panorama-dialogo { padding: 14px; }
+  [data-visualizacao="linhas"] .card-pessoa { grid-template-columns: 80px minmax(0, 1fr); column-gap: 14px; padding: 14px; }
+  [data-visualizacao="linhas"] .card-pessoa .retrato { width: 80px; height: 80px; }
+  [data-visualizacao="linhas"] .card-pessoa .retrato svg { width: 66px; }
   .panorama-legenda { top: 8px; left: 8px; padding: 5px 9px; font-size: .74rem; }
   .inicio-topo, .inicio-colunas, .grade-contato, .calendario, .grade-laboratorios, .grade-topicos, .grade-catalogo, .secao .grade-noticias, .filtro { grid-template-columns: minmax(0, 1fr); }
   .calendario-painel { border-right: 0; border-bottom: 1px solid var(--linha); }

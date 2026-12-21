@@ -1,0 +1,19 @@
+---
+/*
+ * Linha do tempo reutilizável (curso, História do departamento…).
+ * marcos: [{ ano, titulo, texto }] — vêm sempre de um arquivo de dados.
+ */
+interface Props { marcos: { ano: string; titulo: string; texto?: string }[]; rotulo?: string }
+const { marcos, rotulo = "Linha do tempo" } = Astro.props;
+---
+<ol class="linha-tempo" aria-label={rotulo}>
+  {marcos.map((m) => (
+    <li>
+      <span class="linha-tempo-ano">{m.ano}</span>
+      <div class="linha-tempo-cartao">
+        <strong>{m.titulo}</strong>
+        {m.texto && <p>{m.texto}</p>}
+      </div>
+    </li>
+  ))}
+</ol>

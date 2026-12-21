@@ -15,6 +15,9 @@ export const secoesColegiado = [
   { id: "formularios", rotulo: "Formulários", caminho: "formularios/" }
 ];
 
+/** Texto padrão sobre o NDE (cada curso tem o seu NDE, dentro do respectivo colegiado). */
+export const textoNDE = "O Núcleo Docente Estruturante (NDE) é o grupo de professores do curso responsável por acompanhar a concepção, a consolidação e a atualização contínua do Projeto Pedagógico do Curso (PPC). Cabe ao NDE zelar pela coerência entre o currículo e o perfil do egresso, propor melhorias na matriz curricular e acompanhar a integração entre ensino, pesquisa e extensão, conforme a Resolução CONAES nº 1/2010.";
+
 export const colegiados = [
   {
     slug: "coee",
@@ -22,9 +25,10 @@ export const colegiados = [
     nome: "Colegiado do Curso de Engenharia Elétrica",
     descricao: "O Colegiado acompanha a organização acadêmica do curso, delibera sobre seus assuntos e reúne representantes docentes e discentes.",
     // Órgãos cujos integrantes aparecem na página "Integrantes" deste colegiado (aba "funcoes" da planilha).
+    // "descricao" (opcional) aparece acima da lista. Para um novo colegiado, copie o texto do NDE.
     orgaosIntegrantes: [
       { orgao: "COEE", titulo: "Membros do Colegiado" },
-      { orgao: "NDE", titulo: "Núcleo Docente Estruturante (NDE)" }
+      { orgao: "NDE", titulo: "Núcleo Docente Estruturante (NDE)", descricao: textoNDE }
     ],
     /*
      * Categorias da página "Documentos" (sanfona). O id vira âncora (#tcc) e
@@ -67,7 +71,7 @@ export const colegiados = [
 ];
 
 /** Órgãos que podem aparecer na aba "funcoes" (lista suspensa da planilha). */
-export const orgaos = [...colegiados.map((c) => c.sigla), "NDE", "Chefia DEELT"];
+export const orgaos = [...colegiados.map((c) => c.sigla), "NDE", "Chefia DEELT", "Secretaria DEELT"];
 
 /** Origens possíveis de notícias, eventos e documentos (lista suspensa da planilha). */
 export const origens = ["DEELT", ...colegiados.map((c) => c.sigla)];

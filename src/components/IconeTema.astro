@@ -1,0 +1,28 @@
+---
+/* Ícones de traço (24×24) para os temas da escada da formação. */
+interface Props { nome: string }
+const { nome } = Astro.props;
+---
+<svg class="icone-tema" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {nome === "calculo" && <><path d="M3 21h18M3 21V3" /><path d="M4 18c4 0 4-10 8-10s3 7 8 4" /><path d="M8 18v-5M12 18V8M16 18v-6" opacity=".45" /></>}
+  {nome === "fisica" && <><circle cx="12" cy="12" r="1.6" fill="currentColor" /><ellipse cx="12" cy="12" rx="9.5" ry="3.8" /><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)" /><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(-60 12 12)" /></>}
+  {nome === "programacao" && <><rect x="2.5" y="4" width="19" height="13" rx="1.5" /><path d="M9 21h6M12 17v4M9.5 8 7 10.5 9.5 13M14.5 8 17 10.5 14.5 13M13 7.5l-2 6" /></>}
+  {nome === "edo" && <><path d="M3 19c3 0 4-12 9-12s5 8 9 8" /><path d="M14 4h6v6" /><path d="M20 4 13 11" /><path d="M3 21h18" opacity=".45" /></>}
+  {nome === "numerica" && <><path d="M3 18l4-6 3 3 4-9 3 5 4-2" /><path d="M3 21h18" /><path d="M7 12v9M10 15v6M14 6v15M17 11v10" opacity=".35" /></>}
+  {nome === "circuito" && <><path d="M2 12h4l1.5-4 3 8 3-8 3 8 1.5-4h4" /><circle cx="2.5" cy="12" r=".8" fill="currentColor" /><circle cx="21.5" cy="12" r=".8" fill="currentColor" /></>}
+  {nome === "sinais" && <><path d="M2 12c2.5-8 5-8 7.5 0s5 8 7.5 0 3.5-5 5-3" /><path d="M2 12c3 4 5 4 8 0s5-4 8 0 3 3 4 2" opacity=".45" /></>}
+  {nome === "digital" && <><path d="M7 5h5a7 7 0 0 1 0 14H7z" /><path d="M2 9h5M2 15h5M19 12h3" /><circle cx="20.5" cy="12" r="0" /></>}
+  {nome === "eletromagnetismo" && <><path d="M3 12c0-4 3-4 3 0s3 4 3 0 3-4 3 0 3 4 3 0 3-4 3 0 3 4 3 0" /><path d="M5 6c4-3 10-3 14 0M5 18c4 3 10 3 14 0" opacity=".5" /></>}
+  {nome === "modelagem" && <><path d="M2 4v16" /><path d="M2 12h2l1-3 2 6 2-6 2 6 1-3h2" /><rect x="14" y="8" width="7" height="8" rx="1" /><path d="M2 20h19" opacity=".45" /></>}
+  {nome === "maquina" && <><circle cx="12" cy="12" r="6.5" /><circle cx="12" cy="12" r="2.5" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1" /></>}
+  {nome === "eletronica" && <><circle cx="13" cy="12" r="7" /><path d="M2 12h7M9 8v8M9 10l6-4M9 14l6 4M15 6v-4M15 18v4" /><path d="M13.5 16.5 15 18l-2 .2" /></>}
+  {nome === "chip" && <><rect x="6" y="6" width="12" height="12" rx="1.5" /><rect x="9.5" y="9.5" width="5" height="5" /><path d="M9 2v4M12 2v4M15 2v4M9 18v4M12 18v4M15 18v4M2 9h4M2 12h4M2 15h4M18 9h4M18 12h4M18 15h4" /></>}
+  {nome === "controle" && <><rect x="8" y="5" width="7" height="6" rx="1" /><circle cx="4" cy="8" r="2" /><path d="M1 8h1M6 8h2M15 8h7M19 8v9H4v-7" /><path d="M17.5 6.5 19 8l-1.5 1.5" /><rect x="8" y="14" width="7" height="6" rx="1" opacity=".5" /></>}
+  {nome === "instrumentacao" && <><rect x="2.5" y="3.5" width="19" height="13" rx="1.5" /><path d="M5 11h3l2-4 3 7 2-3h4M8 21h8M12 17v4" /></>}
+  {nome === "acionamento" && <><rect x="8" y="7" width="12" height="10" rx="2" /><path d="M20 12h2M11 7v10M14 7v10M17 7v10" opacity=".6" /><path d="M5 3 2 10h4l-2 7 5-9H5l3-5z" /></>}
+  {nome === "robo" && <><path d="M4 21h9M6 21v-3h5v3" /><circle cx="8.5" cy="15" r="1.5" /><path d="M9.5 14 14 8" /><circle cx="14.5" cy="7.5" r="1.5" /><path d="M16 7h3M19 5v4M21 5v4" /></>}
+  {nome === "embarcada" && <><rect x="3" y="7" width="10" height="10" rx="1.5" /><path d="M5 4v3M8 4v3M11 4v3M5 17v3M8 17v3M11 17v3" /><path d="M13 9h4l2-2h2M13 12h8M13 15h4l2 2h2" /><circle cx="21" cy="7" r=".8" fill="currentColor" /><circle cx="21" cy="17" r=".8" fill="currentColor" /></>}
+  {nome === "aviao" && <><path d="M21 4 13 12M21 4l-6 17-3-7-7-3z" /><path d="M3 20c3-1 5-3 6-6" opacity=".45" /></>}
+  {nome === "antena" && <><path d="M12 13v8M8 21h8" /><path d="M5 8a7 7 0 0 0 10 6L8 4a7 7 0 0 0-3 4z" /><path d="M14 4a4 4 0 0 1 4 4M14 1a7 7 0 0 1 7 7" /></>}
+  {nome === "torre" && <><path d="M12 2 7 22M12 2l5 20M8.5 9h7M7.5 14h9M9 6h6" /><path d="M2 8h20" opacity=".5" /><path d="M8.5 9 15.5 14M15.5 9 8.5 14" opacity=".5" /></>}
+</svg>

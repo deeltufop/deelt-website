@@ -49,6 +49,7 @@ const caminho = `colegiados/${c.slug}/${s.caminho}`;
 
   {s.id === "integrantes" && c.orgaosIntegrantes.map((o) => <>
     <h2 class="subtitulo">{o.titulo}</h2>
+    {o.descricao && <p class="texto-apoio texto-orgao">{o.descricao}</p>}
     <ListaPlanilha tipo="integrantes" filtros={{ orgao: o.orgao }} vazio="Nenhum integrante cadastrado." />
   </>)}
 

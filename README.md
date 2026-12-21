@@ -1,157 +1,97 @@
-# Site do DEELT — UFOP / ICEA
+<p align="center">
+  <a href="https://deeltufop.github.io/deelt-website/"><img src="docs/readme/banner.svg" alt="Site do Departamento de Engenharia Elétrica — DEELT · ICEA · UFOP" width="100%"></a>
+</p>
 
-Site do Departamento de Engenharia Elétrica (DEELT) do ICEA/UFOP, em João Monlevade. O antigo site do COEE foi incorporado: o colegiado agora é a seção *Colegiados › COEE*.
+<p align="center">
+  <b><a href="https://deeltufop.github.io/deelt-website/">🌐 Abrir o site</a></b> ·
+  <b><a href="plan/plan.md">🗺️ Ver o plano</a></b> ·
+  <b><a href="https://github.com/deeltufop/deelt-website/issues">🐞 Informar um problema</a></b>
+</p>
 
-O plano completo (decisões, mapa do site, planilha e pendências) está em **[plan/plan.md](./plan/plan.md)**. Os wireframes estão em `plan/site DEELT.drawio`.
+---
 
-## Rodar localmente
+## ⚡ O que é isto?
 
-Requisitos: Node.js 22 ou superior (`node -v` para conferir).
+Este é o site do **Departamento de Engenharia Elétrica (DEELT)** do Instituto de Ciências Exatas e Aplicadas (ICEA) da UFOP, em João Monlevade.
 
-**1. Abrir o terminal na pasta do projeto** (PowerShell, no Windows):
+Ele reúne num lugar só o que antes ficava espalhado: o curso de Engenharia Elétrica e os cursos tecnólogos, os laboratórios, os docentes e técnicos, os colegiados (com documentos, atas e reuniões) e as notícias e eventos do departamento.
 
-```powershell
-cd "T:\DOCUMENTS\30 - GITHUB\deelt-website"
-```
+O antigo site do Colegiado do Curso de Engenharia Elétrica (COEE) foi incorporado: agora ele é a seção **Colegiados › COEE**.
 
-Se o Node foi instalado com o fnm, ative-o antes, em cada terminal novo:
+<p align="center">
+  <a href="docs/readme/inicio.jpg"><img src="docs/readme/inicio.jpg" alt="Página inicial do site" width="85%"></a>
+</p>
 
-```powershell
-fnm env --shell powershell | Out-String | Invoke-Expression
-```
+---
 
-**2. Instalar as dependências** (só na primeira vez ou quando o `package.json` mudar):
+## 🧭 O que você encontra no site
 
-```sh
-npm install
-```
-
-**3. Comandos do dia a dia:**
-
-```sh
-npm run dev          # site de desenvolvimento em http://localhost:4321/deelt-website/ (atualiza ao salvar; Ctrl+C para parar)
-npm run build        # gera o site final em dist/ (apaga o dist/ anterior)
-npm run preview      # serve o dist/ gerado pelo build, para conferir antes de publicar
-npm test             # roda os testes automáticos (src/scripts/*.test.js e scripts/*.test.mjs)
-```
-
-**4. Antes de fazer commit**, confira que nada quebrou:
-
-```sh
-npm test
-npm run build
-```
-
-Os dois devem terminar sem erro (o build informa quantas páginas gerou). Avisos de tamanho de *chunk* podem ser ignorados.
-
-**Planilha** (ver seção *Planilha* abaixo):
-
-```sh
-npm run planilha         # gera de novo planilha/base-deelt.xlsx e os CSV de exemplo (sobrescreve o .xlsx)
-npm run planilha:csv     # atualiza os CSV de public/dados/ a partir do .xlsx preenchido
-npm run planilha:baixar  # baixa a cópia da planilha do Google para public/dados/copia/
-```
-
-## Onde mexer
-
-| Quero mudar… | Arquivo |
+| Seção | O que tem |
 |---|---|
-| Menu, páginas, o que é estático ou planilha | `src/config/navegacao.js` |
-| Endereço, contatos, links do topo/rodapé, acesso rápido, destaque | `src/config/site.js` |
-| Colegiados (criar um novo, categorias de documentos) | `src/config/colegiados.js` |
-| Colunas da planilha | `src/config/planilha.js` → depois `npm run planilha` |
-| Ligar a planilha do Google | `googleSheetId` em `src/config/planilha.js` |
-| Cores e visual | `src/styles/global.css` |
-| Cores e nomes das áreas dos docentes | variáveis `--area-*` em `src/styles/global.css` e nomes em `src/config/areas-docentes.js` |
-| Laboratórios (criar um novo, descrição, equipamentos, responsáveis, documentos) | `src/data/laboratorios.js`: um registro por laboratório; com `slug`, as abas são geradas sozinhas (dados fixos até existir aba na planilha) |
-| Alternar cards/linhas | `src/components/AlternarVisualizacao.astro` + regras `[data-visualizacao="linhas"]` em `global.css` |
-| Cards das listas (notícia, pessoa, documento…) | `src/scripts/listas.js` |
+| 🏠 **Início** | Destaque, fotos, notícias, eventos e acesso rápido aos links mais usados |
+| 🏛️ **Departamento** | História, técnicos, docentes e a infraestrutura de laboratórios |
+| 🎓 **Ensino** | Graduação em Engenharia Elétrica, cursos tecnólogos e pós-graduação |
+| 🔬 **Pesquisa** | Iniciação científica, grupos de pesquisa, publicações e laboratórios de pesquisa |
+| 🤝 **Extensão** | Editais, projetos e links de extensão |
+| 📋 **Colegiados** | Notícias, documentos, integrantes, calendário de reuniões e formulários de cada colegiado |
+| 📰 **Comunicação** | Todas as notícias e eventos, com busca e filtros |
+| 📍 **Contatos** | Secretaria, chefia, endereço e mapa |
 
-## Planilha
-
-- `planilha/base-deelt.xlsx`: planilha para subir no Google Planilhas.
-- `npm run planilha`: gera de novo o .xlsx e os CSV de exemplo (`public/dados/`) a partir do esquema. **Sobrescreve o .xlsx.**
-- `npm run planilha:csv`: atualiza os CSV de `public/dados/` com o que foi preenchido no .xlsx, para testar localmente.
-
-No site publicado, somente `reunioes` é lida ao vivo da planilha, com CSV de `public/dados/` como fallback. As demais abas e as fotos de pessoas ativas são copiadas durante o deploy e servidas pelo próprio site. A cópia contém as colunas conhecidas do esquema e é pública; não coloque dados confidenciais na planilha.
-
-A cada push na `main`, o deploy atualiza essa cópia. Para atualizar sem alterar código, no GitHub abra **Actions → Publicar no GitHub Pages → Run workflow**, selecione `main` e execute. Se a planilha ou alguma foto ativa não puder ser baixada, a publicação falha e a versão anterior continua no ar. A cópia faz parte do site publicado, não é um backup histórico no repositório.
-
-No desenvolvimento local (`npm run dev`), todas as abas continuam sendo lidas ao vivo. Para testar a cópia localmente, rode `npm run planilha:baixar` e depois, no PowerShell, `$env:PUBLIC_COPIA_PLANILHA="true"; npm run build`. A cópia gerada em `public/dados/copia/` é ignorada pelo Git.
-
-Na aba `pessoas`, a coluna `foto` aceita um link direto de imagem ou um link de compartilhamento de arquivo do Google Drive. No Drive, permita a visualização por qualquer pessoa com o link. Para a cópia no deploy, as fotos devem ser PNG, JPEG, GIF ou WebP, com até 10 MB.
-
-As colunas `lattes`, `linkedin`, `github` e `site` são opcionais e aceitam URLs completas com `https://` ou `http://`. Quando preenchidas, aparecem como ícones no card. No modelo `.xlsx` anterior, acrescente manualmente as três últimas colunas; modelos gerados novamente já as incluem.
-
-O laboratório de Eletrônica Digital usa a imagem 360° em `src/assets/images/`, servida pelo próprio site. A visita é aberta ao clicar na foto; o link para a imagem panorâmica funciona como alternativa. Por enquanto, coordenador e técnicos do card são alterados em `src/data/laboratorios.js`, não na planilha.
-
-O card também leva às abas do laboratório. Documentos, equipe, calendário semanal e monitoria são **fictícios**, em `src/data/laboratorio-digital-exemplo.js`; não há arquivos, inscrição ou formulário real associado. A grade mostra uma semana ilustrativa, não disponibilidade para reservas. Para substituir a demonstração por dados oficiais ou integrar a planilha, será necessário atualizar esses dados e os respectivos links e fluxos; nenhuma aba da planilha foi criada.
-
-## Notícias e eventos
-
-As antigas abas `noticias` e `eventos` não são mais lidas. Cada publicação agora é um arquivo Markdown em `src/conteudo/noticias/` ou `src/conteudo/eventos/`. Publicações antigas devem ser migradas manualmente; sem arquivos publicados, as listas ficam vazias.
-
-1. Escreva no Google Docs e baixe como Markdown (`.md`). Os metadados podem ser preenchidos em uma tabela de duas colunas no início do documento: nome do campo à esquerda e valor à direita. Também é aceito o cabeçalho YAML dos exemplos abaixo.
-2. Preencha datas completas, por exemplo `10/12/2026` ou `2026-12-10`. Troque as informações de exemplo e não remova as linhas das imagens embutidas.
-3. No GitHub, abra a pasta correta, clique em **Add file → Upload files**, envie o `.md` e faça commit na `main`. O nome do arquivo deve ser único, com letras, números e hífens, por exemplo `2027-03-semana-eletrica.md`. O endereço da página depende desse nome; evite renomeá-lo depois.
-4. O GitHub Actions faz o build e publica automaticamente. Confira o resultado em **Actions → Publicar no GitHub Pages**. Uma publicação com dados obrigatórios inválidos é ignorada, com aviso nos logs, sem impedir as outras; se a cópia da planilha falhar, o deploy falha e a versão anterior continua no ar. Em outra branch, o commit sozinho não publica: é preciso integrar à `main`.
-
-Notícia:
-
-```yaml
 ---
-publicar: "sim"
-data: "2026-12-10"
-data_expiracao: ""
-titulo: "Processo seletivo para tutoria"
-resumo: "Inscrições abertas para tutoria."
-autor: "Secretaria DEELT"
-origem: "DEELT"
-destaque: "não"
+
+## 🔬 Laboratórios por dentro
+
+Cada laboratório tem sua página, com descrição, equipamentos, disciplinas atendidas, equipe, calendário de turmas e monitoria. A lista pode ser vista em **cards** ou em **linhas**.
+
+<p align="center">
+  <a href="docs/readme/laboratorios.jpg"><img src="docs/readme/laboratorios.jpg" alt="Lista de laboratórios de ensino" width="85%"></a>
+</p>
+
+Quer conhecer o espaço antes de ir? Clique em **Ver em 360°** e passeie pelo laboratório: arraste a imagem, aproxime e, quando houver mais de uma sala, troque de foto sem sair da visita.
+
+<p align="center">
+  <a href="docs/readme/visita-360.jpg"><img src="docs/readme/visita-360.jpg" alt="Visita 360° ao Laboratório de Controle e Automação" width="85%"></a>
+</p>
+
 ---
-```
 
-Evento:
+## 📋 Colegiados sem mistério
 
-```yaml
+Cada colegiado tem as mesmas abas: **Notícias**, **Documentos**, **Integrantes**, **Reuniões** e **Formulários**. Em *Documentos*, as orientações de TCC, estágio, extensão, atividades extracurriculares, aproveitamento de estudos e ênfase ficam organizadas por assunto. Em *Reuniões*, um calendário mostra as datas, com pauta e ata de cada encontro.
+
+<p align="center">
+  <a href="docs/readme/colegiado-reunioes.jpg"><img src="docs/readme/colegiado-reunioes.jpg" alt="Calendário de reuniões do COEE" width="85%"></a>
+</p>
+
 ---
-publicar: "sim"
-titulo: "Semana da Engenharia Elétrica"
-data: "2027-03-01"
-data_inicio: "2027-03-23"
-data_fim: "2027-03-25"
-horario: "8h às 18h"
-local: "ICEA"
-resumo: "Palestras e oficinas."
-origem: "DEELT"
-link_inscricao: ""
+
+## 🔄 Sempre atualizado
+
+Quem mantém o site não precisa programar:
+
+- 👥 **Pessoas, funções, documentos, reuniões e catálogos** vêm de uma **planilha do Google**, preenchida pela secretaria.
+- 📰 **Notícias e eventos** são escritos no Google Docs, baixados em Markdown e enviados ao GitHub. O site é publicado sozinho em seguida.
+- 🏗️ **Textos fixos** (história, cursos, laboratórios) ficam no próprio repositório e mudam a cada publicação.
+
+> 🚧 O site ainda está em construção. Trechos marcados com a faixa amarela **"Em construção"** têm informações a confirmar. O andamento está no [plano do site](plan/plan.md).
+
 ---
-```
 
-`publicar`, `titulo`, `origem` e `data` são obrigatórios; em eventos, `data` é a data de publicação e `data_inicio` também é obrigatória. No fim da página do evento aparecem data, horário, local e resumo quando preenchidos. As origens disponíveis são `DEELT` e `COEE`. Para evento de um dia, deixe `data_fim` vazio ou remova a linha. O endereço de inscrição deve ser uma URL completa `https://` ou `http://`. `destaque: "sim"` coloca a notícia no topo. Para retirar uma publicação do site, altere `publicar` para `"não"` e faça commit; o arquivo ainda será visível no repositório público. Eventos terminados passam para **Eventos anteriores** automaticamente no navegador.
+## 🙋 Encontrou algo errado?
 
-Datas aceitas incluem `DD/MM/AAAA`, `AAAA-MM-DD` e `10 de dezembro de 2026`. Datas inexistentes, incompletas ou ambíguas não são adivinhadas: a publicação é ignorada e o arquivo é identificado nos logs. Valores como `Sim`, `SIM`, `não` e `nao` são aceitos em `publicar` e `destaque`. Um destaque ou link de inscrição opcional inválido é ignorado com aviso.
+Uma informação desatualizada, um link quebrado ou uma ideia de melhoria? [Abra uma *issue*](https://github.com/deeltufop/deelt-website/issues) ou use o formulário de sugestões no rodapé do site. Se preferir, fale com a secretaria do departamento.
 
-Nas notícias, `data_expiracao` é opcional: em branco, a notícia não expira. Preenchida, a notícia aparece normalmente até o fim dessa data, no horário de Brasília; depois fica visível nas listagens apenas quando se pesquisa por um período que inclua sua data de publicação. A expiração não pode ser anterior à data de publicação. Eventos anteriores também aparecem somente ao pesquisar por período, considerando todos os dias entre o início e o fim. Pesquisar apenas por nome ou origem não inclui publicações antigas. No calendário de eventos, selecionar um dia pesquisa por essa data; navegar entre meses, por si só, não altera os resultados. Notícias expiradas e eventos anteriores continuam com endereço público. `publicar: "não"` retira a publicação do índice e da página gerada, inclusive das buscas.
+---
 
-## Pastas
+## 🛠️ Para quem mantém
 
-```
-plan/        plano (plan.md) e wireframes (.drawio)
-planilha/    planilha .xlsx e linhas de exemplo
-scripts/     geração da planilha e dos CSV
-public/dados CSV de exemplo (mesmas colunas da planilha)
-src/config/  fontes únicas: site, navegação, colegiados, planilha
-src/conteudo/ notícias e eventos em Markdown
-src/layouts/ Base (topo/rodapé) e Secao (páginas internas)
-src/components/, src/modelos/  blocos e modelos de página reutilizáveis
-src/pages/   páginas com conteúdo próprio + rotas geradas
-src/scripts/ leitura da planilha, listas e metadados
-old/         arquivos que não são mais usados (site antigo do COEE, capturas). Pode ser apagada depois de conferida.
-```
+Como rodar o site no computador, onde fica cada informação, como funciona a planilha e como publicar notícias: está tudo no **[guia técnico (CONTRIBUTING.md)](CONTRIBUTING.md)**.
 
-## Publicação
+- Feito com [Astro](https://astro.build/) e publicado no GitHub Pages.
+- O plano, as decisões e as pendências ficam em [`plan/plan.md`](plan/plan.md); os wireframes, em `plan/site DEELT.drawio`.
 
-Endereço do site no GitHub Pages: [https://deeltufop.github.io/deelt-website/](https://deeltufop.github.io/deelt-website/). A publicação depende de o GitHub Pages estar configurado para usar GitHub Actions.
+---
 
-Publicação via `.github/workflows/deploy.yml` (push na `main`). Ajuste `site` e `base` em `astro.config.mjs` se o endereço definitivo mudar.
+<p align="center">
+  <sub>Departamento de Engenharia Elétrica (DEELT) · Instituto de Ciências Exatas e Aplicadas (ICEA) · Universidade Federal de Ouro Preto<br>Campus João Monlevade · Minas Gerais</sub>
+</p>

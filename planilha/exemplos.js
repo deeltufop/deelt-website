@@ -19,6 +19,8 @@ export const exemplos = {
     { pessoa: "daniela.lima@ufop.edu.br", orgao: "NDE", funcao: "Coordenadora", inicio: "2025-03-01", fim: "" },
     { pessoa: "ana.martins@ufop.edu.br", orgao: "NDE", funcao: "Membro", inicio: "2025-03-01", fim: "" },
     { pessoa: "bruno.costa@ufop.edu.br", orgao: "Chefia DEELT", funcao: "Chefe de departamento", inicio: "2025-01-01", fim: "" },
+    { pessoa: "ana.martins@ufop.edu.br", orgao: "Chefia DEELT", funcao: "Subchefe de departamento", inicio: "2025-01-01", fim: "" },
+    { pessoa: "fernanda.alves@ufop.edu.br", orgao: "Secretaria DEELT", funcao: "Secretária do departamento", inicio: "2024-01-01", fim: "" },
     { pessoa: "daniela.lima@ufop.edu.br", orgao: "COEE", funcao: "Membro titular", inicio: "2023-03-01", fim: "2025-02-28" }
   ],
   documentos: [

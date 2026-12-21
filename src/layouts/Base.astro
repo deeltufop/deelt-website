@@ -64,8 +64,14 @@ const tituloCompleto = grupo === "inicio" ? `${site.sigla} · ${site.nome} · UF
             <li class:list={["menu-item", { "tem-sub": g.filhos }]}>
               <a href={href(destinoDoGrupo(g))} aria-current={g.id === grupo ? "page" : undefined}>{g.rotulo}</a>
               {g.filhos && (
-                <ul class="submenu">
-                  {g.filhos.map((f) => <li><a href={href(f.caminho)}>{f.rotulo}</a></li>)}
+                <button type="button" class="submenu-alternar" aria-expanded="false" aria-controls={`submenu-${g.id}`} aria-label={`Abrir submenu ${g.rotulo}`}><span aria-hidden="true">+</span></button>
+              )}
+              {g.filhos && (
+                <ul class="submenu" id={`submenu-${g.id}`}>
+                  {g.filhos.map((f) => <>
+                    <li><a href={href(f.caminho)}>{f.rotulo}</a></li>
+                    {f.mostrarSubpaginas && f.subpaginas?.map((sp) => <li><a class="submenu-sub" href={href(sp.caminho)}>{sp.rotulo}</a></li>)}
+                  </>)}
                 </ul>
               )}
             </li>
@@ -118,6 +124,16 @@ const tituloCompleto = grupo === "inicio" ? `${site.sigla} · ${site.nome} · UF
         const aberto = botao.getAttribute("aria-expanded") === "true";
         botao.setAttribute("aria-expanded", String(!aberto));
         menu?.classList.toggle("aberto", !aberto);
+      });
+      // Celular: o "+" ao lado de cada item abre e fecha o submenu (no computador o botão fica oculto).
+      document.querySelectorAll<HTMLButtonElement>(".submenu-alternar").forEach((alternar) => {
+        alternar.addEventListener("click", () => {
+          const item = alternar.closest(".menu-item")!;
+          const aberto = item.classList.toggle("sub-aberto");
+          alternar.setAttribute("aria-expanded", String(aberto));
+          alternar.setAttribute("aria-label", `${aberto ? "Fechar" : "Abrir"} submenu ${item.querySelector("a")?.textContent ?? ""}`);
+          alternar.querySelector("span")!.textContent = aberto ? "−" : "+";
+        });
       });
     </script>
   </body>

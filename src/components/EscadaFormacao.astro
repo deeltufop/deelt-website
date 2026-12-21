@@ -1,0 +1,71 @@
+---
+/*
+ * Escada da formação: degraus de temas com ícones; ao passar o mouse
+ * (ou tocar/usar o teclado) num tema, a explicação aparece no painel.
+ * Dados em src/data/jornada-*.js.
+ */
+import IconeTema from "./IconeTema.astro";
+interface Tema { nome: string; icone: string; texto: string }
+interface Etapa { numero: number; titulo: string; cor: string; texto: string; temas: Tema[] }
+interface Props { etapas: Etapa[]; titulo?: string }
+const { etapas, titulo = "Do básico ao avançado" } = Astro.props;
+const primeiro = etapas[0];
+---
+<section class="escada" data-escada>
+  <div class="escada-cabecalho">
+    <h2 class="subtitulo">{titulo}</h2>
+    <p class="texto-apoio">O curso avança em degraus. Passe o mouse ou toque em um tema para saber do que se trata.</p>
+  </div>
+  <ol class="escada-degraus">
+    {etapas.map((e, i) => (
+      <li class="escada-degrau" style={`--cor-etapa: ${e.cor}; --altura: ${i}`} data-etapa={e.numero}>
+        <ul class="escada-temas">
+          {e.temas.map((t) => (
+            <li>
+              <button type="button" class="escada-tema" data-titulo={t.nome} data-texto={t.texto} data-etapa-titulo={`${e.numero}. ${e.titulo}`}>
+                <IconeTema nome={t.icone} />
+                <span>{t.nome}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+        <div class="escada-base">
+          <span class="escada-numero">{e.numero}</span>
+          <strong>{e.titulo}</strong>
+          <small>{e.texto}</small>
+        </div>
+      </li>
+    ))}
+  </ol>
+  <div class="escada-detalhe" aria-live="polite">
+    <span data-escada-etapa>{`${primeiro.numero}. ${primeiro.titulo}`}</span>
+    <strong data-escada-titulo>{primeiro.temas[0].nome}</strong>
+    <p data-escada-texto>{primeiro.temas[0].texto}</p>
+  </div>
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>("[data-escada]").forEach((escada) => {
+    const etapa = escada.querySelector<HTMLElement>("[data-escada-etapa]")!;
+    const titulo = escada.querySelector<HTMLElement>("[data-escada-titulo]")!;
+    const texto = escada.querySelector<HTMLElement>("[data-escada-texto]")!;
+    const temas = escada.querySelectorAll<HTMLButtonElement>(".escada-tema");
+    const detalhe = escada.querySelector<HTMLElement>(".escada-detalhe")!;
+    const celular = window.matchMedia("(max-width: 760px)");
+    const mostrar = (b: HTMLButtonElement) => {
+      // No celular, a explicação aparece logo abaixo do tema tocado; no computador, abaixo da escada.
+      if (celular.matches) b.closest("li")!.after(detalhe); else escada.append(detalhe);
+      temas.forEach((t) => t.classList.toggle("ativo", t === b));
+      escada.querySelectorAll(".escada-degrau").forEach((d) => d.classList.toggle("em-foco", d.contains(b)));
+      etapa.textContent = b.dataset.etapaTitulo ?? "";
+      titulo.textContent = b.dataset.titulo ?? "";
+      texto.textContent = b.dataset.texto ?? "";
+    };
+    temas.forEach((b) => {
+      b.addEventListener("mouseenter", () => mostrar(b));
+      b.addEventListener("focus", () => mostrar(b));
+      b.addEventListener("click", () => mostrar(b));
+    });
+    if (temas[0]) mostrar(temas[0]);
+    celular.addEventListener("change", () => { if (!celular.matches) escada.append(detalhe); });
+  });
+</script>

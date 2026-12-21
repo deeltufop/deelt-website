@@ -9,9 +9,11 @@
  *   props    → parâmetros do modelo (ex.: filtro da planilha)
  *   fonte    → "estatico" | "planilha" | "drive"  (legenda do plano)
  *   wip      → texto curto do que falta decidir (mostra a faixa "Em construção")
+ *   subpaginas → páginas dentro desta (laboratórios, cursos); mostrarSubpaginas = aparecem no menu lateral e no submenu do topo
  */
 import { colegiados, secoesColegiado } from "./colegiados.js";
 import { laboratorios, paginaDoTipo } from "../data/laboratorios.js";
+import { cursos, caminhoCurso } from "./cursos.js";
 
 /* Abas que todo laboratório com "slug" tem (src/data/laboratorios.js). */
 export const secoesLaboratorio = [
@@ -33,6 +35,8 @@ export const navegacao = [
     id: "departamento", rotulo: "Departamento", caminho: "departamento/",
     filhos: [
       { id: "historia", rotulo: "História", caminho: "departamento/historia/", fonte: "estatico", wip: "Texto da história do departamento a escrever." },
+      { id: "chefia-secretaria", rotulo: "Chefia e secretaria", caminho: "departamento/chefia-e-secretaria/", fonte: "planilha",
+        wip: "Pessoas de exemplo. Preencher a aba funcoes da planilha (órgãos \"Chefia DEELT\" e \"Secretaria DEELT\")." },
       { id: "tecnicos", rotulo: "Técnicos", caminho: "departamento/tecnicos/", fonte: "planilha",
         modelo: "pessoas", props: { vinculo: "Técnico", titulo: "Equipe técnica e administrativa" } },
       { id: "docentes", rotulo: "Docentes", caminho: "departamento/docentes/", fonte: "planilha",
@@ -46,9 +50,14 @@ export const navegacao = [
   {
     id: "ensino", rotulo: "Ensino", caminho: "ensino/",
     filhos: [
-      { id: "graduacao", rotulo: "Graduação", caminho: "ensino/graduacao/", fonte: "estatico" },
-      { id: "pos-graduacao", rotulo: "Pós-graduação", caminho: "ensino/pos-graduacao/", fonte: "estatico",
-        modelo: "emConstrucao", wip: "Conteúdo da pós-graduação não foi discutido." }
+      { id: "graduacao", rotulo: "Graduação", caminho: "ensino/graduacao/", fonte: "estatico",
+        // Um submenu por curso — gerado a partir de config/cursos.js (não editar aqui).
+        mostrarSubpaginas: true,
+        subpaginas: cursos.map((c) => ({
+          id: c.slug, rotulo: c.rotulo, caminho: caminhoCurso(c), wip: c.wip,
+          ...(c.abas ? { abas: c.abas.map((a) => ({ id: a.id, rotulo: a.rotulo, caminho: `${caminhoCurso(c)}${a.sufixo}` })) } : {})
+        })) },
+      { id: "pos-graduacao", rotulo: "Pós-graduação", caminho: "ensino/pos-graduacao/", fonte: "estatico" }
     ]
   },
   {
@@ -120,7 +129,8 @@ export function localizar(caminho) {
       const aba = pagina.abas?.find((a) => a.caminho === caminho);
       if (aba) return { grupo, pagina, aba };
       for (const subpagina of pagina.subpaginas ?? []) {
-        const abaSubpagina = subpagina.abas.find((a) => a.caminho === caminho);
+        if (!subpagina.abas && subpagina.caminho === caminho) return { grupo, pagina, subpagina };
+        const abaSubpagina = subpagina.abas?.find((a) => a.caminho === caminho);
         if (abaSubpagina) return { grupo, pagina, subpagina, aba: abaSubpagina };
       }
     }

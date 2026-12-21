@@ -1,0 +1,17 @@
+---
+/* Páginas de cada curso e de suas abas (src/config/cursos.js). */
+import Curso from "../../../modelos/Curso.astro";
+import { cursos, caminhoCurso } from "../../../config/cursos.js";
+
+export function getStaticPaths() {
+  return cursos.flatMap((curso) => {
+    const base = caminhoCurso(curso);
+    const abas = curso.abas ?? [{ id: "visao-geral", sufixo: "" }];
+    return abas.map((a) => ({
+      params: { curso: `${base}${a.sufixo}`.replace("ensino/graduacao/", "").replace(/\/$/, "") },
+      props: { curso, aba: curso.abas ? { id: a.id, rotulo: a.rotulo, caminho: `${base}${a.sufixo}` } : undefined }
+    }));
+  });
+}
+---
+<Curso {...Astro.props} />

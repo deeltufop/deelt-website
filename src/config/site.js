@@ -26,8 +26,8 @@ export const site = {
 
   // Barra preta do topo (wireframe "Início")
   linksTopo: [
-    { rotulo: "Minha UFOP", href: "", wip: true },
-    { rotulo: "Meu ICEA", href: "", wip: true }
+    { rotulo: "Minha UFOP", href: "https://minha.ufop.br/" },
+    { rotulo: "Meu ICEA", href: "https://login.icea.ufop.br/" }
   ],
 
   linksUteis: [
@@ -46,12 +46,12 @@ export const site = {
     { rotulo: "TCC", descricao: "Etapas, prazos e documentos", interno: "colegiados/coee/documentos/#tcc", icone: "tcc" },
     { rotulo: "Estágio", descricao: "Orientações e formulários", interno: "colegiados/coee/documentos/#estagio", icone: "estagio" },
     { rotulo: "Atividades complementares", descricao: "Registro de atividades", interno: "colegiados/coee/documentos/#atividades-extracurriculares", icone: "atividades" },
-    { rotulo: "Matrizes curriculares", descricao: "Estrutura do curso", interno: "ensino/graduacao/#matriz", icone: "matriz" },
+    { rotulo: "Matrizes curriculares", descricao: "Estrutura do curso", interno: "ensino/graduacao/engenharia-eletrica/disciplinas/", icone: "matriz" },
     { rotulo: "Formulários", descricao: "Todos os formulários do colegiado", interno: "colegiados/coee/formularios/", icone: "formularios" },
     { rotulo: "Manual do aluno", descricao: "Orientações da UFOP", href: "", wip: true, icone: "manual" },
     { rotulo: "Bolsas e auxílios", descricao: "Assistência estudantil", href: "", wip: true, icone: "bolsas" },
     { rotulo: "Moodle", descricao: "Ambiente virtual", href: "", wip: true, icone: "moodle" },
-    { rotulo: "Portal do aluno", descricao: "Minha UFOP", href: "", wip: true, icone: "portal" }
+    { rotulo: "Portal do aluno", descricao: "Minha UFOP", href: "https://minha.ufop.br/", icone: "portal" }
   ],
 
   // Painel de destaque do Início (no wireframe era o banner "Tecnólogos", que é só referência).

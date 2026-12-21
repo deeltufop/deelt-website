@@ -23,13 +23,14 @@ Legenda das fontes: **E** = estático (muda com deploy) · **P** = planilha · *
 | Menu | Subpáginas | Fonte |
 |---|---|---|
 | Início | Destaque, carrossel, notícias, eventos, acesso rápido | E + P |
-| Departamento | História **E** · Técnicos **P** · Docentes **P** · Infraestrutura **E** | |
+| Departamento | História **E** · Chefia e secretaria **P** · Técnicos **P** · Docentes **P** · Infraestrutura **E** | |
 | Ensino | Graduação **E** · Pós-graduação **E** [EM CONSTRUÇÃO] | |
 | Pesquisa | Iniciação científica **P** · Grupos de pesquisa **P** · Publicações **P** · Laboratórios **E** | |
 | Extensão | Editais **P** · Projetos **P** · Links **P** | |
 | Colegiados | COEE → Notícias **M** · Documentos **P** · Integrantes **P** · Reuniões **P** · Formulários **P** | |
 | Comunicação | Notícias **M** · Eventos **M** | |
 | Contatos | Secretaria, endereço, mapa, chefia **E + P** | |
+| Área do Aluno | Aperfeiçoando a aprendizagem · Apoio psicológico · Assistência estudantil (PRACE/NACE) · Orientação acadêmica · Monitorias e tutorias · Aplicativos e sites sugeridos **E** (decisão de 21/12, seção 8.2) | |
 
 - **Colegiados:** todos usam a mesma rota e o mesmo modelo, `/colegiados/<sigla>/<seção>/`. Para criar um colegiado, basta acrescentar um registro em `src/config/colegiados.js`.
 - **CO_1…CO_4** do Draw.io são os colegiados dos cursos tecnólogos (um por curso). Ver seção 8.
@@ -120,7 +121,7 @@ Legenda das fontes: **E** = estático (muda com deploy) · **P** = planilha · *
 
 ## 5. Notícias e eventos em Markdown
 
-O Google Docs serve para redação e exportação. A secretaria acrescenta o cabeçalho e envia o Markdown ao GitHub; o Astro gera as páginas no deploy. O README contém os cabeçalhos, exemplos e instruções. Imagens embutidas no Markdown são mantidas. Eventos antigos passam automaticamente para a seção de anteriores.
+O Google Docs serve para redação e exportação. A secretaria acrescenta o cabeçalho e envia o Markdown ao GitHub; o Astro gera as páginas no deploy. O guia técnico (`CONTRIBUTING.md`) contém os cabeçalhos, exemplos e instruções. Imagens embutidas no Markdown são mantidas. Eventos antigos passam automaticamente para a seção de anteriores.
 
 ---
 
@@ -129,7 +130,9 @@ O Google Docs serve para redação e exportação. A secretaria acrescenta o cab
 **Conteúdo e dados**
 - [x] CO_1…CO_4 = colegiados dos tecnólogos (seção 8). Faltam siglas e nomes oficiais.
 - [ ] E-mail, telefone, horário e sala da secretaria do DEELT (`src/config/site.js`).
-- [ ] Links de "Minha UFOP", "Meu ICEA", Manual do aluno, Bolsas e auxílios, Moodle e Portal do aluno.
+- [x] Links de "Minha UFOP" (minha.ufop.br), "Meu ICEA" (login.icea.ufop.br) e Portal do aluno (21/12).
+- [ ] Links de Manual do aluno, Bolsas e auxílios e Moodle.
+- [x] Menu do celular com "+" para abrir cada submenu, como no DECSI (21/12).
 - [ ] Link do formulário de sugestões do rodapé.
 - [ ] O que vai no **Destaque** do Início (no Draw.io era o banner "Tecnólogos", só uma referência) e as fotos do carrossel.
 - [ ] Texto da História do departamento.
@@ -137,9 +140,9 @@ O Google Docs serve para redação e exportação. A secretaria acrescenta o cab
 - [ ] Pós-graduação: texto curto + link do PPGEE (seção 8).
 
 **Códigos e normas**
-- [ ] Atividades extracurriculares: ATV075 (plano) ou ATV100 (site antigo do COEE)?
-- [ ] Código do Estágio (ATVXXX no plano).
-- [ ] Confirmar TCC = ELT598 e ATV600.
+- [ ] Atividades extracurriculares: o PPC 2023 diz **ATV100** (75 h). Corrigir em `colegiados.js` quando integrar.
+- [ ] Código do Estágio: o PPC 2023 diz **ATV500** (160 h, após 1.800 h).
+- [ ] TCC: o PPC 2023 diz **ELT111** (30 h) + **ATV600** (35 h), não ELT598.
 - [ ] Aproveitamento de estudos e Concessão de ênfase vieram do site antigo e não estavam no plano. Ficam?
 
 **Planilha**
@@ -192,6 +195,8 @@ Objetivo: tirar os placeholders das páginas estáticas, usando o texto dos site
 - Menu lateral: Graduação › **Engenharia Elétrica** e **Tecnólogos**; **Pós-graduação** (no wireframe aparece como "Pesquisa", mas é o link da pós).
 - **Engenharia Elétrica** tem abas: **Disciplinas e ênfase**, **Avaliação do curso**, **Bolsas na graduação**, **FAQs**.
 - **Tecnólogos:** uma página por curso, como em deelt.ufop.br, **sem abas por enquanto** (ainda não há avaliação do curso). Cada página traz seções corridas: apresentação, PPC, matriz curricular, áreas de atuação etc. Referência de organização: página de curso do DECSI (Objetivos, Avaliações e reconhecimento, Estrutura e grade curricular, Áreas de atuação; menu lateral com Estágios, Grade curricular e NDE). Quando houver conteúdo, o mesmo registro do curso pode ganhar abas.
+- **Curso × colegiado (decisão de 21/12):** a página do curso é para **conhecer** o curso; o colegiado é onde o aluno vai quando tem um problema. Por isso, **toda informação técnica (TCC, estágio, extensão, atividades, aproveitamento, ênfase, formulários, prazos) fica só no colegiado**. A página do curso fala desses assuntos de forma breve e abrangente e, para o detalhe, leva ao colegiado (ex.: "Como funciona o estágio → COEE › Documentos › Estágio").
+- **Visão geral do curso** (inspirada no DECSI): objetivos, ano de criação, vagas, duração, requisitos para se formar (disciplinas, estágio, TCC, atividades), avaliações (Enade, Guia do Estudante), áreas de atuação e vídeo institucional, se houver.
 - **FAQs:** rascunho a partir das dúvidas recorrentes do COEE (TCC, estágio, ênfase, aproveitamento, atividades extracurriculares, extensão), com ideias de organização do site do DECSI. Formato: sanfona (perguntas abertas uma a uma), em arquivo de dados.
 - Proposta DRY: um registro por curso (ex.: `src/config/cursos.js`) gera as páginas e as abas, como em `colegiados.js`. O mesmo registro alimenta o bloco "Cursos" do Início e liga cada curso ao seu colegiado.
 - **Matriz curricular:** [matriz interativa](https://deeltufop.github.io/matriz_curricular_ee/). Por enquanto, link na aba "Disciplinas e ênfase"; integração (iframe ou componente) decidida depois.
@@ -210,6 +215,19 @@ Objetivo: tirar os placeholders das páginas estáticas, usando o texto dos site
 - O banner começa anunciando os **cursos tecnólogos**.
 - É mudança de layout, não só de texto: etapa própria (8.3).
 
+**Área do Aluno** (decisão de 21/12, como no [DECSI](https://decsi.ufop.br/area-aluno))
+- **Último item do menu superior**, depois de Contatos, presente em todas as páginas.
+- Subpáginas: Aperfeiçoando a aprendizagem, Apoio psicológico, Assistência estudantil (PRACE/NACE), Orientação acadêmica, Monitorias e tutorias, Aplicativos e sites sugeridos.
+- **É um índice, não uma fonte (decisão de 21/12).** Cada informação mora num lugar só; a Área do Aluno reúne **links** para onde ela já está: colegiado (TCC, estágio, formulários, prazos), página do curso, abas de Monitoria dos laboratórios, sites da UFOP (PRACE/NACE, Prograd) etc. Nada é reescrito nela.
+- Só fica escrito na própria Área do Aluno o que não tem outro lugar no site (ex.: dicas de estudo, aplicativos e sites sugeridos); nesse caso ela é a fonte única e as outras páginas apontam para lá.
+- Regra geral do site, vale para tudo: **uma informação, um lugar; o resto é link.**
+- Já está no `mapa-site` do Draw.io. Os wireframes das outras páginas ainda mostram o menu sem esse item.
+
+**Departamento › Chefia e secretaria** (21/12, como no [DECSI](https://decsi.ufop.br/departamento/chefia-e-secretaria)) ✔
+- Pessoas vêm da aba `funcoes` da planilha, órgãos `Chefia DEELT` e `Secretaria DEELT` (lista suspensa). Contatos da secretaria vêm de `src/config/site.js`.
+- A página Contatos deixou de repetir a lista da chefia: agora tem um link para esta página.
+- A ligação com a planilha real fica para depois, junto com as demais abas.
+
 **Departamento › História**
 - Texto institucional + **linha do tempo** como componente reutilizável, com os marcos em arquivo de dados.
 - Fonte: página "História" de deelt.ufop.br e siteCoee. Datas não confirmadas ficam marcadas.
@@ -219,11 +237,12 @@ Objetivo: tirar os placeholders das páginas estáticas, usando o texto dos site
 Cada etapa termina com o site rodando (`npm run build` sem erro) e é revisada antes da próxima. Commit e push são feitos por Thainan.
 
 1. ✔ **Laboratórios** (20/12): abas geradas para todo laboratório com `slug` em `src/data/laboratorios.js` (ensino e pesquisa, via `modelos/LaboratorioDetalhe.astro`); 6 labs do siteCoee incluídos (descrição, equipamentos, disciplinas); abas vazias mostram aviso; o conteúdo fictício ficou só no Lab de Eletrônica Digital; alternador Cards/Linhas em Infraestrutura, Laboratórios de pesquisa, Técnicos e Docentes. Imagens citadas pelo nome do arquivo (`src/scripts/imagens.js`). **A conferir:** salas, coordenação, técnicos, fotos e o nome "Laboratório de Sistemas Elétricos Industriais" × "Lab de Máquinas" do deelt.ufop.br.
-2. **Ensino:** registro de cursos (EE + tecnólogos), abas, textos; link da matriz; Pós-graduação.
-3. **NDE:** parágrafo em Integrantes.
+2. ✔ **Ensino** (21/12): `src/config/cursos.js` gera menu, páginas e cards dos 5 cursos. Ensino › Graduação lista os cursos; Engenharia Elétrica tem abas Visão geral, Disciplinas e ênfase, Avaliação do curso, Bolsas e Perguntas frequentes; tecnólogos têm página única (apresentação, dados, perfil, áreas, setores, colegiado, links). Textos em `src/data/ensino.js`. Pós-graduação com texto curto e link do PPGEE. TCC, estágio, ênfase etc. aparecem só como resumo + link para o COEE. **Revisão de 21/12 com o PPC 2023** (`public/documentos/ppc-engenharia-eletrica-2023.pdf`): Visão geral da EE com números (80 vagas/ano, 10 semestres, 3.700 h, Enade 4), ficha, barra de carga horária, estágio/TCC/extensão/atividades com horas, 3 ênfases (opcionais), atribuições Confea, linha do tempo do curso (componente `LinhaDoTempo`, reutilizável na História); aba Disciplinas com a "escada da formação" interativa (`EscadaFormacao` + `src/data/jornada-ee.js`, a partir da figura de Thainan); aba Avaliação com Enade 2014/2019/2023, CPC 2019 e Guia da Faculdade 2023. Menu: Ensino › Graduação (com os cursos como submenu) e Pós-graduação; menu lateral fechado no celular. **A conferir:** o PPC diz 80 vagas/ano (40 por semestre), não 40/ano; colegiados e PPC/matriz dos tecnólogos, níveis do PPGEE, links de monitoria e Pró-Ativa da Prograd (o site antigo tinha links quebrados; usei o endereço sem o trecho quebrado).
+3. ✔ **NDE** (21/12): parágrafo "O que é o NDE" acima da lista, em *Integrantes* de cada colegiado (`textoNDE` em `src/config/colegiados.js`, campo `descricao` de `orgaosIntegrantes`).
 4. **História:** texto + componente de linha do tempo.
-5. **Início estilo DECSI:** banner dos tecnólogos, blocos de cursos, colegiados, pesquisa e extensão.
-6. (Thainan) Sincronizar laboratórios com a planilha; integrar textos dos colegiados; ligar a matriz.
+5. **Área do Aluno:** item no menu (`navegacao.js`) e textos das subpáginas.
+6. **Início estilo DECSI:** banner dos tecnólogos, blocos de cursos, colegiados, pesquisa e extensão.
+7. (Thainan) Sincronizar laboratórios com a planilha; integrar textos dos colegiados; ligar a matriz.
 
 ### 8.4 Em aberto nesta rodada
 
@@ -233,3 +252,5 @@ Cada etapa termina com o site rodando (`npm run build` sem erro) e é revisada a
 - [ ] **Aba de laboratórios na planilha:** colunas propostas `laboratorio*, sala, tipo, coordenador, tecnicos, foto, tour360, publicar` + documentos na aba `documentos` com `origem = <laboratório>`. Validar.
 - [ ] **Avaliação do curso:** link do Guia do Estudante/ENADE/CPA a confirmar.
 - [ ] Siglas e nomes oficiais dos colegiados dos tecnólogos.
+- [x] **Área do Aluno:** entra como último item do menu superior (ver 8.2).
+- [ ] Dados do curso para a Visão geral: ano de criação, vagas, duração, Enade, Guia do Estudante, vídeo.
