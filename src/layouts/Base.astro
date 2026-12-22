@@ -125,6 +125,23 @@ const tituloCompleto = grupo === "inicio" ? `${site.sigla} · ${site.nome} · UF
         botao.setAttribute("aria-expanded", String(!aberto));
         menu?.classList.toggle("aberto", !aberto);
       });
+      // Links externos (outro site) e arquivos PDF abrem em nova aba — em todas as páginas,
+      // inclusive nas listas que vêm da planilha e aparecem depois do carregamento.
+      const abrirEmNovaAba = (raiz: ParentNode) => {
+        raiz.querySelectorAll<HTMLAnchorElement>("a[href]").forEach((a) => {
+          const url = new URL(a.href, location.href);
+          const externo = /^https?:$/.test(url.protocol) && url.host !== location.host;
+          if (externo || url.pathname.toLowerCase().endsWith(".pdf")) {
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+          }
+        });
+      };
+      abrirEmNovaAba(document);
+      new MutationObserver((mudancas) => mudancas.forEach((m) => m.addedNodes.forEach((n) => {
+        if (n instanceof Element) abrirEmNovaAba(n.matches("a") ? n.parentElement ?? n : n);
+      }))).observe(document.body, { childList: true, subtree: true });
+
       // Celular: o "+" ao lado de cada item abre e fecha o submenu (no computador o botão fica oculto).
       document.querySelectorAll<HTMLButtonElement>(".submenu-alternar").forEach((alternar) => {
         alternar.addEventListener("click", () => {

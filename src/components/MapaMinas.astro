@@ -1,0 +1,52 @@
+---
+/*
+ * Mapa limpo de Minas Gerais com o campus e as cidades de referência.
+ * Passe o mouse (ou toque/foque) numa cidade para ver a descrição. Dados em src/data/mapa-minas.js.
+ */
+import { mapaMinas, cidadesMapa } from "../data/mapa-minas.js";
+const campus = cidadesMapa.find((c) => c.destaque)!;
+const outras = cidadesMapa.filter((c) => !c.destaque);
+---
+<figure class="mapa-mg" data-mapa-mg>
+  <svg viewBox={mapaMinas.viewBox} role="img" aria-labelledby="mapa-mg-titulo">
+    <title id="mapa-mg-titulo">Mapa de Minas Gerais com João Monlevade, Belo Horizonte e Ouro Preto</title>
+    <path class="mapa-mg-estado" d={mapaMinas.contorno} />
+    <text class="mapa-mg-nome-estado" x="230" y="200">Minas Gerais</text>
+    {outras.map((c) => (
+      <g class="mapa-mg-ligacao" data-ligacao={c.id}>
+        <line x1={campus.x} y1={campus.y} x2={c.x} y2={c.y} />
+        <text x={(campus.x + c.x) / 2 + (c.id === "bh" ? -6 : 10)} y={(campus.y + c.y) / 2 + (c.id === "bh" ? -10 : 4)} text-anchor={c.id === "bh" ? "middle" : "start"}>{c.distancia}</text>
+      </g>
+    ))}
+    {cidadesMapa.map((c) => (
+      <g class:list={["mapa-mg-cidade", { "mapa-mg-campus": c.destaque }]} tabindex="0" role="button" aria-label={`${c.nome}: ${c.texto}`} data-cidade={c.id} data-nome={c.nome} data-texto={c.texto}>
+        <circle class="mapa-mg-halo" cx={c.x} cy={c.y} r={c.destaque ? 14 : 10} />
+        <circle class="mapa-mg-ponto" cx={c.x} cy={c.y} r={c.destaque ? 6.5 : 5} />
+        <text x={c.id === "bh" ? c.x - 12 : c.x + 12} y={c.id === "op" ? c.y + 18 : c.y - 12} text-anchor={c.id === "bh" ? "end" : "start"}>{c.nome}</text>
+      </g>
+    ))}
+  </svg>
+  <figcaption>
+    <strong data-mapa-nome>{campus.nome}</strong>
+    <span data-mapa-texto>{campus.texto}</span>
+    <small><a href={mapaMinas.creditos.href}>{mapaMinas.creditos.texto}</a></small>
+  </figcaption>
+</figure>
+<script>
+  document.querySelectorAll<HTMLElement>("[data-mapa-mg]").forEach((mapa) => {
+    const nome = mapa.querySelector<HTMLElement>("[data-mapa-nome]")!;
+    const texto = mapa.querySelector<HTMLElement>("[data-mapa-texto]")!;
+    const cidades = mapa.querySelectorAll<SVGGElement>("[data-cidade]");
+    const mostrar = (g: SVGGElement) => {
+      cidades.forEach((c) => c.classList.toggle("ativa", c === g));
+      mapa.querySelectorAll("[data-ligacao]").forEach((l) => l.classList.toggle("ativa", l.getAttribute("data-ligacao") === g.dataset.cidade));
+      nome.textContent = g.dataset.nome ?? "";
+      texto.textContent = g.dataset.texto ?? "";
+    };
+    cidades.forEach((g) => {
+      g.addEventListener("mouseenter", () => mostrar(g));
+      g.addEventListener("focus", () => mostrar(g));
+      g.addEventListener("click", () => mostrar(g));
+    });
+  });
+</script>

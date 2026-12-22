@@ -48,10 +48,10 @@ export const site = {
     { rotulo: "Atividades complementares", descricao: "Registro de atividades", interno: "colegiados/coee/documentos/#atividades-extracurriculares", icone: "atividades" },
     { rotulo: "Matrizes curriculares", descricao: "Estrutura do curso", interno: "ensino/graduacao/engenharia-eletrica/disciplinas/", icone: "matriz" },
     { rotulo: "Formulários", descricao: "Todos os formulários do colegiado", interno: "colegiados/coee/formularios/", icone: "formularios" },
-    { rotulo: "Manual do aluno", descricao: "Orientações da UFOP", href: "", wip: true, icone: "manual" },
-    { rotulo: "Bolsas e auxílios", descricao: "Assistência estudantil", href: "", wip: true, icone: "bolsas" },
+    { rotulo: "Manual do aluno", descricao: "Orientações da UFOP", href: "https://www.prograd.ufop.br/sites/default/files/manual_do_aluno.pdf", icone: "manual" },
+    { rotulo: "Bolsas e auxílios", descricao: "Bolsas e assistência estudantil", interno: "ensino/graduacao/engenharia-eletrica/bolsas/", icone: "bolsas" },
     { rotulo: "Moodle", descricao: "Ambiente virtual", href: "", wip: true, icone: "moodle" },
-    { rotulo: "Portal do aluno", descricao: "Minha UFOP", href: "https://minha.ufop.br/", icone: "portal" }
+    { rotulo: "Calendário acadêmico", descricao: "Datas do ano letivo", interno: "area-do-aluno/calendario-academico/", icone: "calendario" }
   ],
 
   // Painel de destaque do Início (no wireframe era o banner "Tecnólogos", que é só referência).

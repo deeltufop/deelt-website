@@ -7,9 +7,9 @@
 import Secao from "../layouts/Secao.astro";
 import { caminhoCurso, linksGraduacao } from "../config/cursos.js";
 import { colegiados } from "../config/colegiados.js";
-import { disciplinasEE, avaliacaoEE, bolsas, perguntasEE } from "../data/ensino.js";
-import LinhaDoTempo from "../components/LinhaDoTempo.astro";
+import { disciplinasEE, avaliacaoEE, bolsas, bolsasTexto, perguntasEE } from "../data/ensino.js";
 import EscadaFormacao from "../components/EscadaFormacao.astro";
+import VitrineMatriz from "../components/VitrineMatriz.astro";
 import { jornadaEE } from "../data/jornada-ee.js";
 import { href } from "../scripts/caminhos.js";
 
@@ -21,6 +21,15 @@ const destino = (item) => item.interno ? href(item.interno) : item.href;
 const externo = (item) => !item.interno;
 const links = [...(curso.links ?? []), ...linksGraduacao];
 const totalHoras = (curso.cargaHoraria ?? []).reduce((t, c) => t + c.horas, 0);
+const totalPizza = (curso.pizza ?? []).reduce((t, f) => t + f.horas, 0);
+// Fatias do gráfico de pizza (rosca SVG: circunferência = 100, começando no topo).
+let acumulado = 0;
+const fatias = (curso.pizza ?? []).map((f) => {
+  const pct = (100 * f.horas) / totalPizza;
+  const fatia = { ...f, pct, offset: 25 - acumulado };
+  acumulado += pct;
+  return fatia;
+});
 ---
 <Secao caminho={caminho} titulo={aba && abaId !== "visao-geral" ? `${curso.nome} · ${aba.rotulo}` : curso.nome} descricao={curso.resumo} wip={curso.wip}>
 
@@ -32,166 +41,227 @@ const totalHoras = (curso.cargaHoraria ?? []).reduce((t, c) => t + c.horas, 0);
         </ul>
       )}
 
-      <div class="curso-topo">
-        <div class="texto-corrido">
-          <h2 class="subtitulo">Sobre o curso</h2>
-          {curso.descricao.map((p) => <p>{p}</p>)}
-          {curso.perfil && <p>{curso.perfil}</p>}
-        </div>
-        <aside class="ficha-curso" aria-label="Dados do curso">
-          <h2>Ficha do curso</h2>
-          <dl>
-            {curso.dados.map((d) => <div><dt>{d.rotulo}</dt><dd class:list={{ "valor-pendente": d.wip }}>{d.valor}</dd></div>)}
-          </dl>
-        </aside>
-      </div>
-
-      {curso.cargaHoraria && (
-        <section>
-          <h2 class="subtitulo">Como você se forma</h2>
-          <p class="texto-apoio">{totalHoras.toLocaleString("pt-BR")} horas, distribuídas assim:</p>
-          <div class="barra-carga" role="img" aria-label={curso.cargaHoraria.map((c) => `${c.rotulo}: ${c.horas} horas`).join("; ")}>
-            {curso.cargaHoraria.map((c, i) => <span class={`barra-carga-${i}`} style={`flex: ${c.horas}`}>{Math.round(100 * c.horas / totalHoras)}%</span>)}
-          </div>
-          <ul class="barra-carga-legenda">
-            {curso.cargaHoraria.map((c, i) => <li><i class={`barra-carga-${i}`}></i><strong>{c.horas.toLocaleString("pt-BR")} h</strong> {c.rotulo}</li>)}
-          </ul>
-        </section>
-      )}
-
-      {curso.formacao?.length > 0 && (
-        <div class="grade-topicos curso-formacao">
-          {curso.formacao.map((f) => (
-            <section class="card-topico">
-              <h3>{f.titulo}{f.horas && <span class="curso-horas">{f.horas}</span>}</h3>
-              <p>{f.texto}</p>
-              {f.interno && <a class="link-seta" href={href(f.interno)}>{f.interno.startsWith("colegiados/") ? "Regras e documentos no colegiado →" : "Saiba mais →"}</a>}
-            </section>
-          ))}
-        </div>
-      )}
-
-      {curso.enfases && (
-        <section>
-          <h2 class="subtitulo">Ênfases</h2>
-          <p class="texto-apoio">{curso.enfases.texto} <a href={href(curso.enfases.interno)}>Como solicitar a ênfase →</a></p>
-          <div class="grade-enfases">
-            {curso.enfases.lista.map((e) => (
-              <section class={`card-enfase area-${e.cor}`}>
-                <h3>{e.nome}</h3>
-                <p>{e.texto}</p>
-              </section>
-            ))}
+      <article class="curso-materia">
+        <section class="materia-bloco">
+          <div class="materia-texto">
+            <h2>Sobre o curso</h2>
+            {curso.descricao.map((p) => <p>{p}</p>)}
+            {curso.perfil && <p>{curso.perfil}</p>}
           </div>
         </section>
-      )}
 
-      <h2 class="subtitulo">Onde atuar</h2>
-      {curso.atribuicoes && <p class="texto-apoio curso-atribuicoes">{curso.atribuicoes}</p>}
-      <div class="grade-topicos curso-atuacao">
-        <section class="card-topico">
-          <h3>Áreas de atuação</h3>
-          <ul class="lista-chips">{curso.areas.map((a) => <li>{a}</li>)}</ul>
-        </section>
-        <section class="card-topico">
-          <h3>Onde o egresso trabalha</h3>
-          <ul class="lista-chips">{curso.setores.map((a) => <li>{a}</li>)}</ul>
-        </section>
-      </div>
+        {curso.pizza && (
+          <section class="materia-bloco com-figura">
+            <div class="materia-texto">
+              <h2>Como você se forma</h2>
+              {curso.formacaoTexto.map((p) => <p>{p}</p>)}
+              {colegiado && <p><a class="link-seta" href={href(`colegiados/${colegiado.slug}/documentos/`)}>Regras de estágio, TCC e atividades no {colegiado.sigla} →</a></p>}
+            </div>
+            <figure class="pizza">
+              <svg viewBox="0 0 42 42" role="img" aria-label={curso.pizza.map((f) => `${f.rotulo}: ${f.horas} horas`).join("; ")}>
+                {fatias.map((f) => <circle class="pizza-fatia" cx="21" cy="21" r="15.915" stroke={f.cor} stroke-dasharray={`${f.pct} ${100 - f.pct}`} stroke-dashoffset={f.offset}><title>{f.rotulo}: {f.horas} h</title></circle>)}
+                <text x="21" y="20.5" class="pizza-total">{totalPizza.toLocaleString("pt-BR")}</text>
+                <text x="21" y="25" class="pizza-unidade">horas</text>
+              </svg>
+              <figcaption>
+                <ul class="pizza-legenda">
+                  {fatias.map((f) => <li><i style={`background: ${f.cor}`}></i><span>{f.rotulo}</span><strong>{f.horas.toLocaleString("pt-BR")} h</strong></li>)}
+                </ul>
+              </figcaption>
+            </figure>
+          </section>
+        )}
 
-      {curso.marcos?.length > 0 && (
-        <section>
-          <h2 class="subtitulo">Trajetória do curso</h2>
-          <LinhaDoTempo marcos={curso.marcos} rotulo={`Trajetória do curso de ${curso.nome}`} />
-        </section>
-      )}
+        {curso.enfases && (
+          <section class="materia-bloco">
+            <div class="materia-texto">
+              <h2>Ênfases</h2>
+              {(curso.enfases.paragrafos ?? [curso.enfases.texto]).map((p) => <p>{p}</p>)}
+            </div>
+            <ul class="materia-enfases">
+              {curso.enfases.lista.map((e) => <li class={`area-${e.cor}`}><strong>{e.nome}</strong><span>{e.texto}</span></li>)}
+            </ul>
+            <p class="materia-nota"><a href={href(curso.enfases.interno)}>Como solicitar a concessão da ênfase (COEE) →</a></p>
+          </section>
+        )}
 
-      <div class="grade-topicos curso-rodape">
-        <section class="card-topico">
-          <h3>Colegiado do curso</h3>
-          {colegiado
-            ? <><p>Dúvidas sobre TCC, estágio, ênfase, aproveitamento de estudos e demais solicitações acadêmicas são tratadas pelo {colegiado.nome} ({colegiado.sigla}).</p><a class="link-seta" href={href(`colegiados/${colegiado.slug}/`)}>Ir para o {colegiado.sigla} →</a></>
-            : <p class="valor-pendente">Colegiado do curso a definir.</p>}
+        <section class="materia-bloco">
+          <div class="materia-texto">
+            <h2>Onde atuar</h2>
+            {curso.atribuicoes && <p>{curso.atribuicoes}</p>}
+          </div>
+          <div class="materia-caixas">
+            <div class="materia-caixa">
+              <h3>Áreas de atuação</h3>
+              <ul class="lista-chips">{curso.areas.map((a) => <li>{a}</li>)}</ul>
+            </div>
+            <div class="materia-caixa">
+              <h3>Onde o egresso trabalha</h3>
+              <ul class="lista-chips">{curso.setores.map((a) => <li>{a}</li>)}</ul>
+            </div>
+          </div>
         </section>
-        <section class="card-topico">
-          <h3>Links úteis</h3>
-          <ul class="lista-links">
-            {links.map((l) => <li><a href={destino(l)}>{l.rotulo}{l.arquivo ? " ↓" : externo(l) ? " ↗" : " →"}</a></li>)}
-          </ul>
-        </section>
-      </div>
+
+        {curso.projetos?.length > 0 && (
+          <section class="materia-bloco">
+            <div class="materia-texto">
+              <h2>Você também pode participar</h2>
+              {(curso.projetosIntro ?? []).map((p) => <p>{p}</p>)}
+            </div>
+            <ul class="materia-projetos">
+              {curso.projetos.map((p) => (
+                <li>
+                  <span class="materia-projeto-tipo">{p.tipo}</span>
+                  <strong>{p.nome}</strong>
+                  <span>{p.texto}</span>
+                  <a href={destino(p)}>{p.rotuloLink}{externo(p) ? " ↗" : " →"}</a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+      </article>
+
+      <p class="curso-rodape-links">
+        {colegiado
+          ? <a href={href(`colegiados/${colegiado.slug}/`)}>Colegiado do curso ({colegiado.sigla}) →</a>
+          : <span class="valor-pendente">Colegiado do curso a definir</span>}
+        <a href={href("departamento/historia/")}>História do departamento →</a>
+        {links.filter((l) => !l.interno?.startsWith("colegiados/")).map((l) => <a href={destino(l)}>{l.rotulo}{l.arquivo ? " ↓" : externo(l) ? " ↗" : " →"}</a>)}
+      </p>
     </div>
   )}
 
   {abaId === "disciplinas" && (
     <div>
-      <EscadaFormacao etapas={jornadaEE} />
-      <div class="texto-corrido">{disciplinasEE.texto.map((p) => <p>{p}</p>)}</div>
-      <div class="grade-topicos">
-        {disciplinasEE.recursos.map((r) => (
-          <section class="card-topico">
-            <h3>{r.titulo}</h3>
-            <p>{r.texto}</p>
-            {r.wip && <p class="nota-wip">Em construção: {r.wip}</p>}
-            {(r.href || r.interno) && <a class="link-seta" href={destino(r)}>{r.rotuloLink} {externo(r) ? "↗" : "→"}</a>}
+      <article class="curso-materia">
+        {disciplinasEE.secoes.map((sec, k) => <>
+          <section class="materia-bloco">
+            <div class="materia-texto">
+              <h2>{sec.titulo}</h2>
+              {sec.paragrafos.map((p) => <p>{p}</p>)}
+            </div>
           </section>
+          {k === 0 && <VitrineMatriz {...disciplinasEE.matriz} />}
+        </>)}
+      </article>
+      <EscadaFormacao etapas={jornadaEE} intro={disciplinasEE.escadaIntro} />
+      <h2 class="subtitulo">Para saber mais</h2>
+      <ul class="lista-recursos">
+        {disciplinasEE.recursos.filter((r) => r.href || r.interno).map((r) => (
+          <li><a href={destino(r)}><strong>{r.titulo}</strong><span>{r.texto}</span></a></li>
         ))}
-      </div>
+      </ul>
     </div>
   )}
 
   {abaId === "avaliacao" && (
     <div>
       {avaliacaoEE.wip && <p class="nota-wip">Em construção: {avaliacaoEE.wip}</p>}
-      <div class="grade-indicadores">
+      <ul class="curso-numeros" aria-label="Indicadores do curso">
         {avaliacaoEE.indicadores.map((i) => (
-          <section class="indicador">
-            <strong>{i.valor}</strong>
-            <span>{i.rotulo}</span>
-            <small>{i.detalhe}</small>
-            <a class="link-seta" href={i.href}>{i.rotuloLink} ↗</a>
+          <li><strong>{i.valor}</strong><span>{i.rotulo}</span><small>{i.detalhe} · <a href={i.href}>{i.rotuloLink} ↗</a></small></li>
+        ))}
+      </ul>
+
+      <article class="curso-materia">
+        <section class="materia-bloco">
+          <div class="materia-texto">
+            <h2>Como o curso é avaliado</h2>
+            {(avaliacaoEE.intro ?? []).map((p) => <p>{p}</p>)}
+          </div>
+        </section>
+
+        {avaliacaoEE.comparacaoEnade && (
+          <section class="materia-bloco">
+            <div class="materia-texto">
+              <h2>Acima das médias de Minas e do Brasil</h2>
+              <p>{avaliacaoEE.comparacaoTexto}</p>
+            </div>
+            <div class="materia-caixa comparacao-caixa">
+              <h3>{avaliacaoEE.comparacaoEnade.titulo}</h3>
+              <ul class="comparacao-barras">
+                {avaliacaoEE.comparacaoEnade.itens.map((i) => (
+                  <li class:list={{ "comparacao-destaque": i.destaque }} style={`--valor: ${i.valor}; --max: 45`}>
+                    <span class="comparacao-rotulo">{i.rotulo}</span>
+                    <span class="comparacao-trilho"><span class="comparacao-barra"><strong>{i.valor.toLocaleString("pt-BR")}</strong></span></span>
+                  </li>
+                ))}
+              </ul>
+              <p class="comparacao-nota">{avaliacaoEE.comparacaoEnade.nota}</p>
+            </div>
           </section>
-        ))}
-      </div>
-      <p class="texto-apoio avaliacao-reconhecimento">{avaliacaoEE.reconhecimento}</p>
-      <h2 class="subtitulo">Histórico no Enade</h2>
-      <ol class="historico-enade">
-        {avaliacaoEE.historicoEnade.map((h) => (
-          <li>
-            <span class="historico-enade-ano">{h.ano}</span>
-            <span class="historico-enade-barra" style={`--conceito: ${h.conceito}`}><strong>{h.conceito}</strong></span>
-            {h.nota && <small>{h.nota}</small>}
-          </li>
-        ))}
-      </ol>
-      <h2 class="subtitulo">Entenda os indicadores</h2>
-      <div class="grade-topicos">
-        {avaliacaoEE.explicacao.map((e) => <section class="card-topico"><h3>{e.titulo}</h3><p>{e.texto}</p></section>)}
-      </div>
-      <ul class="lista-links curso-links-avaliacao">{avaliacaoEE.links.map((l) => <li><a href={l.href}>{l.rotulo} ↗</a></li>)}</ul>
+        )}
+
+        <section class="materia-bloco">
+          <div class="materia-texto">
+            <h2>Entenda os indicadores</h2>
+          </div>
+          <ul class="lista-recursos lista-recursos-3">
+            {avaliacaoEE.explicacao.map((e, n) => {
+              const ind = avaliacaoEE.indicadores[n];
+              return ind?.href
+                ? <li><a href={ind.href}><strong>{e.titulo} ↗</strong><span>{e.texto}</span></a></li>
+                : <li><div class="recurso-sem-link"><strong>{e.titulo}</strong><span>{e.texto}</span></div></li>;
+            })}
+          </ul>
+        </section>
+
+        <section class="materia-bloco">
+          <div class="materia-texto">
+            <h2>Curso reconhecido pelo MEC</h2>
+            <p>{avaliacaoEE.reconhecimento}</p>
+          </div>
+        </section>
+      </article>
+
+      <p class="curso-rodape-links">{avaliacaoEE.links.map((l) => <a href={l.href}>{l.rotulo} ↗</a>)}</p>
     </div>
   )}
 
   {abaId === "bolsas" && (
     <div>
-      <p class="texto-apoio">Os estudantes do DEELT podem concorrer a bolsas oferecidas por diferentes setores da UFOP. Na maioria delas, o caminho começa conversando com um professor.</p>
-      <div class="grade-topicos">
-        {bolsas.map((b) => (
-          <section class="card-topico">
-            <h3>{b.titulo}</h3>
-            <span class="card-meta">{b.quem}</span>
-            <p>{b.texto}</p>
-            {b.href && <a class="link-seta" href={b.href}>Saiba mais ↗</a>}
-            {b.interno && <a class="link-seta curso-link-extra" href={href(b.interno)}>Projetos do DEELT →</a>}
-          </section>
-        ))}
-      </div>
+      <article class="curso-materia">
+        <section class="materia-bloco">
+          <div class="materia-texto">
+            <h2>Bolsas durante a graduação</h2>
+            {bolsasTexto.intro.map((p) => <p>{p}</p>)}
+          </div>
+        </section>
+
+        <section class="materia-bloco">
+          <div class="materia-texto">
+            <h2>Pesquisa, extensão e ensino</h2>
+            <p>{bolsasTexto.projetos}</p>
+          </div>
+          <div class="grade-topicos">
+            {bolsas.filter((b) => b.grupo !== "assistencia").map((b) => (
+              <section class="card-topico">
+                <h3>{b.titulo}</h3>
+                <span class="card-meta">{b.quem}</span>
+                <p>{b.texto}</p>
+                {b.href && <a class="link-seta" href={b.href}>Saiba mais ↗</a>}
+                {b.interno && <a class="link-seta curso-link-extra" href={href(b.interno)}>Projetos do DEELT →</a>}
+              </section>
+            ))}
+          </div>
+        </section>
+
+        <section class="materia-bloco">
+          <div class="materia-texto">
+            <h2>Assistência estudantil</h2>
+            {[bolsasTexto.assistencia].flat().map((p) => <p>{p}</p>)}
+            {bolsas.filter((b) => b.grupo === "assistencia" && b.href).map((b) => <p class="materia-nota"><a href={b.href}>{b.texto.replace(/\.$/, "")} ↗</a></p>)}
+          </div>
+        </section>
+      </article>
     </div>
   )}
 
   {abaId === "faq" && (
     <div>
-      <p class="texto-apoio">Respostas rápidas. Regras, prazos e documentos ficam sempre no colegiado.</p>
+      <p class="texto-apoio">Dúvidas comuns de quem está conhecendo o curso.</p>
       {perguntasEE.map((q) => (
         <details class="sanfona">
           <summary>{q.pergunta}</summary>

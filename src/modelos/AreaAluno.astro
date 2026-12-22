@@ -1,0 +1,22 @@
+---
+/* Uma seção da Área do Aluno (dados em src/data/area-aluno.js). Só links e o que não tem outro lugar no site. */
+import { href } from "../scripts/caminhos.js";
+import { secoesAluno } from "../data/area-aluno.js";
+const { secao } = Astro.props;
+const s = secoesAluno.find((x) => x.id === secao);
+---
+<div class="aluno-secao">
+  <p class="aluno-intro">{s.texto}</p>
+  {s.dicas && <ul class="aluno-dicas">{s.dicas.map((d) => <li>{d}</li>)}</ul>}
+  {s.links && (
+    <ul class="aluno-links">
+      {s.links.map((l) => <li><a href={l.interno ? href(l.interno) : l.href}>{l.rotulo}<span aria-hidden="true">{l.interno ? "→" : "↗"}</span></a></li>)}
+    </ul>
+  )}
+  {s.contato && (
+    <div class="aluno-contato">
+      <strong>{s.contato.titulo}</strong>
+      <span>{s.contato.linhas.join(" · ")}</span>
+    </div>
+  )}
+</div>

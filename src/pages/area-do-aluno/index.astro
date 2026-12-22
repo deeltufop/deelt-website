@@ -1,0 +1,26 @@
+---
+/* Área do Aluno › Visão geral: atalhos (site.acessoRapido) e índice das seções (src/data/area-aluno.js). */
+import Secao from "../../layouts/Secao.astro";
+import AcessoRapido from "../../components/AcessoRapido.astro";
+import { href } from "../../scripts/caminhos.js";
+import { areaAlunoIntro, secoesAluno } from "../../data/area-aluno.js";
+---
+<Secao caminho="area-do-aluno/" titulo="Área do Aluno" descricao="Atalhos e orientações para quem já estuda no DEELT.">
+  <p class="aluno-intro">{areaAlunoIntro}</p>
+
+  <h2 class="subtitulo">Acesso rápido</h2>
+  <AcessoRapido />
+
+  <h2 class="subtitulo">Orientações</h2>
+  <ul class="aluno-grade">
+    {secoesAluno.map((s) => (
+      <li>
+        <a class="aluno-card" href={href(`area-do-aluno/${s.id}/`)}>
+          <h3>{s.titulo}</h3>
+          <p>{s.texto}</p>
+          <span class="aluno-abrir">Abrir →</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Secao>

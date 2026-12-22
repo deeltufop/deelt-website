@@ -21,17 +21,17 @@
 
 export const laboratorios = [
   {
-    tipo: "ensino", slug: "circuitos-eletricos", nome: "Laboratório de Circuitos Elétricos", sala: "",
+    tipo: "ensino", slug: "circuitos-eletricos", nome: "Laboratório de Circuitos Elétricos", sala: "H202",
     resumo: "Primeiro contato com equipamentos e instrumentos de corrente contínua e alternada.",
     descricao: [
       "O Laboratório de Circuitos Elétricos é o espaço em que os estudantes aprendem a utilizar equipamentos, instrumentos e ferramentas de corrente contínua e alternada.",
       "As práticas abordam as leis de circuitos, circuitos trifásicos, resposta em frequência, circuitos magneticamente acoplados e filtros passivos."
     ],
-    coordenador: "", tecnicos: "", documentos: [], foto: "", panorama: "", tour360: "",
-    wip: "Confirmar sala, coordenação, técnicos e disciplinas atendidas."
+    coordenador: "", tecnicos: "", documentos: [], foto: "imagem360-lab-circuitos.jpg", panorama: "imagem360-lab-circuitos.jpg", tour360: "",
+    wip: "Confirmar coordenação, técnicos e disciplinas atendidas."
   },
   {
-    tipo: "ensino", slug: "eletronica-analogica", nome: "Laboratório de Eletrônica Analógica", sala: "",
+    tipo: "ensino", slug: "eletronica-analogica", nome: "Laboratório de Eletrônica Analógica", sala: "H302",
     resumo: "Aulas práticas de eletrônica e eletrotécnica para os cursos de engenharia.",
     descricao: [
       "O Laboratório de Eletrônica Analógica atende às aulas práticas das disciplinas de eletrônica e eletrotécnica dos cursos de Engenharia Elétrica e Engenharia de Computação.",
@@ -39,7 +39,7 @@ export const laboratorios = [
     ],
     equipamentos: ["Fontes de alimentação ajustáveis", "Osciloscópios", "Multímetros", "Matrizes de contato (protoboards)", "Computadores", "Componentes eletrônicos diversos"],
     coordenador: "", tecnicos: "", documentos: [], foto: "", panorama: "", tour360: "",
-    wip: "Confirmar sala, coordenação, técnicos e disciplinas atendidas."
+    wip: "Confirmar coordenação, técnicos e disciplinas atendidas."
   },
   {
     tipo: "ensino", slug: "controle-automacao", nome: "Laboratório de Controle e Automação", sala: "H204, H205 e H206",
@@ -58,7 +58,7 @@ export const laboratorios = [
     wip: "Confirmar coordenação, técnicos, lista de disciplinas e a sala de cada foto 360°."
   },
   {
-    tipo: "ensino", slug: "sistemas-eletricos-industriais", nome: "Laboratório de Sistemas Elétricos Industriais", sala: "",
+    tipo: "ensino", slug: "sistemas-eletricos-industriais", nome: "Laboratório de Sistemas Elétricos Industriais", sala: "H201",
     resumo: "Máquinas elétricas, acionamentos, eletrônica de potência e qualidade de energia.",
     descricao: [
       "O Laboratório de Sistemas Elétricos Industriais é dedicado às práticas com máquinas elétricas estáticas e rotativas e à eletrônica de potência aplicada a sistemas elétricos.",
@@ -66,10 +66,10 @@ export const laboratorios = [
     ],
     disciplinas: ["Acionamentos Elétricos", "Máquinas Elétricas I", "Máquinas Elétricas II"],
     coordenador: "", tecnicos: "", documentos: [], foto: "imagem360-lab-industriais.jpg", panorama: "imagem360-lab-industriais.jpg", tour360: "",
-    wip: "Confirmar sala, coordenação, técnicos e equipamentos."
+    wip: "Confirmar coordenação, técnicos e equipamentos."
   },
   {
-    tipo: "ensino", slug: "radiofrequencia", nome: "Laboratório de Radiofrequência", sala: "",
+    tipo: "ensino", slug: "radiofrequencia", nome: "Laboratório de Radiofrequência", sala: "H303",
     resumo: "Telecomunicações: geração e análise de sinais, antenas e comunicação LoRa.",
     descricao: [
       "O Laboratório de Radiofrequência integra a área de Telecomunicações e atende às aulas práticas das disciplinas da área.",
@@ -78,10 +78,10 @@ export const laboratorios = [
     equipamentos: ["Geradores de sinais AM/FM", "Analisadores de espectro", "Multímetros de alta precisão", "Kit de antenas", "Gateway de comunicação LoRa"],
     disciplinas: ["Fundamentos de Comunicações", "Propagação de Ondas de Rádio", "Antenas e Propagação"],
     coordenador: "", tecnicos: "", documentos: [], foto: "", panorama: "", tour360: "",
-    wip: "Confirmar sala, coordenação e técnicos."
+    wip: "Confirmar coordenação e técnicos."
   },
   {
-    tipo: "ensino", slug: "processamento-sinais", nome: "Laboratório de Processamento de Sinais", sala: "",
+    tipo: "ensino", slug: "processamento-sinais", nome: "Laboratório de Processamento de Sinais", sala: "H301",
     resumo: "Processamento digital de sinais, telecomunicações e aprendizado de máquina.",
     descricao: [
       "O Laboratório de Processamento de Sinais integra a área de Telecomunicações e é utilizado no ensino de processamento de sinais na graduação.",
@@ -89,8 +89,8 @@ export const laboratorios = [
     ],
     equipamentos: ["Computadores", "Osciloscópios", "Geradores de funções", "Placas de aquisição de dados National Instruments", "Câmara acústica", "Kits para sinais de voz, vídeo e biometria"],
     disciplinas: ["Sinais e Sistemas", "Fundamentos de Comunicações", "Processamento Digital de Sinais", "Disciplinas eletivas de Telecomunicações"],
-    coordenador: "", tecnicos: "", documentos: [], foto: "", panorama: "", tour360: "",
-    wip: "Confirmar sala, coordenação e técnicos."
+    coordenador: "", tecnicos: "", documentos: [], foto: "imagem360-lab-processamento-sinais.jpg", panorama: "imagem360-lab-processamento-sinais.jpg", tour360: "",
+    wip: "Confirmar coordenação e técnicos."
   },
   {
     tipo: "ensino", slug: "eletronica-digital", nome: "Laboratório de Eletrônica Digital", sala: "H304",

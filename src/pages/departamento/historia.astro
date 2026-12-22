@@ -1,9 +1,36 @@
 ---
+/* Departamento › História. Textos e marcos em src/data/historia.js (marcos do curso vêm de cursos.js). */
 import Secao from "../../layouts/Secao.astro";
+import LinhaDoTempoInterativa from "../../components/LinhaDoTempoInterativa.astro";
+import { historiaTexto, marcosHistoria, categoriasHistoria } from "../../data/historia.js";
+import { cursos } from "../../config/cursos.js";
+import { laboratorios } from "../../data/laboratorios.js";
+import { href } from "../../scripts/caminhos.js";
+
+const inicial = Math.max(0, marcosHistoria.findIndex((m) => m.categoria === "departamento"));
+const numeros = [
+  { valor: "2013", rotulo: "ano de criação do DEELT" },
+  { valor: String(cursos.length), rotulo: "cursos de graduação", detalhe: `${cursos.filter((c) => c.grau === "Bacharelado").length} bacharelado e ${cursos.filter((c) => c.grau !== "Bacharelado").length} de tecnologia` },
+  { valor: "1", rotulo: "mestrado acadêmico", detalhe: "PPGEE, com a UNIFEI" },
+  { valor: String(laboratorios.filter((l) => l.tipo === "ensino").length), rotulo: "laboratórios de ensino", detalhe: "com aulas práticas desde o 1º período" }
+];
 ---
-<Secao caminho="departamento/historia/">
-  <div class="texto-corrido">
-    <p>Espaço para a história do Departamento de Engenharia Elétrica: criação do curso, marcos, primeiras turmas, crescimento do corpo docente e dos laboratórios.</p>
-    <p>Sugestão: incluir uma linha do tempo e fotos históricas.</p>
+<Secao caminho="departamento/historia/" descricao="De um curso criado em 2009 a um departamento com bacharelado, mestrado e cursos de tecnologia." wip="">
+  <div class="texto-corrido historia-texto">
+    {historiaTexto.map((p) => <p>{p}</p>)}
   </div>
+
+  <h2 class="subtitulo">Linha do tempo</h2>
+  <p class="texto-apoio">Clique ou passe o mouse sobre um ano. Também dá para usar as setas do teclado.</p>
+  <LinhaDoTempoInterativa marcos={marcosHistoria} categorias={categoriasHistoria} inicial={inicial} rotulo="História do DEELT" />
+
+  <h2 class="subtitulo">O DEELT hoje</h2>
+  <ul class="curso-numeros historia-numeros" aria-label="O DEELT em números">
+    {numeros.map((n) => <li><strong>{n.valor}</strong><span>{n.rotulo}</span>{n.detalhe && <small>{n.detalhe}</small>}</li>)}
+  </ul>
+  <p class="historia-links">
+    <a class="link-seta" href={href("departamento/docentes/")}>Conheça os docentes →</a>
+    <a class="link-seta" href={href("departamento/infraestrutura/")}>Conheça os laboratórios →</a>
+    <a class="link-seta" href={href("ensino/graduacao/")}>Conheça os cursos →</a>
+  </p>
 </Secao>

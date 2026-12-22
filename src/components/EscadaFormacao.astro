@@ -7,14 +7,15 @@
 import IconeTema from "./IconeTema.astro";
 interface Tema { nome: string; icone: string; texto: string }
 interface Etapa { numero: number; titulo: string; cor: string; texto: string; temas: Tema[] }
-interface Props { etapas: Etapa[]; titulo?: string }
-const { etapas, titulo = "Do básico ao avançado" } = Astro.props;
+interface Props { etapas: Etapa[]; titulo?: string; intro?: string }
+const { etapas, titulo = "Do básico ao avançado", intro } = Astro.props;
 const primeiro = etapas[0];
 ---
 <section class="escada" data-escada>
   <div class="escada-cabecalho">
     <h2 class="subtitulo">{titulo}</h2>
-    <p class="texto-apoio">O curso avança em degraus. Passe o mouse ou toque em um tema para saber do que se trata.</p>
+    {intro && <p class="escada-intro">{intro}</p>}
+    <p class="texto-apoio">Passe o mouse ou toque em um tema para saber do que se trata.</p>
   </div>
   <ol class="escada-degraus">
     {etapas.map((e, i) => (
@@ -66,6 +67,11 @@ const primeiro = etapas[0];
       b.addEventListener("click", () => mostrar(b));
     });
     if (temas[0]) mostrar(temas[0]);
+    // Celular: tocar no título do degrau abre ou fecha os temas (o primeiro começa aberto).
+    escada.querySelectorAll<HTMLElement>(".escada-degrau").forEach((d, k) => {
+      if (k === 0) d.classList.add("aberto");
+      d.querySelector(".escada-base")?.addEventListener("click", () => { if (celular.matches) d.classList.toggle("aberto"); });
+    });
     celular.addEventListener("change", () => { if (!celular.matches) escada.append(detalhe); });
   });
 </script>

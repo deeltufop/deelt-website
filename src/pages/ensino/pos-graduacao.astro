@@ -1,19 +1,43 @@
 ---
-/* Ensino › Pós-graduação: apresentação curta e link para o site do PPGEE. */
+/* Ensino › Pós-graduação: resumo da apresentação do PPGEE (texto do próprio programa) e links para o site dele. */
 import Secao from "../../layouts/Secao.astro";
 import { posGraduacao } from "../../data/ensino.js";
 ---
 <Secao caminho="ensino/pos-graduacao/" descricao={posGraduacao.nome} wip={posGraduacao.wip}>
-  <div class="curso-topo">
-    <div class="texto-corrido">
-      {posGraduacao.texto.map((p) => <p>{p}</p>)}
-      <a class="botao" href={posGraduacao.href}>Acessar o site do PPGEE ↗</a>
-    </div>
-    <aside class="ficha-curso" aria-label="Áreas do programa">
-      <h2>Áreas</h2>
-      <ul class="lista-chips">{posGraduacao.areas.map((a) => <li>{a}</li>)}</ul>
-      <h2>Parceria</h2>
-      <p>UFOP e UNIFEI</p>
-    </aside>
-  </div>
+  <ul class="curso-numeros" aria-label="O programa em números">
+    {posGraduacao.numeros.map((n) => <li><strong>{n.valor}</strong><span>{n.rotulo}</span></li>)}
+  </ul>
+
+  <article class="curso-materia">
+    <section class="materia-bloco">
+      <div class="materia-texto">
+        <h2>Apresentação</h2>
+        {posGraduacao.texto.map((p) => <p>{p}</p>)}
+        <p class="pos-missao"><strong>Missão:</strong> {posGraduacao.missao}</p>
+      </div>
+    </section>
+
+    <section class="materia-bloco">
+      <div class="materia-texto"><h2>Linhas de pesquisa</h2></div>
+      <ul class="materia-projetos">
+        {posGraduacao.linhas.map((l) => (
+          <li>
+            <span class="materia-projeto-tipo">{l.tipo}</span>
+            <strong>{l.nome}</strong>
+            <a href={l.href}>Conheça a linha ↗</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="materia-bloco">
+      <div class="materia-texto">
+        <h2>Saiba mais</h2>
+        <p>Processo seletivo, disciplinas, corpo docente e demais informações estão no site do programa.</p>
+        <p><a class="botao" href={posGraduacao.href}>Acessar o site do PPGEE ↗</a></p>
+      </div>
+    </section>
+  </article>
+
+  <p class="curso-rodape-links">{posGraduacao.links.map((l) => <a href={l.href}>{l.rotulo} ↗</a>)}</p>
 </Secao>

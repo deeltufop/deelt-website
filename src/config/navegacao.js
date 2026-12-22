@@ -14,6 +14,7 @@
 import { colegiados, secoesColegiado } from "./colegiados.js";
 import { laboratorios, paginaDoTipo } from "../data/laboratorios.js";
 import { cursos, caminhoCurso } from "./cursos.js";
+import { secoesAluno } from "../data/area-aluno.js";
 
 /* Abas que todo laboratório com "slug" tem (src/data/laboratorios.js). */
 export const secoesLaboratorio = [
@@ -34,7 +35,7 @@ export const navegacao = [
   {
     id: "departamento", rotulo: "Departamento", caminho: "departamento/",
     filhos: [
-      { id: "historia", rotulo: "História", caminho: "departamento/historia/", fonte: "estatico", wip: "Texto da história do departamento a escrever." },
+      { id: "historia", rotulo: "História", caminho: "departamento/historia/", fonte: "estatico" },
       { id: "chefia-secretaria", rotulo: "Chefia e secretaria", caminho: "departamento/chefia-e-secretaria/", fonte: "planilha",
         wip: "Pessoas de exemplo. Preencher a aba funcoes da planilha (órgãos \"Chefia DEELT\" e \"Secretaria DEELT\")." },
       { id: "tecnicos", rotulo: "Técnicos", caminho: "departamento/tecnicos/", fonte: "planilha",
@@ -101,7 +102,19 @@ export const navegacao = [
       { id: "eventos", rotulo: "Eventos", caminho: "comunicacao/eventos/", fonte: "planilha" }
     ]
   },
-  { id: "contatos", rotulo: "Contatos", caminho: "contatos/", fonte: "estatico" }
+  { id: "contatos", rotulo: "Contatos", caminho: "contatos/", fonte: "estatico" },
+  // Índice de links para o estudante (dados em src/data/area-aluno.js). Último item do menu, como no DECSI.
+  // A primeira página tem o mesmo caminho do grupo (não gera redirecionamento).
+  {
+    id: "area-do-aluno", rotulo: "Área do Aluno", caminho: "area-do-aluno/",
+    filhos: [
+      { id: "aluno-visao-geral", rotulo: "Visão geral", caminho: "area-do-aluno/", fonte: "estatico", wip: "Link do Moodle a definir." },
+      { id: "calendario-academico", rotulo: "Calendário acadêmico", caminho: "area-do-aluno/calendario-academico/", fonte: "estatico",
+        wip: "Datas transcritas do PDF da Prograd (2027). Conferir antes de publicar." },
+      ...secoesAluno.map((s) => ({ id: s.id, rotulo: s.titulo, caminho: `area-do-aluno/${s.id}/`, fonte: "estatico",
+        modelo: "areaAluno", props: { secao: s.id }, ...(s.wip ? { wip: s.wip } : {}) }))
+    ]
+  }
 ];
 
 /** Todas as páginas em lista plana, com o grupo (item do menu do topo) de cada uma. */

@@ -1,0 +1,39 @@
+---
+/*
+ * Vitrine da matriz curricular interativa: texto, botão e prints com abas
+ * (modo exploração / simulador). Dados em src/data/ensino.js (disciplinasEE.matriz).
+ */
+import { imagem } from "../scripts/imagens.js";
+interface Tela { id: string; rotulo: string; imagem: string; alt: string }
+interface Props { titulo: string; texto: string; recursos: { titulo: string; texto: string }[]; telas: Tela[]; href: string }
+const { titulo, texto, recursos, telas, href } = Astro.props;
+---
+<section class="vitrine-matriz" data-vitrine>
+  <div class="vitrine-texto">
+    <span class="vitrine-chapeu">Feito no DEELT</span>
+    <h2>{titulo}</h2>
+    <p>{texto}</p>
+    <ul>
+      {recursos.map((r) => <li><strong>{r.titulo}</strong><span>{r.texto}</span></li>)}
+    </ul>
+    <a class="botao" href={href}>Abrir a matriz interativa ↗</a>
+  </div>
+  <div class="vitrine-tela">
+    <div class="vitrine-abas" role="tablist" aria-label="Telas da matriz interativa">
+      {telas.map((t, i) => <button type="button" role="tab" aria-selected={i === 0 ? "true" : "false"} aria-controls={`vitrine-${t.id}`} data-tela={t.id}>{t.rotulo}</button>)}
+    </div>
+    <a class="vitrine-moldura" href={href} aria-label="Abrir a matriz interativa">
+      <span class="vitrine-barra" aria-hidden="true"><i></i><i></i><i></i><span>deeltufop.github.io/matriz_curricular_ee</span></span>
+      {telas.map((t, i) => <img id={`vitrine-${t.id}`} role="tabpanel" src={imagem(t.imagem)} alt={t.alt} loading="lazy" hidden={i !== 0} />)}
+    </a>
+  </div>
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>("[data-vitrine]").forEach((v) => {
+    const abas = v.querySelectorAll<HTMLButtonElement>("[data-tela]");
+    abas.forEach((aba) => aba.addEventListener("click", () => {
+      abas.forEach((a) => a.setAttribute("aria-selected", String(a === aba)));
+      v.querySelectorAll<HTMLImageElement>(".vitrine-moldura img").forEach((img) => (img.hidden = img.id !== `vitrine-${aba.dataset.tela}`));
+    }));
+  });
+</script>

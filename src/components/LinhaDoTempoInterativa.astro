@@ -1,0 +1,106 @@
+---
+/*
+ * Linha do tempo interativa: trilho de anos (clique, passe o mouse ou use as setas)
+ * e um cartão com o marco escolhido. Sem JavaScript, todos os cartões aparecem em lista.
+ * marcos: [{ ano, titulo, texto, categoria }]; categorias: { chave: rótulo }.
+ */
+interface Marco { ano: string; titulo: string; texto?: string; categoria: string }
+interface Props { marcos: Marco[]; categorias: Record<string, string>; inicial?: number; rotulo?: string }
+const { marcos, categorias, inicial = 0, rotulo = "Linha do tempo" } = Astro.props;
+const usadas = Object.entries(categorias).filter(([c]) => marcos.some((m) => m.categoria === c));
+// Celular: os anos formam uma "cobrinha", em linhas de 3 que alternam de sentido.
+const porLinha = 3;
+const linhas = Array.from({ length: Math.ceil(marcos.length / porLinha) }, (_, l) =>
+  marcos.slice(l * porLinha, l * porLinha + porLinha).map((m, k) => ({ ...m, indice: l * porLinha + k })));
+---
+<section class="lti" data-lti data-inicial={inicial} aria-label={rotulo}>
+  <ul class="lti-legenda">
+    {usadas.map(([c, r]) => <li><i class={`lti-cor-${c}`}></i>{r}</li>)}
+  </ul>
+  <div class="lti-trilho-rolagem">
+    <ol class="lti-trilho" role="tablist" aria-label={rotulo}>
+      {marcos.map((m, i) => (
+        <li role="presentation">
+          <button type="button" role="tab" class={`lti-ponto lti-cor-${m.categoria}`} id={`lti-ponto-${i}`} aria-controls={`lti-cartao-${i}`} aria-selected="false" data-indice={i} title={m.titulo}>
+            <span class="lti-bolinha" aria-hidden="true"></span>
+            <span class="lti-ano">{m.ano}</span>
+          </button>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <div class="lti-cobra" aria-hidden="true">
+    {linhas.map((linha, l) => (
+      <div class:list={["lti-cobra-linha", l % 2 ? "volta" : "ida", { ultima: l === linhas.length - 1, incompleta: linha.length < porLinha }]}>
+        {linha.map((m) => (
+          <button type="button" tabindex="-1" class={`lti-ponto lti-cor-${m.categoria}`} data-indice={m.indice}>
+            <span class="lti-bolinha"></span>
+            <span class="lti-ano">{m.ano}</span>
+          </button>
+        ))}
+      </div>
+    ))}
+  </div>
+  <div class="lti-cartoes">
+    {marcos.map((m, i) => (
+      <article class={`lti-cartao lti-cor-${m.categoria}`} id={`lti-cartao-${i}`} role="tabpanel" aria-labelledby={`lti-ponto-${i}`}>
+        <div class="lti-cartao-topo">
+          <span class="lti-cartao-categoria">{categorias[m.categoria]}</span>
+          <span class="lti-cartao-contador">{i + 1} de {marcos.length}</span>
+        </div>
+        <p class="lti-cartao-ano">{m.ano}</p>
+        <h3>{m.titulo}</h3>
+        {m.texto && <p>{m.texto}</p>}
+      </article>
+    ))}
+    <div class="lti-navegacao">
+      <button type="button" class="botao-contorno" data-lti-anterior aria-label="Marco anterior">← Anterior</button>
+      <button type="button" class="botao-contorno" data-lti-proximo aria-label="Próximo marco">Próximo →</button>
+    </div>
+  </div>
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>("[data-lti]").forEach((raiz) => {
+    raiz.classList.add("lti-ativa");
+    const pontos = [...raiz.querySelectorAll<HTMLButtonElement>(".lti-trilho .lti-ponto")];
+    const cobra = [...raiz.querySelectorAll<HTMLButtonElement>(".lti-cobra .lti-ponto")];
+    const cartoes = [...raiz.querySelectorAll<HTMLElement>(".lti-cartao")];
+    const anterior = raiz.querySelector<HTMLButtonElement>("[data-lti-anterior]")!;
+    const proximo = raiz.querySelector<HTMLButtonElement>("[data-lti-proximo]")!;
+    let atual = -1;
+    const ir = (i: number, focar = false) => {
+      i = Math.max(0, Math.min(pontos.length - 1, i));
+      if (i === atual) return;
+      atual = i;
+      pontos.forEach((p, k) => {
+        p.setAttribute("aria-selected", String(k === i));
+        p.tabIndex = k === i ? 0 : -1;
+        p.classList.toggle("passado", k < i);
+      });
+      cobra.forEach((p) => {
+        const k = Number(p.dataset.indice);
+        p.classList.toggle("selecionado", k === i);
+        p.classList.toggle("passado", k < i);
+      });
+      cartoes.forEach((c, k) => (c.hidden = k !== i));
+      anterior.disabled = i === 0;
+      proximo.disabled = i === pontos.length - 1;
+      if (pontos[i].offsetParent) pontos[i].scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+      if (focar) pontos[i].focus();
+    };
+    pontos.forEach((p, k) => {
+      p.addEventListener("click", () => ir(k));
+      p.addEventListener("mouseenter", () => ir(k));
+      p.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") { e.preventDefault(); ir(atual + 1, true); }
+        if (e.key === "ArrowLeft") { e.preventDefault(); ir(atual - 1, true); }
+        if (e.key === "Home") { e.preventDefault(); ir(0, true); }
+        if (e.key === "End") { e.preventDefault(); ir(pontos.length - 1, true); }
+      });
+    });
+    cobra.forEach((p) => p.addEventListener("click", () => ir(Number(p.dataset.indice))));
+    anterior.addEventListener("click", () => ir(atual - 1));
+    proximo.addEventListener("click", () => ir(atual + 1));
+    ir(Number(raiz.dataset.inicial) || 0);
+  });
+</script>

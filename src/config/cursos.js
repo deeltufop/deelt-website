@@ -55,6 +55,19 @@ export const cursos = [
       { rotulo: "Disciplinas eletivas", horas: 300 },
       { rotulo: "Atividades (estágio, TCC, extensão e atividades complementares)", horas: 550 }
     ],
+    // Visão geral: texto e gráfico de pizza da formação (PPC 2023, Tabelas 10 e 11).
+    formacaoTexto: [
+      "São 3.700 horas ao longo de dez semestres. A maior parte, 2.850 horas, está nas disciplinas obrigatórias, que vão da matemática e da física às aulas práticas de laboratório. Outras 300 horas são de disciplinas eletivas, escolhidas pelo estudante e que podem formar uma das três ênfases.",
+      "Completam a formação o estágio supervisionado, feito na segunda metade do curso; o Trabalho de Conclusão de Curso, individual e avaliado por uma banca; as atividades de extensão, em projetos junto à sociedade; e as atividades complementares, como eventos, monitoria e iniciação científica."
+    ],
+    pizza: [
+      { rotulo: "Disciplinas obrigatórias", horas: 2850, cor: "#87303b" },
+      { rotulo: "Disciplinas eletivas", horas: 300, cor: "#c98a2e" },
+      { rotulo: "Atividades de extensão", horas: 280, cor: "#2f7d5b" },
+      { rotulo: "Estágio supervisionado", horas: 160, cor: "#2b4f7e" },
+      { rotulo: "Atividades complementares", horas: 75, cor: "#7a4fa0" },
+      { rotulo: "TCC", horas: 35, cor: "#fcc42c" }
+    ],
     formacao: [
       { titulo: "Estágio", horas: "160 h", texto: "Estágio supervisionado obrigatório, feito na segunda metade do curso, em empresas ou instituições da área. Os últimos períodos têm carga horária menor para facilitar o estágio.", interno: `${documentosCoee}#estagio` },
       { titulo: "Trabalho de Conclusão de Curso", horas: "65 h", texto: "Trabalho individual, orientado por um professor, que resolve um problema de pesquisa ou prático da Engenharia Elétrica e é avaliado por uma banca.", interno: `${documentosCoee}#tcc` },
@@ -63,6 +76,12 @@ export const cursos = [
     ],
     enfases: {
       texto: "A ênfase é opcional. Quem quiser se especializar concentra as disciplinas eletivas e o TCC em uma das três áreas.",
+      // Texto da Visão geral: para que serve e qual a vantagem de uma ênfase.
+      paragrafos: [
+        "Durante o curso, você passa por todas as grandes áreas da Engenharia Elétrica. Na reta final, pode escolher aprofundar a formação em uma delas: é a ênfase.",
+        "Para isso, você concentra as disciplinas eletivas e o tema do TCC na mesma área. A vantagem é chegar ao mercado de trabalho, ou a um mestrado, com uma especialidade bem definida. Quem pretende trabalhar numa concessionária de energia sai mais preparado em sistemas de potência; quem se interessa por indústria e automação aprofunda os sistemas de controle; quem gosta de comunicação sem fio e redes segue em telecomunicações.",
+        "A ênfase é opcional. Quem prefere uma formação mais variada pode distribuir as eletivas entre as três áreas."
+      ],
       interno: `${documentosCoee}#enfase`,
       lista: [
         { nome: "Sistemas Elétricos de Potência", cor: "potencia", texto: "Geração, transmissão, distribuição e uso da energia elétrica, novas fontes de energia, máquinas e equipamentos elétricos." },
@@ -73,6 +92,17 @@ export const cursos = [
     atribuicoes: "O egresso pode exercer as atribuições previstas nos artigos 8º e 9º da Resolução nº 218/1973 do Confea, que abrangem as modalidades eletrotécnica (energia elétrica, máquinas, medição e controle) e eletrônica (equipamentos eletrônicos e sistemas de comunicação).",
     areas: ["Geração, transmissão e distribuição de energia", "Fontes renováveis e eficiência energética", "Máquinas, acionamentos e eletrônica de potência", "Controle e automação de processos", "Telecomunicações e processamento de sinais", "Eletrônica analógica, digital e sistemas embarcados"],
     setores: ["Siderurgia e metalurgia", "Mineração", "Usinas e concessionárias de energia", "Indústria em geral", "Empresas de telecomunicações", "Pesquisa, ensino e empreendedorismo"],
+    // Projetos e equipes (fonte: apresentação da Mostra de Profissões).
+    projetosIntro: [
+      "A formação vai além da sala de aula. Desde os primeiros períodos, você pode integrar uma equipe de robótica, atuar em projetos reais na empresa júnior, levar a tecnologia a escolas por meio da extensão ou desenvolver uma pesquisa com um professor.",
+      "Não é preciso ter experiência prévia: os grupos recebem estudantes de todos os períodos e ensinam na prática. Essas atividades ajudam a descobrir afinidades, criar vínculos e chegar ao mercado de trabalho com experiência no currículo. Conheça alguns deles:"
+    ],
+    projetos: [
+      { nome: "Ascender Jr", tipo: "Empresa júnior", texto: "Projetos elétricos, automação residencial, eficiência energética, sistemas fotovoltaicos e consultorias, feitos por estudantes.", href: "https://www.instagram.com/ascenderjr/", rotuloLink: "@ascenderjr" },
+      { nome: "Locobots", tipo: "Núcleo de robótica", texto: "Desenvolve robôs para competições regionais, nacionais e internacionais e faz ações voluntárias na comunidade.", href: "https://www.instagram.com/locobots.ufop/", rotuloLink: "@locobots.ufop" },
+      { nome: "Mentes Lógicas", tipo: "Projeto de extensão", texto: "Estudantes da graduação ensinam robótica para crianças de 8 a 10 anos em escolas parceiras.", href: "https://www.instagram.com/menteslogicasufop/", rotuloLink: "@menteslogicasufop" },
+      { nome: "Iniciação científica e TCCs", tipo: "Pesquisa", texto: "Exemplos recentes: display tátil para o ensino de braile, veículo elétrico movido a energia solar e previsão de preços de energia com redes neurais.", interno: "pesquisa/iniciacao-cientifica/", rotuloLink: "Pesquisa no DEELT" }
+    ],
     marcos: [
       { ano: "2009", titulo: "Início do curso", texto: "Primeira turma ingressa no 2º semestre, no ICEA, dentro do Reuni." },
       { ano: "2014", titulo: "Primeiros formados", texto: "Forma-se a primeira turma, e o curso faz seu primeiro Enade, com conceito 4." },

@@ -9,10 +9,11 @@ import Pessoas from "../modelos/Pessoas.astro";
 import Catalogo from "../modelos/Catalogo.astro";
 import Laboratorios from "../modelos/Laboratorios.astro";
 import EmConstrucao from "../modelos/EmConstrucao.astro";
+import AreaAluno from "../modelos/AreaAluno.astro";
 import { paginas, navegacao } from "../config/navegacao.js";
 import { href } from "../scripts/caminhos.js";
 
-const modelos = { pessoas: Pessoas, catalogo: Catalogo, laboratorios: Laboratorios, emConstrucao: EmConstrucao };
+const modelos = { pessoas: Pessoas, catalogo: Catalogo, laboratorios: Laboratorios, emConstrucao: EmConstrucao, areaAluno: AreaAluno };
 
 export function getStaticPaths() {
   const comModelo = paginas.filter((p) => p.modelo).map((p) => ({
@@ -20,7 +21,8 @@ export function getStaticPaths() {
     props: { pagina: p }
   }));
   // /departamento/, /ensino/… levam à primeira subpágina do grupo.
-  const grupos = navegacao.filter((g) => g.filhos?.length).map((g) => ({
+  // (exceto quando a primeira subpágina tem o próprio caminho do grupo, como a Área do Aluno)
+  const grupos = navegacao.filter((g) => g.filhos?.length && g.filhos[0].caminho !== g.caminho).map((g) => ({
     params: { caminho: g.caminho.replace(/\/$/, "") },
     props: { destino: g.filhos[0].caminho }
   }));
