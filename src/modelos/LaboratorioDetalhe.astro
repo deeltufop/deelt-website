@@ -5,40 +5,73 @@
  * pages/pesquisa/laboratorios/[...laboratorio].astro.
  */
 import Secao from "../layouts/Secao.astro";
-import { diasSemana, primeiraHora, montarSemana } from "../scripts/semana-laboratorio.js";
 
 const { laboratorio, aba, conteudo } = Astro.props;
-const { documentos, equipe, utilizacao, monitoria, ficticio } = conteudo;
-const semana = aba.id === "calendario" && utilizacao.length ? montarSemana(utilizacao) : [];
-const local = laboratorio.sala ? `Sala ${laboratorio.sala}` : "Local a confirmar";
+const { documentos } = conteudo;
+import { textosMonitoria } from "../data/laboratorios.js";
+import ListaPlanilha from "../components/ListaPlanilha.astro";
+import AlternarVisualizacao from "../components/AlternarVisualizacao.astro";
+import VisitaPanorama from "../components/VisitaPanorama.astro";
+import { imagem } from "../scripts/imagens.js";
+// Aba Sobre: foto (ou primeira foto 360°) e faixa de números.
+const panoramas = (laboratorio.panoramas ?? (laboratorio.panorama ? [{ arquivo: laboratorio.panorama, rotulo: "" }] : []))
+  .map((p) => ({ ...p, arquivo: imagem(p.arquivo) })).filter((p) => p.arquivo);
+const foto = imagem(laboratorio.foto) || panoramas[0]?.arquivo || "";
+const salas = (laboratorio.sala || "").split(/\s*(?:,| e )\s*/).filter(Boolean);
+const numeros = [
+  ...(salas.length > 1 ? [{ valor: String(salas.length), rotulo: `salas (${laboratorio.sala})` }] : [{ valor: laboratorio.sala || "—", rotulo: "sala" }]),
+  { valor: laboratorio.tipo === "pesquisa" ? "Pesquisa" : "Ensino", rotulo: "tipo de laboratório" },
+  ...(laboratorio.disciplinas?.length ? [{ valor: String(laboratorio.disciplinas.length), rotulo: "disciplinas atendidas" }] : []),
+  ...(laboratorio.equipamentos?.length ? [{ valor: String(laboratorio.equipamentos.length), rotulo: "itens de equipamento" }] : []),
+  ...(panoramas.length ? [{ valor: "360°", rotulo: panoramas.length > 1 ? `${panoramas.length} fotos panorâmicas` : "foto panorâmica" }] : [])
+];
 ---
-<Secao caminho={aba.caminho} descricao={`${local} · Departamento de Engenharia Elétrica`} wip={laboratorio.wip ?? ""}>
-  {ficticio && <p class="nota-wip"><strong>Conteúdo fictício para demonstração.</strong> Documentos, nomes, turmas e horários desta página não são informações oficiais.</p>}
+<Secao caminho={aba.caminho} wip={laboratorio.wip ?? ""}>
+
+  {aba.id === "sobre" && (
+    <div>
+      <ul class="curso-numeros" aria-label="O laboratório em números">
+        {numeros.map((n) => <li><strong>{n.valor}</strong><span>{n.rotulo}</span></li>)}
+      </ul>
+      <article class="curso-materia">
+        <section class:list={["materia-bloco", { "com-figura": foto }]}>
+          <div class="materia-texto">
+            <h2>Sobre o laboratório</h2>
+            {(laboratorio.descricao?.length ? laboratorio.descricao : [laboratorio.resumo]).filter(Boolean).map((paragrafo) => <p>{paragrafo}</p>)}
+          </div>
+          {foto && (panoramas.length ? (
+            <button type="button" class="laboratorio-foto-360 laboratorio-sobre-foto" data-abrir-panorama={panoramas[0].arquivo} data-laboratorio="0" aria-label={`Abrir visita 360° do ${laboratorio.nome}`}>
+              <img src={foto} alt="" loading="lazy" />
+              <span>Ver em 360° ↗</span>
+            </button>
+          ) : <img class="laboratorio-sobre-foto" src={foto} alt={`Foto do ${laboratorio.nome}`} loading="lazy" />)}
+        </section>
+        {(laboratorio.equipamentos?.length > 0 || laboratorio.disciplinas?.length > 0) && (
+          <section class="materia-bloco">
+            <div class="materia-caixas">
+              {laboratorio.equipamentos?.length > 0 && (
+                <div class="materia-caixa">
+                  <h3>Equipamentos</h3>
+                  <ul class="laboratorio-lista">{laboratorio.equipamentos.map((item) => <li>{item}</li>)}</ul>
+                </div>
+              )}
+              {laboratorio.disciplinas?.length > 0 && (
+                <div class="materia-caixa">
+                  <h3>Disciplinas atendidas</h3>
+                  <ul class="laboratorio-lista">{laboratorio.disciplinas.map((item) => <li>{item}</li>)}</ul>
+                </div>
+              )}
+            </div>
+          </section>
+        )}
+      </article>
+      {laboratorio.tour360 && <p><a class="link-seta" href={laboratorio.tour360}>Visita 360° ↗</a></p>}
+      <VisitaPanorama dados={[{ nome: laboratorio.nome, local: laboratorio.sala ? `Sala ${laboratorio.sala}` : "", texto: "", destaques: [], pagina: "", panoramas }]} />
+    </div>
+  )}
 
   {aba.id === "normas" && (
     <div>
-      {laboratorio.descricao?.length > 0 && (
-        <section class="texto-corrido laboratorio-sobre">
-          <h2 class="subtitulo">Sobre o laboratório</h2>
-          {laboratorio.descricao.map((paragrafo) => <p>{paragrafo}</p>)}
-        </section>
-      )}
-      {(laboratorio.equipamentos?.length > 0 || laboratorio.disciplinas?.length > 0) && (
-        <div class="laboratorio-listas">
-          {laboratorio.equipamentos?.length > 0 && (
-            <section class="card-topico">
-              <h2>Equipamentos</h2>
-              <ul>{laboratorio.equipamentos.map((item) => <li>{item}</li>)}</ul>
-            </section>
-          )}
-          {laboratorio.disciplinas?.length > 0 && (
-            <section class="card-topico">
-              <h2>Disciplinas atendidas</h2>
-              <ul>{laboratorio.disciplinas.map((item) => <li>{item}</li>)}</ul>
-            </section>
-          )}
-        </div>
-      )}
       <section>
         <h2 class="subtitulo">Normas e funcionamento</h2>
         {documentos.length ? (
@@ -47,11 +80,9 @@ const local = laboratorio.sala ? `Sala ${laboratorio.sala}` : "Local a confirmar
             <div class="grade-catalogo">
               {documentos.map((documento) => (
                 <article class="card-catalogo laboratorio-documento">
-                  {ficticio && <span class="etiqueta">Documento ilustrativo</span>}
                   <h3>{documento.link ? <a href={documento.link}>{documento.titulo}</a> : documento.titulo}</h3>
                   {documento.resumo && <p>{documento.resumo}</p>}
-                  {ficticio && <span class="card-meta">Arquivo não disponível nesta demonstração</span>}
-                  {!ficticio && documento.link && <a class="link-seta" href={documento.link}>Abrir documento ↗</a>}
+                  {documento.link && <a class="link-seta" href={documento.link}>Abrir documento ↗</a>}
                 </article>
               ))}
             </div>
@@ -61,76 +92,26 @@ const local = laboratorio.sala ? `Sala ${laboratorio.sala}` : "Local a confirmar
     </div>
   )}
 
-  {aba.id === "equipe" && (equipe.length ? equipe.map((grupo) => (
-    <section>
-      <h2 class="subtitulo">{grupo.titulo}</h2>
-      <div class="grade-pessoas">
-        {grupo.pessoas.map((pessoa) => (
-          <article class="card-pessoa">
-            <div class="laboratorio-avatar" aria-hidden="true">{pessoa.nome.replace(/^(Prof(a)?\.\s*)/, "").charAt(0)}</div>
-            <h3>{pessoa.nome}</h3>
-            {pessoa.funcao && <span class="papel">{pessoa.funcao}</span>}
-            {pessoa.titulacao && <p>{pessoa.titulacao}</p>}
-          </article>
-        ))}
-      </div>
-    </section>
-  )) : <p class="lista-vazia">A equipe do laboratório ainda não foi cadastrada.</p>)}
-
-  {aba.id === "calendario" && (
-    <section>
-      <h2 class="subtitulo">Calendário e turmas</h2>
-      {semana.length ? (
-        <>
-          <p class="texto-apoio">{ficticio ? "Exemplo de uma semana de utilização, de segunda a sexta-feira. Horários vazios não indicam disponibilidade real." : "Semana de utilização do laboratório, de segunda a sexta-feira."}</p>
-          <div class="laboratorio-agenda-rolagem" role="region" aria-label="Calendário semanal; role horizontalmente para ver todos os dias" tabindex="0">
-            <table class="laboratorio-agenda">
-              <caption>{ficticio ? "Semana ilustrativa de utilização do laboratório" : "Semana de utilização do laboratório"}</caption>
-              <thead><tr><th scope="col">Horário</th>{diasSemana.map((dia) => <th scope="col">{dia}</th>)}</tr></thead>
-              <tbody>
-                {semana.map((linha, indice) => (
-                  <tr>
-                    <th scope="row">{String(primeiraHora + indice).padStart(2, "0")}h</th>
-                    {linha.map((atividade) => atividade === false ? null : atividade ? (
-                      <td rowspan={atividade.fim - atividade.inicio} class="laboratorio-agenda-ocupado">
-                        <strong>{atividade.titulo}</strong>
-                        <span>{atividade.inicio}h–{atividade.fim}h</span>
-                        <span>{atividade.detalhe}</span>
-                      </td>
-                    ) : <td><span class="laboratorio-agenda-vazio">—</span></td>)}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p class="card-meta laboratorio-agenda-ajuda">Em telas menores, deslize a tabela para ver os demais dias.</p>
-        </>
-      ) : <p class="lista-vazia">O calendário de turmas do laboratório ainda não foi publicado.</p>}
-    </section>
+  {aba.id === "equipe" && (
+    <AlternarVisualizacao chave="laboratorio-equipe" rotulo="Visualização da equipe">
+      {/* Equipe = aba "funcoes" da planilha, com o nome do laboratório como órgão. */}
+      <ListaPlanilha tipo="integrantes" filtros={{ orgao: laboratorio.nome }} vazio="A equipe do laboratório ainda não foi cadastrada." />
+    </AlternarVisualizacao>
   )}
 
-  {aba.id === "monitoria" && (monitoria ? (
+  {aba.id === "horarios" && (
     <div>
       <section>
-        <h2 class="subtitulo">Seleção</h2>
-        <div class="card-catalogo"><p>{monitoria.selecao}</p>{ficticio && <span class="card-meta">Edital não disponível nesta demonstração</span>}</div>
+        <h2 class="subtitulo">Horário semanal</h2>
+        <p class="texto-apoio">Aulas e atendimentos de monitoria no laboratório neste semestre. {textosMonitoria.atendimento}</p>
+        {/* Grade = abas "turmas" e "monitorias" da planilha, filtradas pelo nome do laboratório. */}
+        <ListaPlanilha tipo="horarios" filtros={{ laboratorio: laboratorio.nome }} vazio="Não há aulas nem monitoria cadastradas neste semestre." />
       </section>
       <section>
-        <h2 class="subtitulo">Agenda de atendimento</h2>
-        <div class="grade-catalogo">
-          {monitoria.atendimentos.map((atendimento) => (
-            <article class="card-catalogo laboratorio-atendimento">
-              {ficticio && <span class="etiqueta">Horário ilustrativo</span>}
-              <h3>{atendimento.dia} · {atendimento.horario}</h3>
-              <p>{atendimento.local}<br />{atendimento.responsavel}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-      <section>
-        <h2 class="subtitulo">Solicitar atendimento</h2>
-        <div class="card-catalogo"><p>{monitoria.solicitacao}</p>{ficticio && <span class="card-meta">Formulário não disponível nesta demonstração</span>}</div>
+        <h2 class="subtitulo">Como ser monitor</h2>
+        <p>{textosMonitoria.selecao}</p>
+        <p><a class="link-seta" href={textosMonitoria.linkSelecao.href}>{textosMonitoria.linkSelecao.rotulo} ↗</a></p>
       </section>
     </div>
-  ) : <p class="lista-vazia">Não há monitoria cadastrada para este laboratório.</p>)}
+  )}
 </Secao>

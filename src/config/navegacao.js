@@ -18,16 +18,20 @@ import { secoesAluno } from "../data/area-aluno.js";
 
 /* Abas que todo laboratório com "slug" tem (src/data/laboratorios.js). */
 export const secoesLaboratorio = [
-  { id: "normas", rotulo: "Normas e funcionamento", sufixo: "" },
+  { id: "sobre", rotulo: "Sobre", sufixo: "" },
+  { id: "normas", rotulo: "Normas e funcionamento", sufixo: "normas/" },
   { id: "equipe", rotulo: "Equipe", sufixo: "equipe/" },
-  { id: "calendario", rotulo: "Calendário e turmas", sufixo: "calendario/" },
-  { id: "monitoria", rotulo: "Monitoria", sufixo: "monitoria/" }
+  // Só aparece quando o laboratório tem aula ou monitoria vigente nas abas "turmas"/"monitorias" da planilha.
+  { id: "horarios", rotulo: "Horários e monitoria", sufixo: "horarios/", seHouverDados: ["turmas", "monitorias"] }
 ];
 
 /** Subpáginas (uma por laboratório com slug) de um tipo: gera menu, breadcrumb e abas. */
 const subpaginasLaboratorio = (tipo) => laboratorios.filter((l) => l.tipo === tipo && l.slug).map((l) => {
   const caminho = `${paginaDoTipo[tipo]}${l.slug}/`;
-  return { id: l.slug, rotulo: l.nome, caminho, abas: secoesLaboratorio.map(({ id, rotulo, sufixo }) => ({ id, rotulo, caminho: `${caminho}${sufixo}` })) };
+  return { id: l.slug, rotulo: l.nome, caminho, abas: secoesLaboratorio.map(({ id, rotulo, sufixo, seHouverDados }) => ({
+    id, rotulo, caminho: `${caminho}${sufixo}`,
+    ...(seHouverDados ? { seHouverDados: { abas: seHouverDados, filtros: { laboratorio: l.nome } } } : {})
+  })) };
 });
 
 export const navegacao = [
@@ -44,8 +48,9 @@ export const navegacao = [
         modelo: "pessoas", props: { vinculo: "Docente", titulo: "Docentes" } },
       { id: "infraestrutura", rotulo: "Infraestrutura", caminho: "departamento/infraestrutura/", fonte: "estatico",
         modelo: "laboratorios", props: { tipo: "ensino", titulo: "Laboratórios de ensino" },
-        wip: "Descrições aproveitadas do site antigo do COEE. Salas, coordenação, técnicos e fotos a confirmar.",
-        subpaginas: subpaginasLaboratorio("ensino") }
+        subpaginas: subpaginasLaboratorio("ensino") },
+      // Grades de todos os laboratórios numa página só (abas "turmas" e "monitorias" da planilha).
+      { id: "horarios-laboratorios", rotulo: "Horários dos laboratórios", caminho: "departamento/horarios-laboratorios/", fonte: "planilha" }
     ]
   },
   {

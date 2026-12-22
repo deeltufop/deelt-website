@@ -159,7 +159,8 @@ main { min-height: 55vh; }
 .area-eletronica { --cor-area: var(--area-eletronica); }
 .area-outra { --cor-area: var(--area-outra); }
 .area-cor { background: var(--cor-area); color: var(--tinta); }
-.card-pessoa > p.area-cor { padding: 3px 9px; border-radius: 6px; color: var(--tinta); }
+.card-pessoa > p.area-cor, .card-pessoa > p.area-neutra { padding: 3px 9px; border-radius: 6px; color: var(--tinta); }
+.card-pessoa > p.area-neutra { background: #ecebe8; }
 .grupo-docentes { margin-bottom: 14px; }
 .grupo-docentes summary { cursor: pointer; padding: 10px 14px; border-radius: var(--raio); font-weight: 700; }
 .grupo-docentes summary span { font-size: .85em; font-weight: 400; }
@@ -611,7 +612,7 @@ main { min-height: 55vh; }
 [data-visualizacao="linhas"] .card-pessoa .retrato svg { width: 92px; }
 [data-visualizacao="linhas"] .card-pessoa .papel { justify-self: start; }
 [data-visualizacao="linhas"] .card-pessoa > p { margin: 8px 0 0; }
-[data-visualizacao="linhas"] .card-pessoa > p.area-cor { justify-self: start; }
+[data-visualizacao="linhas"] .card-pessoa > p.area-cor, [data-visualizacao="linhas"] .card-pessoa > p.area-neutra { justify-self: start; }
 [data-visualizacao="linhas"] .card-pessoa-contato { margin: 8px 0 0; }
 [data-visualizacao="linhas"] .card-pessoa-links { justify-content: flex-start; margin: 10px 0 0; }
 [data-visualizacao="linhas"] .card-pessoa-links a { width: 32px; height: 32px; }
@@ -704,7 +705,7 @@ main { min-height: 55vh; }
   .retrato { grid-row: 1 / span 4; width: 64px; height: 64px; margin: 0; }
   .retrato svg { width: 54px; }
   .card-pessoa h3 { margin-bottom: 4px; }
-  .papel { justify-self: start; }
+  .papel, .card-pessoa > p.area-cor, .card-pessoa > p.area-neutra { justify-self: start; }
   .card-pessoa > p { margin-top: 6px; }
   .card-pessoa-contato { margin-top: 4px; }
 }
@@ -717,7 +718,7 @@ main { min-height: 55vh; }
 main :is(p, dd),
 main :is(.materia-enfases, .materia-projetos) li > span:not(.materia-projeto-tipo),
 main .lista-recursos span { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
-main .card-pessoa p { text-align: center; }
+main .card-pessoa p { text-align: inherit; } /* segue o cartão: centralizado em cards, à esquerda em linhas e no celular */
 .pos-missao { padding: 14px 18px; border-left: 4px solid var(--vinho); border-radius: var(--raio); background: #fff; }
 
 /* Área do Aluno: índice de links */
@@ -781,3 +782,46 @@ main .card-pessoa p { text-align: center; }
   .cal-proximas, .cal-principal { grid-column: 1; grid-row: auto; }
   .cal-dia { min-height: 46px; }
 }
+
+/* Laboratório › Sobre */
+.laboratorio-sobre-foto { border-radius: var(--raio); overflow: hidden; }
+.materia-bloco.com-figura > .laboratorio-sobre-foto { align-self: start; }
+img.laboratorio-sobre-foto, .laboratorio-sobre-foto img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.laboratorio-lista { margin: 0; padding-left: 18px; font-size: .92rem; }
+.laboratorio-lista li + li { margin-top: 4px; }
+.laboratorio-atendimento .atendimento-disciplina { margin: 4px 0 6px; font-weight: 600; }
+
+/* Laboratório › Horários e monitoria: grade semanal compacta nas faixas do ICEA (como o horário do DEELT) */
+.horarios-topo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 8px; }
+.horarios-semestre { font-size: 1rem; color: var(--vinho-escuro); }
+.horarios-chave { display: flex; gap: 6px; }
+.horario-grade { width: 100%; min-width: 520px; border-collapse: collapse; table-layout: fixed; font-size: .76rem; line-height: 1.15; }
+.horario-grade th, .horario-grade td { padding: 1px 4px; border: 1px solid #cfcac2; text-align: center; vertical-align: middle; white-space: nowrap; }
+.horario-grade thead th { padding: 4px; background: #bfbbb4; color: #222; font-weight: 700; }
+.horario-grade thead th:nth-child(-n+2) { width: 50px; }
+.horario-grade tbody th { background: #d9d6d0; font-weight: 700; }
+.horario-grade tbody tr { height: 22px; }
+.horario-intervalo th, .horario-intervalo td { background: #fff3a6 !important; }
+.horario-item { display: block; padding: 1px 4px; border-radius: 3px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; }
+.horario-item + .horario-item { margin-top: 1px; }
+.horario-grade .horario-item small { display: block; font-size: .64rem; font-weight: 500; line-height: 1.05; opacity: .85; }
+.horario-aula { background: color-mix(in srgb, var(--cor) 38%, #fff); color: color-mix(in srgb, var(--cor) 70%, #000); }
+.horario-monitoria { background: color-mix(in srgb, var(--cor) 14%, #fff); color: color-mix(in srgb, var(--cor) 80%, #000); outline: 1px dashed color-mix(in srgb, var(--cor) 60%, #fff); outline-offset: -1px; font-weight: 600; }
+.horarios-chave .horario-item { display: inline-block; font-size: .74rem; }
+.horarios-corpo { display: grid; gap: 12px; }
+.horarios-legenda-lateral { padding: 12px 14px; border: 1px solid var(--linha); border-radius: var(--raio); background: #fff; }
+.horarios-legenda-lateral h3 { margin: 0 0 8px; font-size: .78rem; letter-spacing: .04em; text-transform: uppercase; color: var(--suave); }
+.horarios-disciplinas { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px 18px; margin: 0; padding: 0; list-style: none; }
+.horarios-disciplinas li { display: grid; gap: 1px; padding: 5px 0 5px 10px; border-left: 4px solid color-mix(in srgb, var(--cor) 60%, #fff); font-size: .78rem; line-height: 1.25; }
+.horarios-disciplinas strong { color: color-mix(in srgb, var(--cor) 75%, #000); font-size: .82rem; }
+.horarios-disciplinas span { color: var(--tinta); }
+.horarios-disciplinas small { color: var(--suave); font-size: .72rem; }
+
+/* Departamento › Horários dos laboratórios */
+.horarios-abas { margin-bottom: 22px; }
+.horarios-abas a[aria-current="false"] { background: #fff; color: inherit; border-color: var(--linha); }
+.horarios-laboratorio.fora-da-aba { display: none; }
+.horarios-laboratorio { margin-bottom: 34px; scroll-margin-top: 20px; }
+.horarios-laboratorio-topo { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: 8px; }
+.horarios-laboratorio-topo h2 { margin: 0; font-size: 1.25rem; }
+.horarios-laboratorio-topo small { color: var(--suave); font-size: .85rem; font-weight: 400; }

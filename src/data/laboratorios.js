@@ -1,7 +1,7 @@
 /*
  * Laboratórios — FONTE ÚNICA (conteúdo ESTÁTICO, muda com deploy).
  * Cada registro gera o card na lista e, quando tem "slug", as páginas do
- * laboratório com as abas Normas e funcionamento, Equipe, Calendário e Monitoria.
+ * laboratório com as abas Sobre, Normas e funcionamento, Equipe e Horários e monitoria.
  *
  *   tipo        "ensino" → Departamento › Infraestrutura · "pesquisa" → Pesquisa › Laboratórios
  *   slug        endereço do laboratório (letras minúsculas e hífens). Sem slug = só o card.
@@ -96,7 +96,7 @@ export const laboratorios = [
     tipo: "ensino", slug: "eletronica-digital", nome: "Laboratório de Eletrônica Digital", sala: "H304",
     resumo: "Sistemas digitais, microcontroladores, FPGAs e eletrônica embarcada.",
     descricao: [
-      "O Laboratório de Eletrônica Digital atende às aulas práticas da área de eletrônica digital e apoia projetos de iniciação científica, extensão e trabalhos de conclusão de curso.",
+      "O Laboratório de Eletrônica Digital atende às aulas práticas de eletrônica digital, microcontroladores e eletrônica embarcada, e apoia projetos de iniciação científica, extensão e trabalhos de conclusão de curso.",
       "Durante as aulas práticas, estudantes e professores contam com o apoio dos técnicos do laboratório."
     ],
     equipamentos: ["Computadores com acesso à internet", "Fontes de alimentação ajustáveis", "Geradores de sinais", "Multímetros", "Osciloscópios digitais", "Kits de desenvolvimento (circuitos lógicos, microcontroladores e FPGAs)", "Matrizes de contato e componentes"],
@@ -110,3 +110,10 @@ export const laboratorios = [
 
 /** Página do mapa do site onde fica cada tipo de laboratório. */
 export const paginaDoTipo = { ensino: "departamento/infraestrutura/", pesquisa: "pesquisa/laboratorios/" };
+
+/* Aba Monitoria: textos iguais para todos os laboratórios. Os horários vêm da aba "monitorias" da planilha. */
+export const textosMonitoria = {
+  selecao: "Os monitores são selecionados por edital do Programa de Monitoria da Prograd, publicado a cada semestre. As vagas são divulgadas pelos professores das disciplinas.",
+  linkSelecao: { rotulo: "Programa de monitoria da Prograd", href: "https://prograd.ufop.br/monitoria" },
+  atendimento: "Para tirar dúvidas, vá ao laboratório no horário de monitoria. Não é preciso agendar: leve as dúvidas e o material da disciplina."
+};

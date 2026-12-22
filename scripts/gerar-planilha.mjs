@@ -35,6 +35,18 @@ for (const [nome, aba] of Object.entries(abas)) {
   leia.addRow([nome, aba.descricao]).getCell(1).font = { bold: true };
 }
 
+// Aba oculta com as opções das listas suspensas (uma coluna por lista).
+const listas = wb.addWorksheet("listas", { state: "hidden" });
+let colunaLista = 0;
+function refLista(titulo, opcoes) {
+  colunaLista += 1;
+  const col = listas.getColumn(colunaLista);
+  col.values = [titulo, ...opcoes];
+  col.numFmt = "@";
+  const l = col.letter;
+  return `listas!$${l}$2:$${l}$${opcoes.length + 1}`;
+}
+
 for (const [nome, aba] of Object.entries(abas)) {
   const ws = wb.addWorksheet(nome, { views: [{ state: "frozen", ySplit: 1 }] });
   ws.columns = aba.colunas.map((c) => ({
@@ -66,8 +78,11 @@ for (const [nome, aba] of Object.entries(abas)) {
       ws.getColumn(i + 1).numFmt = "dd/mm/yyyy";
       ws.dataValidations.add(faixa, { type: "date", operator: "greaterThan", formulae: [new Date("2000-01-01")], allowBlank: true, showErrorMessage: true, error: "Use uma data (dd/mm/aaaa)." });
     }
+    if (c.hora || c.semestre) ws.getColumn(i + 1).numFmt = "@"; // texto: o Google não transforma 17:10 em hora nem 2027.1 em número
     if (c.tipo === "lista") {
-      ws.dataValidations.add(faixa, { type: "list", allowBlank: !c.obrigatoria, formulae: [`"${c.opcoes.join(",")}"`], showErrorMessage: true, error: "Escolha uma opção da lista." });
+      // A lista fica na aba oculta "listas" (o Excel limita listas escritas na fórmula a 255 caracteres).
+      const ref = refLista(`${nome}.${c.nome}`, c.opcoes);
+      ws.dataValidations.add(faixa, { type: "list", allowBlank: !c.obrigatoria, formulae: [ref], showErrorMessage: true, error: "Escolha uma opção da lista." });
     }
     if (c.tipo === "referencia") {
       const [abaRef] = c.referencia.split(".");

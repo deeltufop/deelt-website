@@ -6,6 +6,8 @@
  */
 import { abas, abasAoVivo, fontePlanilha } from "../config/planilha.js";
 import { colunasAusentes, lerCsv } from "./csv.js";
+import { opcaoOficial, ajustarMaiusculas } from "./texto-planilha.js";
+import { normalizarHora } from "./horarios.js";
 
 const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 const cache = new Map();
@@ -67,7 +69,12 @@ function tratar(aba, matriz) {
     const linha = { _linha: i + 2 };
     for (const col of esquema.colunas) {
       const bruto = normalizar(valores[nomes.indexOf(col.nome)]);
-      linha[col.nome] = col.tipo === "data" ? paraIso(bruto) : bruto;
+      linha[col.nome] = col.tipo === "data" ? paraIso(bruto)
+        : col.hora ? (col.opcoes.includes(normalizarHora(bruto)) ? normalizarHora(bruto) : "")
+        : col.tipo === "lista" ? opcaoOficial(bruto, col.opcoes)
+        : col.semestre ? bruto.replace(",", ".")
+        : col.ajustarMaiusculas ? ajustarMaiusculas(bruto)
+        : bruto;
     }
     if (aba === "pessoas" && usandoCopia(aba) && linha.foto.startsWith("fotos/")) {
       linha.foto = `${base}dados/copia/${linha.foto}`;

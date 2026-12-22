@@ -1,0 +1,51 @@
+---
+/*
+ * Departamento › Horários dos laboratórios: a grade de cada laboratório, uma embaixo da outra.
+ * Mesma grade e mesma planilha da aba "Horários e monitoria" de cada laboratório (abas turmas e monitorias).
+ * Laboratório sem aula nem monitoria vigente fica escondido (e o atalho dele também).
+ */
+import Secao from "../../layouts/Secao.astro";
+import ListaPlanilha from "../../components/ListaPlanilha.astro";
+import { laboratorios } from "../../data/laboratorios.js";
+import { paginas } from "../../config/navegacao.js";
+import { href } from "../../scripts/caminhos.js";
+const detalhes = paginas.flatMap((p) => p.subpaginas ?? []);
+const lista = laboratorios.filter((l) => l.slug)
+  .sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"))
+  .map((l) => ({ ...l, pagina: detalhes.find((d) => d.id === l.slug)?.caminho }));
+---
+<Secao caminho="departamento/horarios-laboratorios/" descricao="Aulas e atendimentos de monitoria em cada laboratório neste semestre.">
+  {/* Abas: "Todos" mostra as grades empilhadas; cada laboratório mostra só a sua. Lab sem dados perde a aba. */}
+  <nav class="abas horarios-abas" aria-label="Laboratórios">
+    <a href="#todos" aria-current="page">Todos</a>
+    {lista.map((l) => <a href={`#${l.slug}`}>{l.nome.replace(/^Laboratório de /, "")}</a>)}
+  </nav>
+
+  {lista.map((l) => (
+    <section class="horarios-laboratorio" id={l.slug}>
+      <div class="horarios-laboratorio-topo">
+        <h2>{l.nome}{l.sala && <small> · Sala {l.sala}</small>}</h2>
+        {l.pagina && <a class="link-seta" href={href(`${l.pagina}horarios/`)}>Ver laboratório →</a>}
+      </div>
+      <ListaPlanilha tipo="horarios" filtros={{ laboratorio: l.nome }} semMonitores ocultarSeVazio="section" vazio="Sem horários cadastrados." />
+    </section>
+  ))}
+</Secao>
+<script>
+  // Aba escolhida pelo endereço (#todos ou #<laboratório>), sem recarregar a página.
+  const abas = [...document.querySelectorAll<HTMLAnchorElement>(".horarios-abas a")];
+  const secoes = [...document.querySelectorAll<HTMLElement>(".horarios-laboratorio")];
+  function mostrar() {
+    const alvo = location.hash.slice(1);
+    const escolhido = secoes.some((s) => s.id === alvo) ? alvo : "todos";
+    abas.forEach((a) => a.setAttribute("aria-current", a.hash === `#${escolhido}` ? "page" : "false"));
+    secoes.forEach((s) => s.classList.toggle("fora-da-aba", escolhido !== "todos" && s.id !== escolhido));
+  }
+  abas.forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault();
+    history.replaceState(null, "", a.hash);
+    mostrar();
+  }));
+  window.addEventListener("hashchange", mostrar);
+  mostrar();
+</script>

@@ -10,10 +10,13 @@ import { linksPessoa } from "./links-pessoa.js";
 import { carregarPublicacoes, cardNoticia, cardEvento } from "./cards-publicacoes.js";
 import { filtrarPublicacoes } from "./busca-publicacoes.js";
 
-const AVATAR = '<svg viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="33" r="16"/><path d="M17 86c1-20 13-31 31-31s30 11 31 31"/></svg>';
+import { AVATAR } from "./avatar.js";
+import { chave } from "./texto-planilha.js";
+import { faixas, diasGrade, montarGrade, corDisciplina, codigoDisciplina } from "./horarios.js";
 
 const filtrar = (linhas, filtros = {}) =>
-  linhas.filter((l) => Object.entries(filtros).every(([k, v]) => (Array.isArray(v) ? v.includes(l[k]) : l[k] === v)));
+  // Comparação tolerante (maiúsculas, acentos, espaços): filtros usam órgão, laboratório, origem, categoria…, nunca e-mail.
+  linhas.filter((l) => Object.entries(filtros).every(([k, v]) => [v].flat().some((x) => chave(x) === chave(l[k]))));
 
 const porData = (campo) => (a, b) => (b[campo] || "").localeCompare(a[campo] || "");
 
@@ -28,7 +31,7 @@ const card = {
       <div class="retrato">${p.foto ? `<img src="${esc(urlFoto(p.foto))}" alt="Foto de ${esc(p.nome)}" loading="lazy">` : AVATAR}</div>
       <h3>${esc(p.nome)}</h3>
       ${papel ? `<span class="papel">${esc(papel)}</span>` : ""}
-      ${p.area ? `<p${colorirArea ? ` class="area-cor area-${corDaArea(p.area)}"` : ""}>${esc(p.area)}</p>` : ""}
+      ${p.area ? `<p class="${colorirArea ? `area-cor area-${corDaArea(p.area)}` : "area-neutra"}">${esc(p.area)}</p>` : ""}
       <ul class="card-pessoa-contato">
         ${p.email ? `<li><a href="mailto:${esc(p.email)}">${esc(p.email)}</a></li>` : ""}
         ${p.sala ? `<li>Sala ${esc(p.sala)}</li>` : ""}
@@ -86,6 +89,68 @@ const tipos = {
     return { html, total: vigentes.length, classe: "grade-pessoas" };
   },
 
+  /* Grade semanal de um laboratório: aulas (aba turmas) + atendimentos de monitoria (aba monitorias), nas faixas do ICEA. */
+  horarios: async ({ filtros, semMonitores = false }) => {
+    const [turmas, monitorias, pessoas] = await Promise.all([carregarAba("turmas"), carregarAba("monitorias"), carregarAba("pessoas")]);
+    const hoje = hojeIso();
+    const vigente = (l) => (!l.inicio || l.inicio <= hoje) && (!l.fim || l.fim >= hoje);
+    const aulas = filtrar(turmas, filtros).filter(vigente).map((t) => ({ ...t, tipo: "aula" }));
+    const atendimentos = filtrar(monitorias, filtros).filter(vigente).map((m) => ({ ...m, tipo: "monitoria" }));
+    if (!aulas.length && !atendimentos.length) return { html: "", total: 0, classe: "grade-horarios" };
+    const grade = montarGrade([...aulas, ...atendimentos]);
+    const comSabado = grade.some((linha) => linha[5].length);
+    const dias = diasGrade.slice(0, comSabado ? 6 : 5);
+    const curto = (d) => d.replace("-feira", "");
+    const nomeDe = (id) => pessoas.find((p) => p.id === id)?.nome ?? "";
+    // "Dr. Igor Dias Neto De Souza" → "Igor" (sem título).
+    const primeiroNome = (nome) => nome.replace(/^((Profa?|Dra?|Ma?e?|Me|Ma|Esp)\.?\s+)+/i, "").split(/\s+/)[0] ?? "";
+    const celula = (lista) => lista.map((e) => {
+      const cod = codigoDisciplina(e.disciplina);
+      const dica = [e.tipo === "aula" ? "Aula" : "Monitoria", e.disciplina, e.turma, e.tipo === "aula" ? nomeDe(e.professor) : nomeDe(e.monitor)].filter(Boolean).join(" · ");
+      // Professor: "Prof(a). Igor"; monitor: só o primeiro nome.
+      const pessoa = pessoas.find((p) => p.id === (e.tipo === "aula" ? e.professor : e.monitor));
+      const nome = primeiroNome(pessoa?.nome ?? "");
+      const quem = nome && e.tipo === "aula" && pessoa.vinculo === "Docente" ? `Prof(a). ${nome}` : nome;
+      return `<span class="horario-item ${e.tipo === "aula" ? "horario-aula" : "horario-monitoria"}" style="--cor: ${corDisciplina(e.disciplina)}" title="${esc(dica)}">${e.tipo === "aula" ? "" : "Mon. "}${esc(cod)}${quem ? `<small>${esc(quem)}</small>` : ""}</span>`;
+    }).join("");
+    const linhas = faixas.map((f, i) => f.intervalo
+      ? `<tr class="horario-intervalo"><th scope="row">${f.inicio}</th><th>${f.fim}</th><td colspan="${dias.length}"></td></tr>`
+      : `<tr><th scope="row">${f.inicio}</th><th>${f.fim}</th>${dias.map((_, d) => `<td>${celula(grade[i][d])}</td>`).join("")}</tr>`).join("");
+    // Legenda: cor + código + nome completo + professor(es).
+    const porCodigo = new Map();
+    for (const e of [...aulas, ...atendimentos]) {
+      const cod = codigoDisciplina(e.disciplina);
+      const item = porCodigo.get(cod) ?? { nome: e.disciplina, cor: corDisciplina(e.disciplina), profs: new Set() };
+      if (e.tipo === "aula" && nomeDe(e.professor)) item.profs.add(nomeDe(e.professor));
+      porCodigo.set(cod, item);
+    }
+    const legenda = [...porCodigo.entries()].map(([cod, d]) => {
+      const nome = d.nome.includes(" - ") ? d.nome.split(" - ").slice(1).join(" - ") : "";
+      return `<li style="--cor: ${d.cor}"><strong>${esc(cod)}</strong>${nome ? `<span>${esc(nome)}</span>` : ""}${d.profs.size ? `<small>${esc([...d.profs].join(", "))}</small>` : ""}</li>`;
+    }).join("");
+    // Monitores: um card por monitor, com as disciplinas que atende.
+    const porMonitor = new Map();
+    for (const m of atendimentos) porMonitor.set(m.monitor, new Set([...(porMonitor.get(m.monitor) ?? []), codigoDisciplina(m.disciplina)]));
+    const monitores = [...porMonitor].map(([id, discs]) => { const p = pessoas.find((x) => x.id === id); return p ? card.pessoa(p, `Monitor(a) · ${[...discs].join(", ")}`) : ""; }).join("");
+    const semestres = [...new Set([...aulas, ...atendimentos].map((e) => e.semestre).filter(Boolean))].sort();
+    const html = `
+    <div class="horarios-topo">
+      ${semestres.length ? `<strong class="horarios-semestre">Horário ${esc(semestres.join(" e "))}</strong>` : ""}
+      <span class="horarios-chave"><span class="horario-item horario-aula" style="--cor:#555">Aula</span><span class="horario-item horario-monitoria" style="--cor:#555">Mon. = monitoria</span></span>
+    </div>
+    <div class="horarios-corpo">
+      <div class="laboratorio-agenda-rolagem" role="region" aria-label="Horário semanal do laboratório" tabindex="0">
+        <table class="horario-grade">
+          <thead><tr><th scope="col">Início</th><th scope="col">Fim</th>${dias.map((d) => `<th scope="col">${curto(d)}</th>`).join("")}</tr></thead>
+          <tbody>${linhas}</tbody>
+        </table>
+      </div>
+      ${legenda ? `<aside class="horarios-legenda-lateral" aria-label="Disciplinas"><h3>Disciplinas</h3><ul class="horarios-disciplinas">${legenda}</ul></aside>` : ""}
+    </div>
+    ${monitores && !semMonitores ? `<h2 class="subtitulo">Monitores</h2><div class="grade-pessoas">${monitores}</div>` : ""}`;
+    return { html, total: aulas.length + atendimentos.length, classe: "grade-horarios" };
+  },
+
   documentos: async ({ filtros }) => {
     const linhas = filtrar(await carregarAba("documentos"), filtros).sort((a, b) => a.titulo.localeCompare(b.titulo, "pt-BR"));
     return { html: linhas.map(card.documentos).join(""), total: linhas.length, classe: "lista-documentos", tag: "ul" };
@@ -108,8 +173,16 @@ async function montar(el) {
       el.removeAttribute("aria-busy");
       return;
     }
-    const { html, total, classe, tag = "div" } = await tipos[lista]({ filtros, limite });
+    const { html, total, classe, tag = "div" } = await tipos[lista]({ filtros, limite, semMonitores: el.dataset.semMonitores === "true" });
     el.innerHTML = total ? `<${tag} class="${classe}">${html}</${tag}>` : `<p class="lista-vazia">${esc(vazio)}</p>`;
+    // Sem dados: esconde o bloco inteiro (e o atalho que aponta para ele), se pedido.
+    if (!total && el.dataset.ocultarSeVazio) {
+      const bloco = el.closest(el.dataset.ocultarSeVazio);
+      if (bloco) {
+        bloco.hidden = true;
+        if (bloco.id) document.querySelectorAll(`a[href="#${bloco.id}"]`).forEach((a) => { (a.closest("li") ?? a).hidden = true; });
+      }
+    }
   } catch (erro) {
     console.error(erro);
     el.innerHTML = '<p class="lista-vazia lista-erro">Não foi possível carregar estas informações agora. Tente recarregar a página.</p>';

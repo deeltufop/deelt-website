@@ -5,7 +5,7 @@ import { utilizacao } from "../data/laboratorio-digital-exemplo.js";
 import { localizar } from "../config/navegacao.js";
 
 test("as abas do laboratório mantêm Infraestrutura no menu e indicam a seção correta", () => {
-  for (const [sufixo, id] of [["", "normas"], ["equipe/", "equipe"], ["calendario/", "calendario"], ["monitoria/", "monitoria"]]) {
+  for (const [sufixo, id] of [["", "sobre"], ["normas/", "normas"], ["equipe/", "equipe"], ["horarios/", "horarios"]]) {
     const resultado = localizar(`departamento/infraestrutura/eletronica-digital/${sufixo}`);
     assert.equal(resultado.pagina.id, "infraestrutura");
     assert.equal(resultado.subpagina.id, "eletronica-digital");

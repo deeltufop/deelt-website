@@ -16,11 +16,8 @@ export function conteudoLaboratorio(laboratorio) {
     if (!exemplo) throw new Error(`Conteúdo de exemplo não encontrado: ${laboratorio.exemplo}`);
     return { ...exemplo, ficticio: true };
   }
-  const equipe = [
-    { titulo: "Coordenação", pessoas: laboratorio.coordenador ? [{ nome: laboratorio.coordenador, funcao: "Coordenação do laboratório" }] : [] },
-    { titulo: "Técnicos", pessoas: (laboratorio.tecnicos || "").split(/\s*(?:,|;| e )\s*/).filter(Boolean).map((nome) => ({ nome, funcao: "Apoio técnico" })) }
-  ].filter((grupo) => grupo.pessoas.length);
-  return { documentos: laboratorio.documentos ?? [], equipe, utilizacao: laboratorio.utilizacao ?? [], monitoria: laboratorio.monitoria ?? null, ficticio: false };
+  // A equipe vem da planilha (aba funcoes, órgão = nome do laboratório).
+  return { documentos: laboratorio.documentos ?? [], ficticio: false };
 }
 
 /** Rotas de todas as abas dos laboratórios de uma página do mapa (ex.: "infraestrutura"). */

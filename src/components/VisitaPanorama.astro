@@ -1,0 +1,143 @@
+---
+/*
+ * Visita 360° (diálogo com o visualizador de panoramas). Usado na lista de laboratórios
+ * e na aba Sobre de cada laboratório. Botões com data-abrir-panorama={arquivo} e
+ * data-laboratorio={índice em "dados"} abrem a visita.
+ */
+interface Panorama { arquivo: string; rotulo: string }
+interface Props { dados: { nome: string; local: string; texto: string; destaques: string[]; pagina: string; panoramas: Panorama[] }[] }
+const { dados } = Astro.props;
+---
+{dados.some((l) => l.panoramas.length) && <dialog class="panorama-dialogo" aria-labelledby="panorama-titulo">
+  <div class="panorama-cabecalho">
+    <div>
+      <span class="panorama-chapeu">Visita 360°</span>
+      <h2 id="panorama-titulo" data-panorama-titulo>Visita 360°</h2>
+      <p class="panorama-local" data-panorama-local></p>
+    </div>
+    <button type="button" class="botao-contorno" data-fechar-panorama>Fechar</button>
+  </div>
+  <div class="panorama-moldura">
+    <div class="panorama-visor" data-panorama-visor></div>
+    <div class="panorama-legenda" data-panorama-legenda hidden></div>
+  </div>
+  <p class="panorama-estado" data-panorama-estado role="status">Carregando imagem…</p>
+  <nav class="panorama-trocar" data-panorama-trocar aria-label="Outras fotos 360° deste laboratório" hidden></nav>
+  <div class="panorama-info">
+    <div>
+      <p class="panorama-texto" data-panorama-texto></p>
+      <ul class="panorama-destaques" data-panorama-destaques></ul>
+    </div>
+    <div class="panorama-acoes">
+      <a class="link-seta" data-panorama-pagina href="">Conhecer o laboratório →</a>
+      <a class="panorama-alternativa" data-panorama-arquivo href="">Abrir foto panorâmica ↗</a>
+      <p class="panorama-instrucao">Arraste a imagem ou use as setas do teclado para explorar.</p>
+    </div>
+  </div>
+</dialog>}
+<script is:inline type="application/json" data-dados-panoramas set:html={JSON.stringify(dados).replace(/</g, "\\u003c")} />
+<script>
+  import "@photo-sphere-viewer/core/index.css";
+
+  type Panorama = { arquivo: string; rotulo: string };
+  type Dados = { nome: string; local: string; texto: string; destaques: string[]; pagina: string; panoramas: Panorama[] };
+
+  const dialogo = document.querySelector<HTMLDialogElement>(".panorama-dialogo");
+  const fonte = document.querySelector<HTMLScriptElement>("[data-dados-panoramas]");
+  if (dialogo && fonte) {
+    const dados: Dados[] = JSON.parse(fonte.textContent || "[]");
+    const $ = <T extends HTMLElement>(seletor: string) => dialogo.querySelector<T>(seletor)!;
+    const visor = $("[data-panorama-visor]");
+    const estado = $("[data-panorama-estado]");
+    const arquivo = $<HTMLAnchorElement>("[data-panorama-arquivo]");
+    const titulo = $("[data-panorama-titulo]");
+    const local = $("[data-panorama-local]");
+    const legenda = $("[data-panorama-legenda]");
+    const texto = $("[data-panorama-texto]");
+    const destaques = $("[data-panorama-destaques]");
+    const pagina = $<HTMLAnchorElement>("[data-panorama-pagina]");
+    const trocar = $("[data-panorama-trocar]");
+    let visualizador: import("@photo-sphere-viewer/core").Viewer | undefined;
+    let abertura = 0;
+
+    const escrever = (el: HTMLElement, valor: string) => { el.textContent = valor; el.hidden = !valor; };
+
+    async function mostrar(lab: Dados, panorama: Panorama) {
+      const atual = ++abertura;
+      const rotulo = panorama.rotulo;
+      escrever(local, [lab.local, rotulo].filter(Boolean).join(" · "));
+      escrever(legenda, [lab.nome, rotulo].filter(Boolean).join(" — "));
+      arquivo.href = panorama.arquivo;
+      trocar.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.arquivo === panorama.arquivo)));
+      estado.hidden = false;
+      estado.textContent = "Carregando imagem…";
+      try {
+        const { Viewer } = await import("@photo-sphere-viewer/core");
+        if (!dialogo!.open || atual !== abertura) return;
+        if (!visualizador) {
+          visualizador = new Viewer({
+            container: visor,
+            keyboard: "always",
+            navbar: ["zoom", "move", "fullscreen"],
+            lang: {
+              zoom: "Zoom", zoomOut: "Afastar", zoomIn: "Aproximar",
+              moveUp: "Mover para cima", moveDown: "Mover para baixo",
+              moveLeft: "Mover para a esquerda", moveRight: "Mover para a direita",
+              fullscreen: "Tela cheia", loading: "Carregando…", menu: "Menu", close: "Fechar",
+              loadError: "Não foi possível carregar a imagem.",
+              webglError: "Seu navegador não suporta a visualização 360°."
+            }
+          });
+        }
+        await visualizador.setPanorama(panorama.arquivo);
+        if (atual === abertura) estado.hidden = true;
+      } catch (erro) {
+        console.error("Erro ao iniciar o visualizador 360°:", erro);
+        if (dialogo!.open && atual === abertura) estado.textContent = "Não foi possível abrir a visita 360°. Use o link para abrir a foto.";
+      }
+    }
+
+    function abrir(lab: Dados, panorama: Panorama) {
+      titulo.textContent = lab.nome;
+      escrever(texto, lab.texto);
+      destaques.replaceChildren(...lab.destaques.map((d) => Object.assign(document.createElement("li"), { textContent: d })));
+      destaques.hidden = !lab.destaques.length;
+      pagina.href = lab.pagina;
+      pagina.hidden = !lab.pagina;
+      trocar.replaceChildren();
+      trocar.hidden = lab.panoramas.length < 2;
+      if (lab.panoramas.length > 1) {
+        trocar.append(Object.assign(document.createElement("span"), { textContent: "Fotos 360°:" }));
+        lab.panoramas.forEach((p, n) => {
+          const botao = Object.assign(document.createElement("button"), { type: "button", textContent: p.rotulo || `Foto ${n + 1}` });
+          botao.dataset.arquivo = p.arquivo;
+          botao.addEventListener("click", () => mostrar(lab, p));
+          trocar.append(botao);
+        });
+      }
+      if (!dialogo!.open) dialogo!.showModal();
+      mostrar(lab, panorama);
+    }
+
+    document.querySelectorAll<HTMLButtonElement>("[data-abrir-panorama]").forEach((botao) => {
+      botao.addEventListener("click", () => {
+        const lab = dados[Number(botao.dataset.laboratorio)];
+        const panorama = lab?.panoramas.find((p) => p.arquivo === botao.dataset.abrirPanorama);
+        if (lab && panorama) abrir(lab, panorama);
+      });
+    });
+    $<HTMLButtonElement>("[data-fechar-panorama]").addEventListener("click", () => dialogo.close());
+    dialogo.addEventListener("keydown", (evento) => {
+      if (evento.key === "Escape" && !document.fullscreenElement) {
+        evento.preventDefault();
+        evento.stopPropagation();
+        dialogo.close();
+      }
+    }, true);
+    dialogo.addEventListener("close", () => {
+      abertura++;
+      visualizador?.destroy();
+      visualizador = undefined;
+    });
+  }
+</script>

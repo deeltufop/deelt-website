@@ -23,6 +23,15 @@ export const exemplos = {
     { pessoa: "fernanda.alves@ufop.edu.br", orgao: "Secretaria DEELT", funcao: "Secretária do departamento", inicio: "2024-01-01", fim: "" },
     { pessoa: "daniela.lima@ufop.edu.br", orgao: "COEE", funcao: "Membro titular", inicio: "2023-03-01", fim: "2025-02-28" }
   ],
+  turmas: [
+    { laboratorio: "Laboratório de Eletrônica Digital", disciplina: "ELT341 - Princípios de Eletrônica Digital (exemplo)", turma: "Prática", professor: "bruno.costa@ufop.edu.br", dia: "Segunda-feira", semestre: "2026.2", hora_inicio: "17:10", hora_fim: "18:50", inicio: "2026-03-01", fim: "" },
+    { laboratorio: "Laboratório de Eletrônica Digital", disciplina: "ELT341 - Princípios de Eletrônica Digital (exemplo)", turma: "Teórica", professor: "bruno.costa@ufop.edu.br", dia: "Quarta-feira", semestre: "2026.2", hora_inicio: "20:45", hora_fim: "22:25", inicio: "2026-03-01", fim: "" },
+    { laboratorio: "Laboratório de Eletrônica Digital", disciplina: "ELT581 - Eletrônica de Potência (exemplo)", turma: "Prática", professor: "ana.martins@ufop.edu.br", dia: "Quarta-feira", semestre: "2026.2", hora_inicio: "18:50", hora_fim: "20:30", inicio: "2026-03-01", fim: "" }
+  ],
+  monitorias: [
+    { laboratorio: "Laboratório de Eletrônica Digital", monitor: "camila.souza@aluno.ufop.edu.br", disciplina: "ELT341 - Princípios de Eletrônica Digital (exemplo)", dia: "Terça-feira", semestre: "2026.2", hora_inicio: "18:50", hora_fim: "20:30", local: "Sala H304", inicio: "2026-03-01", fim: "" },
+    { laboratorio: "Laboratório de Eletrônica Digital", monitor: "camila.souza@aluno.ufop.edu.br", disciplina: "ELT341 - Princípios de Eletrônica Digital (exemplo)", dia: "Segunda-feira", semestre: "2026.2", hora_inicio: "15:25", hora_fim: "17:05", local: "Sala H304", inicio: "2026-03-01", fim: "" }
+  ],
   documentos: [
     { publicar: "sim", origem: "COEE", tipo: "Norma", categoria: "TCC", titulo: "Regulamento de TCC (exemplo)", descricao: "", link: "https://example.org/", acesso: "Público", data: "2025-08-01" },
     { publicar: "sim", origem: "COEE", tipo: "Formulário", categoria: "TCC", titulo: "Formulário de proposta de TCC (exemplo)", descricao: "", link: "https://example.org/", acesso: "Público", data: "2025-08-01" },

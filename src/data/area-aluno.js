@@ -25,7 +25,7 @@ export const secoesAluno = [
     titulo: "Monitorias e tutorias",
     texto: "Apoio de colegas nas disciplinas e nos laboratórios.",
     links: [
-      { rotulo: "Monitoria nos laboratórios (aba Monitoria de cada laboratório)", interno: "departamento/infraestrutura/" },
+      { rotulo: "Horários de aulas e monitoria nos laboratórios", interno: "departamento/horarios-laboratorios/" },
       { rotulo: "Programa de monitoria da Prograd", href: "https://prograd.ufop.br/monitoria" },
       { rotulo: "Como ser monitor ou bolsista", interno: "ensino/graduacao/engenharia-eletrica/bolsas/" }
     ]

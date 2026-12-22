@@ -54,7 +54,9 @@ const lateral = grupo.filhos ?? [];
       <div class="secao-conteudo">
         {paginaDasAbas.abas && (
           <nav class="abas" aria-label={`Seções: ${paginaDasAbas.rotulo}`}>
-            {paginaDasAbas.abas.map((a) => <a href={href(a.caminho)} aria-current={a === aba ? "page" : undefined}>{a.rotulo}</a>)}
+            {paginaDasAbas.abas.map((a) => <a href={href(a.caminho)} aria-current={a === aba ? "page" : undefined}
+              hidden={a.seHouverDados && a !== aba ? true : undefined}
+              data-se-houver-dados={a.seHouverDados && a !== aba ? JSON.stringify(a.seHouverDados) : undefined}>{a.rotulo}</a>)}
           </nav>
         )}
         <header class="secao-titulo">
@@ -71,3 +73,8 @@ const lateral = grupo.filhos ?? [];
     if (window.matchMedia("(max-width: 760px)").matches) document.querySelector("[data-lateral]")?.removeAttribute("open");
   </script>
 </Base>
+<script>
+  // Abas que só aparecem quando a planilha tem dados para elas (ex.: Horários e monitoria dos laboratórios).
+  import { mostrarAbasComDados } from "../scripts/abas-com-dados.js";
+  mostrarAbasComDados();
+</script>
