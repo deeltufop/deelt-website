@@ -17,7 +17,7 @@ const numeros = [
   { valor: String(laboratorios.filter((l) => l.tipo === "ensino").length), rotulo: "laboratórios de ensino", detalhe: "com aulas práticas desde o 1º período" }
 ];
 ---
-<Secao caminho="departamento/historia/" descricao="De um curso criado em 2009 a um departamento com bacharelado, mestrado e cursos de tecnologia." wip="">
+<Secao caminho="departamento/historia/" descricao="De um curso criado em 2009 a um departamento com bacharelado, mestrado e cursos de tecnologia.">
   <ul class="curso-numeros historia-numeros" aria-label="O DEELT em números">
     {numeros.map((n) => <li><strong>{n.valor}</strong><span>{n.rotulo}</span>{n.detalhe && <small>{n.detalhe}</small>}</li>)}
   </ul>

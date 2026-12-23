@@ -10,13 +10,12 @@
  *   slug, nome, rotulo (menu), grau, colegiado (slug em colegiados.js ou "")
  *   resumo       uma frase para o card
  *   descricao    parágrafos de apresentação
- *   dados        [{ rotulo, valor, wip? }] — fatos rápidos (duração, vagas, turno…)
+ *   dados        [{ rotulo, valor }] — fatos rápidos (duração, vagas, turno…)
  *   formacao     [{ titulo, texto, interno? }] — como o aluno se forma (resumo + link ao colegiado)
  *   areas        áreas de atuação
  *   setores      setores onde o egresso trabalha
  *   links        [{ rotulo, href? , interno? }]
  *   abas         subpáginas (só cursos com conteúdo para isso)
- *   wip          o que falta confirmar (faixa "Em construção")
  */
 
 const matrizInterativa = "https://deeltufop.github.io/matriz_curricular_ee/";
@@ -122,8 +121,7 @@ export const cursos = [
       { id: "avaliacao", rotulo: "Avaliação do curso", sufixo: "avaliacao/" },
       { id: "bolsas", rotulo: "Bolsas", sufixo: "bolsas/" },
       { id: "faq", rotulo: "Perguntas frequentes", sufixo: "perguntas-frequentes/" }
-    ],
-    wip: ""
+    ]
   },
   {
     slug: "automacao-industrial",
@@ -151,8 +149,7 @@ export const cursos = [
     perfil: "O tecnólogo analisa, especifica, programa, integra e opera sistemas automatizados e supervisiona sua manutenção.",
     areas: ["Instrumentação", "Redes industriais", "Sistemas supervisórios", "Eficiência energética"],
     setores: ["Siderurgia", "Metalurgia", "Mineração", "Demais indústrias de transformação"],
-    links: [],
-    wip: "Confirmar colegiado, PPC e matriz curricular do curso."
+    links: []
   },
   {
     slug: "eletronica-industrial",
@@ -180,8 +177,7 @@ export const cursos = [
     perfil: "O tecnólogo projeta, desenvolve e executa projetos, além de operar e manter sistemas e equipamentos eletrônicos utilizados na indústria.",
     areas: ["Eletrônica", "Instrumentação", "Automação", "Controle de equipamentos e processos industriais"],
     setores: ["Siderurgia", "Mineração", "Metalurgia", "Energia", "Óleo e gás", "Demais segmentos industriais"],
-    links: [],
-    wip: "Confirmar colegiado, PPC e matriz curricular do curso."
+    links: []
   },
   {
     slug: "eletrotecnica-industrial",
@@ -209,8 +205,7 @@ export const cursos = [
     perfil: "O tecnólogo projeta e executa projetos, instala, opera e mantém sistemas e equipamentos elétricos, e pode empreender, criando produtos, soluções tecnológicas ou serviços especializados.",
     areas: ["Instalações elétricas", "Geração e distribuição de energia", "Energias renováveis", "Eficiência energética", "Veículos elétricos"],
     setores: ["Siderurgia", "Mineração", "Metalurgia", "Energia", "Demais segmentos industriais"],
-    links: [],
-    wip: "Confirmar colegiado, PPC e matriz curricular do curso."
+    links: []
   },
   {
     slug: "energias-renovaveis",
@@ -238,8 +233,7 @@ export const cursos = [
     perfil: "O tecnólogo desenvolve e executa projetos, instala, opera e mantém sistemas de geração de energia renovável, e pode empreender com soluções tecnológicas, instalação, manutenção e consultoria.",
     areas: ["Sistemas solares fotovoltaicos", "Energia eólica", "Armazenamento de energia", "Eficiência energética", "Geração distribuída"],
     setores: ["Empresas de energia", "Indústrias", "Mineradoras", "Propriedades rurais", "Demais setores"],
-    links: [],
-    wip: "Confirmar colegiado, PPC e matriz curricular do curso."
+    links: []
   }
 ];
 

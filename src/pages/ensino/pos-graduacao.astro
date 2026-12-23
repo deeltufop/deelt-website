@@ -3,7 +3,7 @@
 import Secao from "../../layouts/Secao.astro";
 import { posGraduacao } from "../../data/ensino.js";
 ---
-<Secao caminho="ensino/pos-graduacao/" descricao={posGraduacao.nome} wip={posGraduacao.wip}>
+<Secao caminho="ensino/pos-graduacao/" descricao={posGraduacao.nome}>
   <ul class="curso-numeros" aria-label="O programa em números">
     {posGraduacao.numeros.map((n) => <li><strong>{n.valor}</strong><span>{n.rotulo}</span></li>)}
   </ul>

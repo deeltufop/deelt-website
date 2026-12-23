@@ -25,7 +25,7 @@ const numeros = [
   ...(panoramas.length ? [{ valor: "360°", rotulo: panoramas.length > 1 ? `${panoramas.length} fotos panorâmicas` : "foto panorâmica" }] : [])
 ];
 ---
-<Secao caminho={aba.caminho} wip={laboratorio.wip ?? ""}>
+<Secao caminho={aba.caminho}>
 
   {aba.id === "sobre" && (
     <div>

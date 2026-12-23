@@ -8,7 +8,6 @@
  *   modelo   → página gerada a partir de um modelo (src/modelos/). Sem modelo = arquivo próprio em src/pages/.
  *   props    → parâmetros do modelo (ex.: filtro da planilha)
  *   fonte    → "estatico" | "planilha" | "drive"  (legenda do plano)
- *   wip      → texto curto do que falta decidir (mostra a faixa "Em construção")
  *   subpaginas → páginas dentro desta (laboratórios, cursos); mostrarSubpaginas = aparecem no menu lateral e no submenu do topo
  */
 import { colegiados, secoesColegiado } from "./colegiados.js";
@@ -43,8 +42,7 @@ export const navegacao = [
     id: "departamento", rotulo: "Departamento", caminho: "departamento/",
     filhos: [
       { id: "historia", rotulo: "História", caminho: "departamento/historia/", fonte: "estatico" },
-      { id: "chefia-secretaria", rotulo: "Chefia e secretaria", caminho: "departamento/chefia-e-secretaria/", fonte: "planilha",
-        wip: "Pessoas de exemplo. Preencher a aba funcoes da planilha (órgãos \"Chefia DEELT\" e \"Secretaria DEELT\")." },
+      { id: "chefia-secretaria", rotulo: "Chefia e secretaria", caminho: "departamento/chefia-e-secretaria/", fonte: "planilha" },
       { id: "tecnicos", rotulo: "Técnicos", caminho: "departamento/tecnicos/", fonte: "planilha",
         modelo: "pessoas", props: { vinculo: "Técnico", titulo: "Equipe técnica e administrativa" } },
       { id: "docentes", rotulo: "Docentes", caminho: "departamento/docentes/", fonte: "planilha",
@@ -63,7 +61,7 @@ export const navegacao = [
         // Um submenu por curso — gerado a partir de config/cursos.js (não editar aqui).
         mostrarSubpaginas: true,
         subpaginas: cursos.map((c) => ({
-          id: c.slug, rotulo: c.rotulo, caminho: caminhoCurso(c), wip: c.wip,
+          id: c.slug, rotulo: c.rotulo, caminho: caminhoCurso(c),
           ...(c.abas ? { abas: c.abas.map((a) => ({ id: a.id, rotulo: a.rotulo, caminho: `${caminhoCurso(c)}${a.sufixo}` })) } : {})
         })) },
       { id: "pos-graduacao", rotulo: "Pós-graduação", caminho: "ensino/pos-graduacao/", fonte: "estatico" }
@@ -73,14 +71,14 @@ export const navegacao = [
     // Pesquisa e Extensão juntas, como no DECSI (23/12). Conteúdo de exemplo em src/data/pesquisa-extensao-exemplo.js.
     id: "pesquisa-extensao", rotulo: "Pesquisa e Extensão", caminho: "pesquisa-extensao/",
     filhos: [
-      { id: "pe-visao-geral", rotulo: "Visão geral", caminho: "pesquisa-extensao/", fonte: "estatico", wip: avisoExemplo },
-      { id: "iniciacao-cientifica", rotulo: "Iniciação científica", caminho: "pesquisa-extensao/iniciacao-cientifica/", fonte: "estatico", wip: avisoExemplo,
-        subpaginas: iniciacaoCientifica.map((p) => ({ id: p.slug, rotulo: p.titulo, caminho: `pesquisa-extensao/iniciacao-cientifica/${p.slug}/`, wip: avisoExemplo })) },
-      { id: "extensao", rotulo: "Extensão", caminho: "pesquisa-extensao/extensao/", fonte: "estatico", wip: avisoExemplo,
-        subpaginas: extensao.map((p) => ({ id: p.slug, rotulo: p.titulo, caminho: `pesquisa-extensao/extensao/${p.slug}/`, wip: avisoExemplo })) },
-      { id: "grupos", rotulo: "Grupos de pesquisa", caminho: "pesquisa-extensao/grupos/", fonte: "estatico", wip: avisoExemplo },
-      { id: "publicacoes", rotulo: "Publicações", caminho: "pesquisa-extensao/publicacoes/", fonte: "estatico", wip: avisoExemplo },
-      { id: "tccs", rotulo: "TCCs", caminho: "pesquisa-extensao/tccs/", fonte: "estatico", wip: avisoExemplo }
+      { id: "pe-visao-geral", rotulo: "Visão geral", caminho: "pesquisa-extensao/", fonte: "estatico" },
+      { id: "iniciacao-cientifica", rotulo: "Iniciação científica", caminho: "pesquisa-extensao/iniciacao-cientifica/", fonte: "estatico",
+        subpaginas: iniciacaoCientifica.map((p) => ({ id: p.slug, rotulo: p.titulo, caminho: `pesquisa-extensao/iniciacao-cientifica/${p.slug}/` })) },
+      { id: "extensao", rotulo: "Extensão", caminho: "pesquisa-extensao/extensao/", fonte: "estatico",
+        subpaginas: extensao.map((p) => ({ id: p.slug, rotulo: p.titulo, caminho: `pesquisa-extensao/extensao/${p.slug}/` })) },
+      { id: "grupos", rotulo: "Grupos de pesquisa", caminho: "pesquisa-extensao/grupos/", fonte: "estatico" },
+      { id: "publicacoes", rotulo: "Publicações", caminho: "pesquisa-extensao/publicacoes/", fonte: "estatico" },
+      { id: "tccs", rotulo: "TCCs", caminho: "pesquisa-extensao/tccs/", fonte: "estatico" }
     ]
   },
   {
@@ -106,7 +104,7 @@ export const navegacao = [
     filhos: [
       { id: "aluno-visao-geral", rotulo: "Visão geral", caminho: "area-do-aluno/", fonte: "estatico" },
       ...secoesAluno.map((s) => ({ id: s.id, rotulo: s.titulo, caminho: `area-do-aluno/${s.id}/`, fonte: "estatico",
-        modelo: "areaAluno", props: { secao: s.id }, ...(s.wip ? { wip: s.wip } : {}) }))
+        modelo: "areaAluno", props: { secao: s.id } }))
     ]
   }
 ];

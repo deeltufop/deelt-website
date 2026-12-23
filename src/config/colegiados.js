@@ -38,33 +38,27 @@ export const colegiados = [
     categoriasDocumentos: [
       {
         id: "tcc", rotulo: "TCC", codigo: "ELT598 e ATV600",
-        orientacao: "Converse com um possível orientador, escolha o tema e confirme os requisitos de matrícula. Acompanhe os prazos do semestre e, após a aprovação, providencie a folha de aprovação, a ficha catalográfica e o depósito da versão final no BDTCC.",
-        wip: "Confirmar códigos ELT598/ATV600 e revisar o texto de orientação."
+        orientacao: "Converse com um possível orientador, escolha o tema e confirme os requisitos de matrícula. Acompanhe os prazos do semestre e, após a aprovação, providencie a folha de aprovação, a ficha catalográfica e o depósito da versão final no BDTCC."
       },
       {
         id: "estagio", rotulo: "Estágio", codigo: "código a definir",
-        orientacao: "Organize e envie a documentação (plano de atividades, termo de compromisso e dados da concedente) antes do início das atividades. Aguarde a aprovação para começar.",
-        wip: "Código da atividade de estágio (ATVXXX no plano) a definir."
+        orientacao: "Organize e envie a documentação (plano de atividades, termo de compromisso e dados da concedente) antes do início das atividades. Aguarde a aprovação para começar."
       },
       {
         id: "extensao", rotulo: "Extensão", codigo: "ATV300",
-        orientacao: "Orientações para registro das atividades de extensão curricularizadas.",
-        wip: "Texto de orientação a escrever."
+        orientacao: "Orientações para registro das atividades de extensão curricularizadas."
       },
       {
         id: "atividades-extracurriculares", rotulo: "Atividades extracurriculares", codigo: "ATV075",
-        orientacao: "Solicite a análise e o registro de atividades complementares com certificado ou declaração que informe período e carga horária.",
-        wip: "Plano diz ATV075; o site antigo do COEE dizia ATV100. Confirmar."
+        orientacao: "Solicite a análise e o registro de atividades complementares com certificado ou declaração que informe período e carga horária."
       },
       {
         id: "aproveitamento", rotulo: "Aproveitamento de estudos", codigo: "",
-        orientacao: "Peça análise de equivalência de disciplinas cursadas em outra instituição ou curso, com histórico oficial e ementas.",
-        wip: "Veio do site antigo do COEE; não estava no plano. Confirmar se fica."
+        orientacao: "Peça análise de equivalência de disciplinas cursadas em outra instituição ou curso, com histórico oficial e ementas."
       },
       {
         id: "enfase", rotulo: "Concessão de ênfase", codigo: "",
-        orientacao: "Verifique os requisitos curriculares da ênfase antes de solicitar o registro.",
-        wip: "Veio do site antigo do COEE; não estava no plano. Confirmar se fica."
+        orientacao: "Verifique os requisitos curriculares da ênfase antes de solicitar o registro."
       }
     ]
   }

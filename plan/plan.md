@@ -278,3 +278,13 @@ Cada etapa termina com o site rodando (`npm run build` sem erro) e é revisada a
 - Destaque: cursos superiores de tecnologia (lista tirada de src/config/cursos.js, grau "Tecnólogo"). Arte própria a definir depois.
 - Carrossel: 11 fotos de src/assets/icea/ (a subpasta nao-usar fica de fora), listadas em site.carrossel com texto alternativo e ponto de enquadramento. Convertidas para WebP em 3 larguras no build. Troca a cada 6 s, setas, pontos e arrastar no celular; pausa com mouse/foco e respeita "reduzir movimento".
 - Moodle no acesso rápido: https://moodlepresencial.ufop.br/
+
+## Faixas "Em construção" retiradas do site (23/12/2026)
+A faixa amarela e as notas "Em construção" saíram de todas as páginas (componente EmConstrucao, campo wip das páginas e o CSS). O que elas lembravam passa a ficar só aqui:
+- Chefia e secretaria: pessoas de exemplo; preencher a aba funcoes da planilha (órgãos "Chefia DEELT" e "Secretaria DEELT").
+- Laboratórios: confirmar coordenação e técnicos de todos; Circuitos e Analógica: disciplinas atendidas; Controle e Automação: lista de disciplinas e a sala de cada foto 360°; Industriais: equipamentos.
+- Tecnólogos (Automação, Eletrônica, Eletrotécnica, Energias Renováveis): confirmar colegiado, PPC e matriz curricular.
+- COEE, documentos: TCC — confirmar códigos ELT598/ATV600 e revisar a orientação; Estágio — código da atividade (ATVXXX) a definir; Extensão — texto de orientação a escrever; Atividades complementares — plano diz ATV075, site antigo dizia ATV100; Aproveitamento e Ênfase — vieram do site antigo, confirmar se ficam.
+- Área do Aluno: contato do NACE veio do site do DECSI; confirmar.
+- Pesquisa e Extensão: todo o conteúdo é fictício (marcado "(exemplo)" nos títulos); definir a fonte dos dados.
+Continuam no site, por serem valores e não avisos: "(a definir)" em itálico no rodapé/contatos (sala, telefone, horário, formulário de sugestões).

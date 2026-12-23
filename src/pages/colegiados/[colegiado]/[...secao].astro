@@ -33,7 +33,6 @@ const caminho = `colegiados/${c.slug}/${s.caminho}`;
       <details class="sanfona" id={cat.id}>
         <summary>{cat.rotulo}{cat.codigo && <span class="sanfona-codigo">{cat.codigo}</span>}</summary>
         <div class="sanfona-corpo">
-          {cat.wip && <p class="nota-wip">Em construção: {cat.wip}</p>}
           <p>{cat.orientacao}</p>
           <h3>Documentos</h3>
           <ListaPlanilha tipo="documentos" filtros={{ origem: c.sigla, categoria: cat.rotulo }} vazio="Nenhum documento nesta categoria." />

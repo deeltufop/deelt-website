@@ -14,7 +14,6 @@
  *   panoramas   [{ arquivo, rotulo }] quando houver mais de uma foto 360° (substitui "panorama")
  *   tour360     link externo opcional de visita 360°
  *   exemplo     nome do conjunto fictício de demonstração (src/data/laboratorio-*-exemplo.js)
- *   wip         o que falta conferir (faixa "Em construção" nas páginas do laboratório)
  *
  * Este arquivo não importa imagens para continuar legível pelo Node (menu e testes).
  */
@@ -27,8 +26,7 @@ export const laboratorios = [
       "O Laboratório de Circuitos Elétricos é o espaço em que os estudantes aprendem a utilizar equipamentos, instrumentos e ferramentas de corrente contínua e alternada.",
       "As práticas abordam as leis de circuitos, circuitos trifásicos, resposta em frequência, circuitos magneticamente acoplados e filtros passivos."
     ],
-    coordenador: "", tecnicos: "", documentos: [], foto: "imagem360-lab-circuitos.jpg", panorama: "imagem360-lab-circuitos.jpg", tour360: "",
-    wip: "Confirmar coordenação, técnicos e disciplinas atendidas."
+    coordenador: "", tecnicos: "", documentos: [], foto: "imagem360-lab-circuitos.jpg", panorama: "imagem360-lab-circuitos.jpg", tour360: ""
   },
   {
     tipo: "ensino", slug: "eletronica-analogica", nome: "Laboratório de Eletrônica Analógica", sala: "H302",
@@ -38,8 +36,7 @@ export const laboratorios = [
       "O laboratório conta com apoio técnico às aulas, à manutenção do espaço e ao atendimento de estudantes fora do horário das disciplinas."
     ],
     equipamentos: ["Fontes de alimentação ajustáveis", "Osciloscópios", "Multímetros", "Matrizes de contato (protoboards)", "Computadores", "Componentes eletrônicos diversos"],
-    coordenador: "", tecnicos: "", documentos: [], foto: "", panorama: "", tour360: "",
-    wip: "Confirmar coordenação, técnicos e disciplinas atendidas."
+    coordenador: "", tecnicos: "", documentos: [], foto: "", panorama: "", tour360: ""
   },
   {
     tipo: "ensino", slug: "controle-automacao", nome: "Laboratório de Controle e Automação", sala: "H204, H205 e H206",
@@ -54,8 +51,7 @@ export const laboratorios = [
     panoramas: [
       { arquivo: "imagem360-lab-controleA.jpg", rotulo: "Automação industrial (CLPs e planta Smar)" },
       { arquivo: "imagem360-lab-controleB.jpg", rotulo: "Linha de produção didática" }
-    ],
-    wip: "Confirmar coordenação, técnicos, lista de disciplinas e a sala de cada foto 360°."
+    ]
   },
   {
     tipo: "ensino", slug: "sistemas-eletricos-industriais", nome: "Laboratório de Sistemas Elétricos Industriais", sala: "H201",
@@ -65,8 +61,7 @@ export const laboratorios = [
       "As atividades incluem medições em corrente alternada trifásica, correção do fator de potência e estudos de qualidade de energia."
     ],
     disciplinas: ["Acionamentos Elétricos", "Máquinas Elétricas I", "Máquinas Elétricas II"],
-    coordenador: "", tecnicos: "", documentos: [], foto: "imagem360-lab-industriais.jpg", panorama: "imagem360-lab-industriais.jpg", tour360: "",
-    wip: "Confirmar coordenação, técnicos e equipamentos."
+    coordenador: "", tecnicos: "", documentos: [], foto: "imagem360-lab-industriais.jpg", panorama: "imagem360-lab-industriais.jpg", tour360: ""
   },
   {
     tipo: "ensino", slug: "radiofrequencia", nome: "Laboratório de Radiofrequência", sala: "H303",
@@ -77,8 +72,7 @@ export const laboratorios = [
     ],
     equipamentos: ["Geradores de sinais AM/FM", "Analisadores de espectro", "Multímetros de alta precisão", "Kit de antenas", "Gateway de comunicação LoRa"],
     disciplinas: ["Fundamentos de Comunicações", "Propagação de Ondas de Rádio", "Antenas e Propagação"],
-    coordenador: "", tecnicos: "", documentos: [], foto: "", panorama: "", tour360: "",
-    wip: "Confirmar coordenação e técnicos."
+    coordenador: "", tecnicos: "", documentos: [], foto: "", panorama: "", tour360: ""
   },
   {
     tipo: "ensino", slug: "processamento-sinais", nome: "Laboratório de Processamento de Sinais", sala: "H301",
@@ -89,8 +83,7 @@ export const laboratorios = [
     ],
     equipamentos: ["Computadores", "Osciloscópios", "Geradores de funções", "Placas de aquisição de dados National Instruments", "Câmara acústica", "Kits para sinais de voz, vídeo e biometria"],
     disciplinas: ["Sinais e Sistemas", "Fundamentos de Comunicações", "Processamento Digital de Sinais", "Disciplinas eletivas de Telecomunicações"],
-    coordenador: "", tecnicos: "", documentos: [], foto: "imagem360-lab-processamento-sinais.jpg", panorama: "imagem360-lab-processamento-sinais.jpg", tour360: "",
-    wip: "Confirmar coordenação e técnicos."
+    coordenador: "", tecnicos: "", documentos: [], foto: "imagem360-lab-processamento-sinais.jpg", panorama: "imagem360-lab-processamento-sinais.jpg", tour360: ""
   },
   {
     tipo: "ensino", slug: "eletronica-digital", nome: "Laboratório de Eletrônica Digital", sala: "H304",
@@ -103,7 +96,7 @@ export const laboratorios = [
     disciplinas: ["Princípios de Eletrônica Digital", "Microprocessadores e Microcontroladores", "Eletrônica Embarcada", "Eletivas: sistemas embarcados para controle, automação em tempo real, interfaceamento de sistemas e domótica"],
     coordenador: "Prof. Thainan Santos Theodoro", tecnicos: "Thiago e Diogo", documentos: [],
     foto: "imagem360-lab-digital-H304.jpg", panorama: "imagem360-lab-digital-H304.jpg", tour360: "",
-    exemplo: "digital", wip: ""
+    exemplo: "digital"
   }
 ];
 

@@ -30,13 +30,12 @@ export const secoesAluno = [
     id: "apoio-ao-estudante",
     titulo: "Apoio ao estudante",
     texto: "Auxílios, assistência estudantil e acolhimento. Se estiver passando por um momento difícil, você não precisa lidar com isso sozinho: procure o NACE ou converse com um professor de confiança.",
-    wip: "Contato do NACE veio do site do DECSI (mesmo campus); confirmar.",
     links: [
       { rotulo: "Site da PRACE", href: "http://www.prace.ufop.br/" },
       { rotulo: "Bolsas e auxílios da PRACE", href: "http://www.prace.ufop.br/assistencia-estudantil/bolsas-0" },
       { rotulo: "CVV: ligue 188 (gratuito, 24 horas)", href: "https://cvv.org.br/" }
     ],
-    contato: { titulo: "NACE no ICEA", linhas: ["Sala 104, bloco C", "Atendimento das 13h às 18h", "(31) 3852-8709"], wip: true }
+    contato: { titulo: "NACE no ICEA", linhas: ["Sala 104, bloco C", "Atendimento das 13h às 18h", "(31) 3852-8709"] }
   },
   {
     id: "estudo-e-ferramentas",

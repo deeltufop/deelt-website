@@ -31,7 +31,7 @@ const fatias = (curso.pizza ?? []).map((f) => {
   return fatia;
 });
 ---
-<Secao caminho={caminho} titulo={aba && abaId !== "visao-geral" ? `${curso.nome} · ${aba.rotulo}` : curso.nome} descricao={curso.resumo} wip={curso.wip}>
+<Secao caminho={caminho} titulo={aba && abaId !== "visao-geral" ? `${curso.nome} · ${aba.rotulo}` : curso.nome} descricao={curso.resumo}>
 
   {abaId === "visao-geral" && (
     <div class="curso">
@@ -158,7 +158,6 @@ const fatias = (curso.pizza ?? []).map((f) => {
 
   {abaId === "avaliacao" && (
     <div>
-      {avaliacaoEE.wip && <p class="nota-wip">Em construção: {avaliacaoEE.wip}</p>}
       <ul class="curso-numeros" aria-label="Indicadores do curso">
         {avaliacaoEE.indicadores.map((i) => (
           <li><strong>{i.valor}</strong><span>{i.rotulo}</span><small>{i.detalhe} · <a href={i.href}>{i.rotuloLink} ↗</a></small></li>

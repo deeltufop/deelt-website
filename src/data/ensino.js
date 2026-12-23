@@ -94,8 +94,7 @@ export const avaliacaoEE = {
   links: [
     { rotulo: "Consulta de cursos no e-MEC", href: "http://emec.mec.gov.br/" },
     { rotulo: "Relatórios do Inep", href: "http://inep.gov.br/web/guest/relatorios" }
-  ],
-  wip: ""
+  ]
 };
 
 /* Engenharia Elétrica › Bolsas (fonte: deelt.ufop.br/bolsas-na-graduação). Valem para todos os cursos. */
@@ -181,6 +180,5 @@ export const posGraduacao = {
     { rotulo: "Corpo docente", href: "https://ppgee.ufop.br/corpo-docente" },
     { rotulo: "Estrutura curricular", href: "https://ppgee.ufop.br/estrutura-curricular" },
     { rotulo: "Perguntas frequentes", href: "https://ppgee.ufop.br/perguntas-frequentes" }
-  ],
-  wip: ""
+  ]
 };

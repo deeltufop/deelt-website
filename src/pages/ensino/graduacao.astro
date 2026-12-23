@@ -14,7 +14,7 @@ const dado = (c, rotulo) => c.dados.find((d) => d.rotulo === rotulo);
         <h2>{c.nome}</h2>
         <p>{c.resumo}</p>
         <ul class="card-curso-dados">
-          {["Duração", "Turno"].map((r) => dado(c, r)).filter((d) => d && !d.wip).map((d) => <li>{d.valor}</li>)}
+          {["Duração", "Turno"].map((r) => dado(c, r)).filter(Boolean).map((d) => <li>{d.valor}</li>)}
         </ul>
         <span class="link-seta">Conhecer o curso →</span>
       </a>

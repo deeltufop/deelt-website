@@ -7,12 +7,11 @@
 import Secao from "../layouts/Secao.astro";
 import Pessoas from "../modelos/Pessoas.astro";
 import Laboratorios from "../modelos/Laboratorios.astro";
-import EmConstrucao from "../modelos/EmConstrucao.astro";
 import AreaAluno from "../modelos/AreaAluno.astro";
 import { paginas, navegacao } from "../config/navegacao.js";
 import { href } from "../scripts/caminhos.js";
 
-const modelos = { pessoas: Pessoas, laboratorios: Laboratorios, emConstrucao: EmConstrucao, areaAluno: AreaAluno };
+const modelos = { pessoas: Pessoas, laboratorios: Laboratorios, areaAluno: AreaAluno };
 
 export function getStaticPaths() {
   const comModelo = paginas.filter((p) => p.modelo).map((p) => ({

@@ -14,8 +14,6 @@
   --fundo: #f8f7f5;
   --superficie: #f2f0ec;
   --linha: #e4e1dc;
-  --wip-fundo: #fff6d6;
-  --wip-borda: #e0b52a;
   --area-telecomunicacoes: #c9c9ff;
   --area-potencia: #7ff5f5;
   --area-controle: #ff9955;
@@ -81,16 +79,13 @@ main { min-height: 55vh; }
 .etiqueta-restrito { background: #ececf1; color: #44434f; }
 .card-meta { margin: 0; color: var(--suave); font-size: .8rem; }
 .subtitulo { margin: 34px 0 14px; font-size: 1.5rem; }
-.secao-titulo + .subtitulo, .em-construcao + .subtitulo { margin-top: 0; }
+.secao-titulo + .subtitulo { margin-top: 0; }
 .texto-apoio { color: var(--suave); }
 .texto-corrido { max-width: none; }
 .texto-corrido p { color: #45444d; }
 .texto-orgao { margin: -4px 0 16px; }
 
 /* Em construção */
-.em-construcao { display: flex; gap: 10px; align-items: baseline; margin: 0 0 22px; padding: 11px 14px; border: 1px dashed var(--wip-borda); border-radius: var(--raio); background: var(--wip-fundo); color: #5d4604; font-size: .85rem; }
-.em-construcao strong { flex: 0 0 auto; padding: 1px 8px; border-radius: 3px; background: var(--wip-borda); color: #2d2300; font-size: .7rem; letter-spacing: .05em; text-transform: uppercase; }
-.nota-wip { padding: 7px 10px; border-left: 3px solid var(--wip-borda); background: var(--wip-fundo); color: #5d4604; font-size: .82rem; }
 .valor-pendente { color: #8a6a12; font-style: italic; }
 
 /* ---------- Páginas internas ---------- */

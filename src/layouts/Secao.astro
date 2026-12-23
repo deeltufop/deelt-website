@@ -4,7 +4,6 @@
  * Tudo derivado do mapa do site a partir do "caminho" da página.
  */
 import Base from "./Base.astro";
-import EmConstrucao from "../components/EmConstrucao.astro";
 import { localizar } from "../config/navegacao.js";
 import { href } from "../scripts/caminhos.js";
 
@@ -12,12 +11,10 @@ interface Props {
   caminho: string;
   titulo?: string;
   descricao?: string;
-  wip?: string;
 }
 const { caminho } = Astro.props;
 const { grupo, pagina, subpagina, aba } = localizar(caminho);
 const titulo = Astro.props.titulo ?? (subpagina ? subpagina.rotulo : aba ? `${pagina.rotulo} · ${aba.rotulo}` : pagina.rotulo);
-const wip = Astro.props.wip ?? pagina.wip;
 const paginaDasAbas = subpagina ?? pagina;
 const migalhas = [
   { rotulo: "Início", caminho: "" },
@@ -63,7 +60,6 @@ const lateral = grupo.filhos ?? [];
           <h1>{titulo}</h1>
           {Astro.props.descricao && <p>{Astro.props.descricao}</p>}
         </header>
-        {wip && <EmConstrucao>{wip}</EmConstrucao>}
         <slot />
       </div>
     </div>
