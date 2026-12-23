@@ -1,0 +1,97 @@
+---
+/*
+ * Maquete 3D do ICEA. É o único ponto do site que conhece a maquete.
+ * O arquivo vem de "maquete" em src/config/site.js e só é baixado quando a pessoa chega perto dele.
+ * Nomes, ambientes e tour ficam no projeto da maquete (src/dados.js), não aqui.
+ *
+ *   <Maquete3D />              vista geral
+ *   <Maquete3D tour />         já abre no tour
+ *   <Maquete3D bloco="H" />    já abre num bloco
+ *   <Maquete3D lista />        mostra embaixo o que fica em cada bloco (clicar leva a câmera até ele)
+ *   links={{ H: { rotulo: "…", interno: "departamento/…/" } }}   link do site no item de um bloco da lista
+ */
+import { site } from "../config/site.js";
+import { href } from "../scripts/caminhos.js";
+
+type Bloco = "A" | "B" | "C" | "D" | "E" | "F" | "H";
+interface Props {
+  bloco?: Bloco;
+  tour?: boolean;
+  lista?: boolean;
+  links?: Partial<Record<Bloco, { rotulo: string; interno: string }>>;
+}
+const { bloco, tour = false, lista = false, links = {} } = Astro.props;
+const arquivo = site.maquete.href ?? href(site.maquete.interno);
+const linksProntos = Object.fromEntries(Object.entries(links).map(([id, l]) => [id, { rotulo: l.rotulo, href: href(l.interno) }]));
+---
+<div class="maquete" data-maquete data-arquivo={arquivo} data-bloco={bloco} data-tour={tour ? "" : undefined} data-links={JSON.stringify(linksProntos)}>
+  <div class="maquete-quadro" data-maquete-quadro>
+    <p class="maquete-estado" data-maquete-estado role="status">Carregando a maquete 3D…</p>
+  </div>
+  <noscript><p class="texto-apoio">A maquete 3D precisa de JavaScript.</p></noscript>
+  {lista && <section data-maquete-lista hidden>
+    <h2 class="subtitulo">O que fica em cada bloco</h2>
+    <ul class="maquete-blocos"></ul>
+  </section>}
+</div>
+<script>
+  type Bloco = { id: string; nome: string; ambientes: { nome: string; andar: string }[] };
+  type Elemento = HTMLElement & { maquete?: { mostrar?: (id: string) => void } };
+
+  const arquivos = new Map<string, Promise<void>>();
+  const carregar = (src: string) => {
+    if (!arquivos.has(src)) arquivos.set(src, new Promise((ok, falha) => {
+      const s = Object.assign(document.createElement("script"), { src, onload: () => ok(), onerror: () => falha(new Error(`Não carregou: ${src}`)) });
+      document.head.append(s);
+    }));
+    return arquivos.get(src)!;
+  };
+  const criar = <K extends keyof HTMLElementTagNameMap>(tag: K, props: Partial<HTMLElementTagNameMap[K]>, ...filhos: (Node | string)[]) => {
+    const el = Object.assign(document.createElement(tag), props);
+    el.append(...filhos);
+    return el;
+  };
+
+  async function montar(raiz: HTMLElement) {
+    const quadro = raiz.querySelector<HTMLElement>("[data-maquete-quadro]")!;
+    const estado = raiz.querySelector<HTMLElement>("[data-maquete-estado]")!;
+    try {
+      await carregar(raiz.dataset.arquivo!);
+      const maquete = document.createElement("icea-3d") as Elemento;
+      if (raiz.dataset.tour !== undefined) maquete.setAttribute("tour", "");
+      if (raiz.dataset.bloco) maquete.setAttribute("bloco", raiz.dataset.bloco);
+      quadro.append(maquete);
+      estado.hidden = true;
+      listar(raiz, maquete);
+    } catch (erro) {
+      console.error("Maquete 3D:", erro);
+      estado.hidden = false;
+      estado.textContent = "Não foi possível carregar a maquete 3D. Tente recarregar a página.";
+    }
+  }
+
+  function listar(raiz: HTMLElement, maquete: Elemento) {
+    const secao = raiz.querySelector<HTMLElement>("[data-maquete-lista]");
+    const blocos = (window as unknown as { ICEA3D?: { blocos?: Bloco[] } }).ICEA3D?.blocos;
+    if (!secao || !blocos?.length) return;
+    const links: Record<string, { rotulo: string; href: string }> = JSON.parse(raiz.dataset.links || "{}");
+    secao.querySelector("ul")!.replaceChildren(...blocos.map((b) => {
+      const botao = criar("button", { type: "button", className: "botao-link" }, b.nome);
+      botao.addEventListener("click", () => {
+        maquete.maquete?.mostrar?.(b.id);
+        maquete.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      });
+      const ambientes = b.ambientes.map((a) => (a.andar ? `${a.nome} – ${a.andar}` : a.nome)).join(" · ");
+      const link = links[b.id];
+      return criar("li", {}, botao, criar("span", {}, ambientes), ...(link ? [criar("a", { href: link.href, className: "link-seta" }, `${link.rotulo} →`)] : []));
+    }));
+    secao.hidden = false;
+  }
+
+  const perto = new IntersectionObserver((itens) => itens.forEach((i) => {
+    if (!i.isIntersecting) return;
+    perto.unobserve(i.target);
+    montar(i.target as HTMLElement);
+  }), { rootMargin: "300px" });
+  document.querySelectorAll<HTMLElement>("[data-maquete]").forEach((m) => perto.observe(m));
+</script>

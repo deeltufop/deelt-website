@@ -856,3 +856,17 @@ img.laboratorio-sobre-foto, .laboratorio-sobre-foto img { display: block; width:
   .tcc-pitch span { inset: auto 4px 4px; padding: 2px 4px; font-size: .62rem; white-space: nowrap; }
 }
 .lista-recursos span { text-align: left; hyphens: manual; }
+
+/* ---------- Maquete 3D do campus (components/Maquete3D.astro) ---------- */
+.maquete { --icea-cor: var(--vinho); }
+.maquete-quadro { position: relative; height: clamp(420px, 62vh, 600px); overflow: hidden; border: 1px solid var(--linha); border-radius: var(--raio); background: #dfe7ea; }
+.maquete-quadro icea-3d { height: 100%; }
+.maquete-estado { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 20px; color: var(--suave); text-align: center; }
+.maquete-blocos { display: grid; margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--linha); }
+.maquete-blocos li { display: grid; grid-template-columns: 90px minmax(0, 1fr) auto; gap: 4px 16px; align-items: baseline; padding: 10px 0; border-bottom: 1px solid var(--linha); }
+.maquete-blocos .botao-link { text-align: left; }
+.maquete-blocos .link-seta { margin-top: 0; }
+@media (max-width: 760px) {
+  .maquete-blocos li { grid-template-columns: 80px minmax(0, 1fr); }
+  .maquete-blocos .link-seta { grid-column: 2; }
+}

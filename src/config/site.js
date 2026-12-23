@@ -27,6 +27,10 @@ export const site = {
     atendimento: { texto: "horário de atendimento (a definir)", wip: true }
   },
 
+  // Maquete 3D do ICEA (projeto à parte). "interno" = arquivo em public/; quando ela tiver endereço próprio,
+  // troque por href: "https://…/dist/icea3d.js" e apague a cópia em public/maquete/.
+  maquete: { interno: "maquete/icea3d.js" },
+
   // Barra preta do topo (wireframe "Início")
   linksTopo: [
     { rotulo: "Minha UFOP", href: "https://minha.ufop.br/" },

@@ -42,6 +42,7 @@ export const navegacao = [
     id: "departamento", rotulo: "Departamento", caminho: "departamento/",
     filhos: [
       { id: "historia", rotulo: "História", caminho: "departamento/historia/", fonte: "estatico" },
+      { id: "campus", rotulo: "Campus", caminho: "departamento/campus/", fonte: "estatico" },
       { id: "chefia-secretaria", rotulo: "Chefia e secretaria", caminho: "departamento/chefia-e-secretaria/", fonte: "planilha" },
       { id: "tecnicos", rotulo: "Técnicos", caminho: "departamento/tecnicos/", fonte: "planilha",
         modelo: "pessoas", props: { vinculo: "Técnico", titulo: "Equipe técnica e administrativa" } },

@@ -68,6 +68,7 @@ npm run planilha:baixar  # baixa a cópia da planilha do Google para public/dado
 | Cores e visual | `src/styles/global.css` |
 | Cores e nomes das áreas dos docentes | variáveis `--area-*` em `src/styles/global.css` e nomes em `src/config/areas-docentes.js` |
 | Laboratórios (criar um novo, descrição, equipamentos, responsáveis, documentos) | `src/data/laboratorios.js`: um registro por laboratório; com `slug`, as abas são geradas sozinhas (dados fixos até existir aba na planilha) |
+| Maquete 3D do campus (blocos, ambientes, tour) | projeto da maquete (`src/dados.js` de lá); depois copie o `dist/icea3d.js` dele para `public/maquete/`. O endereço do arquivo fica em `maquete`, em `src/config/site.js`; o componente é `src/components/Maquete3D.astro` |
 | Alternar cards/linhas | `src/components/AlternarVisualizacao.astro` + regras `[data-visualizacao="linhas"]` em `global.css` |
 | Cards das listas (notícia, pessoa, documento…) | `src/scripts/listas.js` |
 

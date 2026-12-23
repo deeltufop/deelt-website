@@ -1,0 +1,19 @@
+---
+/* Departamento › Campus. Maquete 3D do ICEA e endereço (src/config/site.js). */
+import Secao from "../../layouts/Secao.astro";
+import Maquete3D from "../../components/Maquete3D.astro";
+import { site } from "../../config/site.js";
+import { href } from "../../scripts/caminhos.js";
+---
+<Secao caminho="departamento/campus/" descricao="Conheça os blocos do ICEA em 3D: arraste para girar, clique num bloco ou siga o tour.">
+  <Maquete3D lista links={{ H: { rotulo: "Conheça os laboratórios", interno: "departamento/infraestrutura/" } }} />
+
+  <h2 class="subtitulo">Como chegar</h2>
+  <section class="card-topico">
+    <address>{site.instituto}<br />{site.endereco.linhas.map((l) => <>{l}<br /></>)}</address>
+    <p class="historia-links">
+      <a class="link-seta" href={site.endereco.mapaLink}>Abrir no mapa ↗</a>
+      <a class="link-seta" href={href("contatos/")}>Contatos do departamento →</a>
+    </p>
+  </section>
+</Secao>
