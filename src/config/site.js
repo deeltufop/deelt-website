@@ -53,20 +53,33 @@ export const site = {
     { rotulo: "Formulários", descricao: "Todos os formulários do colegiado", interno: "colegiados/coee/formularios/", icone: "formularios" },
     { rotulo: "Manual do aluno", descricao: "Orientações da UFOP", href: "https://www.prograd.ufop.br/sites/default/files/manual_do_aluno.pdf", icone: "manual" },
     { rotulo: "Bolsas e auxílios", descricao: "Bolsas e assistência estudantil", interno: "ensino/graduacao/engenharia-eletrica/bolsas/", icone: "bolsas" },
-    { rotulo: "Moodle", descricao: "Ambiente virtual", href: "", wip: true, icone: "moodle" },
+    { rotulo: "Moodle", descricao: "Ambiente virtual", href: "https://moodlepresencial.ufop.br/", icone: "moodle" },
     { rotulo: "Calendário acadêmico", descricao: "Datas do ano letivo (Prograd)", href: "https://prograd.ufop.br/calendario-academico", icone: "calendario" }
   ],
 
-  // Painel de destaque do Início (no wireframe era o banner "Tecnólogos", que é só referência).
+  // Painel de destaque do Início: por enquanto, os cursos superiores de tecnologia (lista vem de src/config/cursos.js).
+  // Arte própria a definir depois.
   destaque: {
-    rotulo: "Destaque",
-    titulo: "Engenharia Elétrica no ICEA",
-    texto: "Formação em sistemas de energia, eletrônica, controle e automação, em João Monlevade.",
+    rotulo: "Novos cursos no ICEA",
+    titulo: "Cursos superiores de tecnologia",
+    texto: "Públicos, gratuitos e presenciais, com diploma de nível superior em 3 anos e muita prática em laboratório.",
     interno: "ensino/graduacao/",
-    rotuloLink: "Conheça o curso",
-    wip: "Definir o que vai no destaque (banner fixo, campanha, notícia em destaque…)."
+    rotuloLink: "Conheça os cursos"
   },
 
-  // Carrossel do Início: fotos dos laboratórios/ICEA. Vazio = mostra espaço reservado.
-  carrossel: []
+  // Carrossel do Início: fotos do ICEA em src/assets/icea/ (a subpasta nao-usar fica de fora).
+  // posicao = ponto da foto que fica no centro do corte (CSS object-position), para o enquadramento no celular.
+  carrossel: [
+    { arquivo: "IA-ICEA-004.png", alt: "Vista aérea do campus do ICEA, em João Monlevade", posicao: "50% 55%" },
+    { arquivo: "IA-ICEA-001.png", alt: "Prédio do ICEA com o bloco circular", posicao: "60% 55%" },
+    { arquivo: "IA-ICEA-002.png", alt: "Passarela entre os blocos do ICEA, com palmeiras", posicao: "50% 60%" },
+    { arquivo: "IA-ICEA-006.png", alt: "Entrada envidraçada de um dos blocos do ICEA", posicao: "45% 55%" },
+    { arquivo: "IA-ICEA-008.png", alt: "Rua interna do campus ao pôr do sol", posicao: "60% 60%" },
+    { arquivo: "IA-ICEA-007.png", alt: "Pátio interno do ICEA ao anoitecer, com a cidade ao fundo", posicao: "50% 62%" },
+    { arquivo: "ICEA-003.webp", alt: "Vista aérea dos prédios do ICEA e da serra", posicao: "40% 60%" },
+    { arquivo: "IA-ICEA-005.png", alt: "Vista aérea panorâmica dos blocos do ICEA", posicao: "55% 50%" },
+    { arquivo: "ICEA-009.webp", alt: "Área de convivência com mesas, entre os blocos", posicao: "40% 65%" },
+    { arquivo: "ICEA-010.webp", alt: "Corredor coberto ao lado do pátio", posicao: "50% 60%" },
+    { arquivo: "ICEA-011.webp", alt: "Rampa de acesso a um dos blocos do ICEA ao entardecer", posicao: "55% 60%" }
+  ]
 };

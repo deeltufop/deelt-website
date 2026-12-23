@@ -1,0 +1,61 @@
+---
+/*
+ * Carrossel de fotos do Início (lista em site.carrossel; arquivos em src/assets/icea/).
+ * As fotos são convertidas para WebP em três larguras no build (as originais têm vários MB).
+ * Troca sozinho a cada 6 s, pausa com o mouse em cima ou com foco, e não anda se o sistema pede menos movimento.
+ */
+import { getImage } from "astro:assets";
+import { site } from "../config/site.js";
+const arquivos = import.meta.glob("../assets/icea/*.{png,jpg,jpeg,webp}", { eager: true, import: "default" });
+const fotos = await Promise.all(site.carrossel.map(async (f) => {
+  const original = arquivos[`../assets/icea/${f.arquivo}`];
+  if (!original) throw new Error(`Foto do carrossel não encontrada em src/assets/icea/: "${f.arquivo}"`);
+  const img = await getImage({ src: original, format: "webp", widths: [640, 1024, 1600], sizes: "(max-width: 760px) 100vw, 640px", quality: 78 });
+  return { ...f, src: img.src, srcset: img.srcSet.attribute };
+}));
+---
+<div class="carrossel" role="region" aria-roledescription="carrossel" aria-label="Fotos do ICEA" data-carrossel>
+  {fotos.map((f, i) => (
+    <img src={f.src} srcset={f.srcset} sizes="(max-width: 760px) 100vw, 640px" alt={f.alt} style={`object-position: ${f.posicao}`}
+      loading={i === 0 ? "eager" : "lazy"} decoding="async" class:list={{ ativa: i === 0 }} aria-hidden={i === 0 ? undefined : "true"} />
+  ))}
+  {fotos.length > 1 && <>
+    <button type="button" class="carrossel-seta carrossel-anterior" aria-label="Foto anterior" data-anterior>‹</button>
+    <button type="button" class="carrossel-seta carrossel-proxima" aria-label="Próxima foto" data-proxima>›</button>
+    <div class="carrossel-pontos">
+      {fotos.map((f, i) => <button type="button" aria-label={`Foto ${i + 1} de ${fotos.length}`} aria-current={i === 0 ? "true" : undefined} data-ponto={i}></button>)}
+    </div>
+  </>}
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>("[data-carrossel]").forEach((raiz) => {
+    const fotos = [...raiz.querySelectorAll<HTMLImageElement>("img")];
+    const pontos = [...raiz.querySelectorAll<HTMLButtonElement>("[data-ponto]")];
+    if (fotos.length < 2) return;
+    let atual = 0;
+    let pausado = false;
+    function mostrar(n: number) {
+      atual = (n + fotos.length) % fotos.length;
+      fotos.forEach((f, i) => { f.classList.toggle("ativa", i === atual); f.toggleAttribute("aria-hidden", i !== atual); });
+      pontos.forEach((p, i) => p.toggleAttribute("aria-current", i === atual));
+      fotos[(atual + 1) % fotos.length].loading = "eager"; // já carrega a próxima
+    }
+    raiz.querySelector("[data-anterior]")?.addEventListener("click", () => mostrar(atual - 1));
+    raiz.querySelector("[data-proxima]")?.addEventListener("click", () => mostrar(atual + 1));
+    pontos.forEach((p, i) => p.addEventListener("click", () => mostrar(i)));
+    // Arrastar com o dedo no celular.
+    let x0: number | null = null;
+    raiz.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+    raiz.addEventListener("touchend", (e) => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) mostrar(atual + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+    ["mouseenter", "focusin"].forEach((ev) => raiz.addEventListener(ev, () => { pausado = true; }));
+    ["mouseleave", "focusout"].forEach((ev) => raiz.addEventListener(ev, () => { pausado = false; }));
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setInterval(() => { if (!pausado && !document.hidden) mostrar(atual + 1); }, 6000);
+    }
+  });
+</script>

@@ -2,11 +2,12 @@
 import Base from "../layouts/Base.astro";
 import ListaPlanilha from "../components/ListaPlanilha.astro";
 import AcessoRapido from "../components/AcessoRapido.astro";
-import EmConstrucao from "../components/EmConstrucao.astro";
+import Carrossel from "../components/Carrossel.astro";
 import { site } from "../config/site.js";
 import { href } from "../scripts/caminhos.js";
-import circuito from "../assets/images/circuito.svg";
+import { cursos, caminhoCurso } from "../config/cursos.js";
 const d = site.destaque;
+const tecnologos = cursos.filter((c) => c.grau === "Tecnólogo");
 ---
 <Base titulo="Início">
   <div class="container inicio">
@@ -15,15 +16,13 @@ const d = site.destaque;
         <p class="sobretitulo">{d.rotulo}</p>
         <h1>{d.titulo}</h1>
         <p>{d.texto}</p>
+        <ul class="destaque-cursos">
+          {tecnologos.map((c) => <li><a href={href(caminhoCurso(c))}>{c.rotulo}</a></li>)}
+        </ul>
         <a class="botao" href={href(d.interno)}>{d.rotuloLink} →</a>
       </div>
-      <div class="carrossel" aria-roledescription="carrossel" aria-label="Fotos dos laboratórios e do ICEA">
-        {site.carrossel.length
-          ? site.carrossel.map((f, i) => <img src={f.src} alt={f.alt} hidden={i > 0} />)
-          : <div class="carrossel-vazio" style={`background-image:url(${circuito.src})`}><span>Carrossel de fotos dos laboratórios e do ICEA (fotos a definir)</span></div>}
-      </div>
+      <Carrossel />
     </section>
-    {d.wip && <EmConstrucao>{d.wip} Fotos do carrossel a escolher.</EmConstrucao>}
 
     <div class="inicio-colunas">
       <section>

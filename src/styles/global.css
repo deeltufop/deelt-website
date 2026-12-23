@@ -312,10 +312,20 @@ main { min-height: 55vh; }
 .destaque h1 { margin-bottom: 10px; font-size: clamp(1.8rem, 3vw, 2.5rem); }
 .destaque p:not(.sobretitulo) { margin-bottom: 18px; color: #e2e1e6; }
 .destaque .botao { align-self: flex-start; }
-.carrossel { overflow: hidden; min-height: 270px; border-radius: 12px; background: var(--grafite); }
-.carrossel img { width: 100%; height: 100%; object-fit: cover; }
-.carrossel-vazio { display: grid; height: 100%; min-height: 270px; place-items: end start; padding: 16px; background-size: cover; background-position: center; }
-.carrossel-vazio span { padding: 6px 10px; border-radius: 4px; background: #000a; color: #fff; font-size: .8rem; }
+.destaque-cursos { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 20px; padding: 0; list-style: none; }
+.destaque-cursos a { display: inline-block; padding: 6px 12px; border: 1px solid #ffffff40; border-radius: 20px; color: #fff; font-size: .85rem; font-weight: 700; text-decoration: none; }
+.destaque-cursos a:hover { border-color: var(--ouro); color: var(--ouro); }
+.carrossel { position: relative; overflow: hidden; min-height: 320px; border-radius: 12px; background: var(--grafite); }
+.carrossel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .8s ease; }
+.carrossel img.ativa { opacity: 1; }
+.carrossel-seta { position: absolute; top: 50%; z-index: 1; display: grid; width: 40px; height: 40px; place-items: center; padding: 0 0 3px; border: 0; border-radius: 50%; background: #0000008c; color: #fff; font-size: 1.7rem; line-height: 1; cursor: pointer; transform: translateY(-50%); opacity: 0; transition: opacity .2s; }
+.carrossel:hover .carrossel-seta, .carrossel-seta:focus-visible { opacity: 1; }
+.carrossel-anterior { left: 10px; }
+.carrossel-proxima { right: 10px; }
+.carrossel-pontos { position: absolute; right: 0; bottom: 10px; left: 0; z-index: 1; display: flex; justify-content: center; gap: 6px; }
+.carrossel-pontos button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: #ffffff80; cursor: pointer; }
+.carrossel-pontos button[aria-current] { width: 20px; border-radius: 4px; background: #fff; }
+@media (prefers-reduced-motion: reduce) { .carrossel img { transition: none; } }
 .inicio-colunas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 30px; }
 .titulo-bloco { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--linha); }
 .titulo-bloco h2 { margin: 0; font-size: 1.6rem; }
@@ -697,7 +707,8 @@ main { min-height: 55vh; }
   .acesso-rapido { grid-template-columns: minmax(0, 1fr); }
   .grade-pessoas { grid-template-columns: minmax(0, 1fr); }
   .rodape-grade { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .carrossel, .carrossel-vazio { min-height: 180px; }
+  .carrossel { min-height: 0; aspect-ratio: 4 / 3; }
+  .carrossel-seta { opacity: 1; width: 34px; height: 34px; font-size: 1.4rem; }
   .faixa-ufop-linha { font-size: .7rem; }
   .faixa-ufop nav { gap: 12px; white-space: nowrap; }
   .card-pessoa { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 14px; align-items: start; padding: 14px; text-align: left; }

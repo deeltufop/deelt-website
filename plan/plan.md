@@ -273,3 +273,8 @@ Cada etapa termina com o site rodando (`npm run build` sem erro) e é revisada a
 - IC e extensão têm inicio/fim (datas, nunca texto); "Em andamento", "A iniciar" e "Encerrado" são calculados no build (src/scripts/periodo.js). A página abre com as atuais; as encerradas ficam num bloco recolhido por ano de término, com busca e filtro.
 - TCCs: só TCC 2 (o TCC 1 é proposta e não entra), por ano; pitch de 1 min e link do Repositório Institucional opcionais.
 - TCCs e Publicações podem crescer muito: anos recolhidos (só o mais recente aberto) + filtro (ano, orientador/tipo) e busca, sem paginação (src/scripts/filtro-anos.js).
+
+## Início (23/12/2026)
+- Destaque: cursos superiores de tecnologia (lista tirada de src/config/cursos.js, grau "Tecnólogo"). Arte própria a definir depois.
+- Carrossel: 11 fotos de src/assets/icea/ (a subpasta nao-usar fica de fora), listadas em site.carrossel com texto alternativo e ponto de enquadramento. Convertidas para WebP em 3 larguras no build. Troca a cada 6 s, setas, pontos e arrastar no celular; pausa com mouse/foco e respeita "reduzir movimento".
+- Moodle no acesso rápido: https://moodlepresencial.ufop.br/
