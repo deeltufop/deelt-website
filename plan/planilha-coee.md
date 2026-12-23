@@ -99,3 +99,43 @@ Falta:
 1. Quatro abas: `integrantes`, `reunioes`, `documentos` e `atendimento`.
 2. Os dados são copiados a cada push. Só `reunioes` é lida ao vivo, e só quando houver ID do Google.
 3. Página Atendimento própria em Colegiados › COEE.
+
+## 7. Ideia para propor à Naira: formulário do TCC (não implementar ainda)
+
+**Situação:** ideia de Thainan, de 23/12/2026. Primeiro propor e conversar com a Naira; só depois implementar.
+
+**Problema:** hoje cada orientador manda por e-mail à secretaria a carta de aceite, a data da banca e os demais dados do TCC, e ela repassa tudo à mão.
+
+**Proposta:** um formulário do Google sempre aberto. O professor preenche, os dados caem numa planilha e o site publica as bancas a partir dela.
+
+```
+Professor → Formulário → Planilha de respostas (PRIVADA, da secretaria)
+                              ↓ a Naira confere e marca "publicar = sim"
+                         Aba "bancas" da planilha do COEE (PÚBLICA, só o que pode aparecer)
+                              ↓
+                         Site: Colegiados › COEE
+```
+
+**O que o formulário pediria** (Resolução COEE nº 28/2022). A primeira pergunta escolhe o tipo de envio:
+
+| Envio | Dados | Prazo na resolução |
+|---|---|---|
+| Carta de aceite | aluno, orientador, coorientador, tema, carta em PDF | até o 15º dia útil do semestre da matrícula em ELT598 (art. 10) |
+| Banca (ELT598 ou ATV600) | aluno, título, membros com titulação e instituição, data, hora, sala ou link do Meet | pelo menos uma semana antes (art. 27) |
+| Documentos após a defesa | ELT598: Anexo III. ATV600: ata e comprovante do BDTCC | ELT598: até o fim da semana de exames especiais (art. 11). ATV600: a resolução não fixa prazo para esse envio |
+
+Orientador, sala, etapa, data e hora em lista ou campo próprio, nunca em texto livre.
+
+**Cuidados**
+- As respostas ficam em **outro arquivo**, não em outra aba: quem tem o link de uma planilha pública consegue ler todas as abas. E-mails, cartas, atas e notas nunca vão para a planilha pública.
+- Nada é publicado sem a conferência da secretaria.
+
+**A combinar com a Naira e o Colegiado**
+1. Ela quer trocar o e-mail pelo formulário? Quais dados pede hoje além destes?
+2. A resolução manda enviar por e-mail institucional ao COEE (arts. 7, 8, 11, 27 e 35). O formulário substitui o e-mail ou é preciso mudar a norma? Uma saída é o formulário mandar uma cópia para coee@ufop.edu.br.
+3. Quem é o dono do formulário? O ideal é a conta do COEE, para não depender de uma pessoa. Conferir se o envio de arquivos funciona para todos os professores.
+4. O que aparece no site: só as próximas bancas ou também as anteriores? O nome do aluno aparece?
+5. A planilha atual "TCCs em desenvolvimento e divulgação das bancas" deixa de existir?
+6. Bancas ao vivo, como as reuniões, ou copiadas a cada push? Como a data chega com só uma semana de antecedência, ao vivo parece melhor.
+
+**Depois, se for aprovado:** formulário e planilha de respostas → aba `bancas` no esquema (`planilha-colegiado.js`) → lista de próximas bancas no site → teste com um ou dois professores → aviso a todos. As defesas de ATV600 já realizadas também podem alimentar Pesquisa e Extensão › TCCs, hoje com dados fictícios.

@@ -149,6 +149,9 @@ O Google Docs serve para redação e exportação. A secretaria acrescenta o cab
 - [ ] Aba `catalogo`: validar as colunas propostas (IC, grupos, publicações, editais, projetos, links), ou separar em abas próprias.
 - [ ] Fotos das pessoas: pasta pública no Drive? É preciso converter o link do Drive em link direto de imagem.
 
+**Conversar com a secretaria**
+- [ ] Propor à Naira o formulário contínuo do TCC (carta de aceite, bancas e documentos) no lugar dos e-mails. Só implementar depois da conversa. Esquema em [planilha-coee.md](./planilha-coee.md), seção 7.
+
 **Publicação**
 - [x] Endereço previsto: [deeltufop/deelt-website](https://github.com/deeltufop/deelt-website), https://deeltufop.github.io/deelt-website/.
 - [ ] Quem mantém a planilha e quem tem acesso de edição.
