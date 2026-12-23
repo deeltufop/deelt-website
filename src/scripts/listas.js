@@ -44,14 +44,7 @@ const card = {
       <a href="${esc(d.link)}">${esc(d.titulo)}</a>
       <span class="item-documento-info">${esc(d.tipo)}${d.acesso === "Requer conta UFOP" ? ' · <span class="etiqueta etiqueta-restrito">Requer conta UFOP</span>' : ""}</span>
       ${d.descricao ? `<p>${esc(d.descricao)}</p>` : ""}
-    </li>`,
-
-  catalogo: (c) => `
-    <article class="card-catalogo">
-      <h3>${c.link ? `<a href="${esc(c.link)}">${esc(c.titulo)}</a>` : esc(c.titulo)}</h3>
-      ${c.descricao ? `<p>${esc(c.descricao)}</p>` : ""}
-      <p class="card-meta">${[c.responsavel, c.ano, c.prazo ? `Prazo: ${dataCurta(c.prazo)}` : ""].filter(Boolean).map(esc).join(" · ")}</p>
-    </article>`
+    </li>`
 };
 
 /* ---------- Tipos de lista ---------- */
@@ -154,11 +147,6 @@ const tipos = {
   documentos: async ({ filtros }) => {
     const linhas = filtrar(await carregarAba("documentos"), filtros).sort((a, b) => a.titulo.localeCompare(b.titulo, "pt-BR"));
     return { html: linhas.map(card.documentos).join(""), total: linhas.length, classe: "lista-documentos", tag: "ul" };
-  },
-
-  catalogo: async ({ filtros }) => {
-    const linhas = filtrar(await carregarAba("catalogo"), filtros).sort((a, b) => (b.ano || "").localeCompare(a.ano || ""));
-    return { html: linhas.map(card.catalogo).join(""), total: linhas.length, classe: "grade-catalogo" };
   }
 };
 

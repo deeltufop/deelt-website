@@ -6,6 +6,8 @@ import { historiaTexto, marcosHistoria, categoriasHistoria } from "../../data/hi
 import { cursos } from "../../config/cursos.js";
 import { laboratorios } from "../../data/laboratorios.js";
 import { href } from "../../scripts/caminhos.js";
+import MapaMinas from "../../components/MapaMinas.astro";
+import { fatosCampus, ondeEstamos } from "../../data/mapa-minas.js";
 
 const inicial = Math.max(0, marcosHistoria.findIndex((m) => m.categoria === "departamento"));
 const numeros = [
@@ -16,6 +18,10 @@ const numeros = [
 ];
 ---
 <Secao caminho="departamento/historia/" descricao="De um curso criado em 2009 a um departamento com bacharelado, mestrado e cursos de tecnologia." wip="">
+  <ul class="curso-numeros historia-numeros" aria-label="O DEELT em números">
+    {numeros.map((n) => <li><strong>{n.valor}</strong><span>{n.rotulo}</span>{n.detalhe && <small>{n.detalhe}</small>}</li>)}
+  </ul>
+
   <div class="texto-corrido historia-texto">
     {historiaTexto.map((p) => <p>{p}</p>)}
   </div>
@@ -24,10 +30,18 @@ const numeros = [
   <p class="texto-apoio">Clique ou passe o mouse sobre um ano. Também dá para usar as setas do teclado.</p>
   <LinhaDoTempoInterativa marcos={marcosHistoria} categorias={categoriasHistoria} inicial={inicial} rotulo="História do DEELT" />
 
-  <h2 class="subtitulo">O DEELT hoje</h2>
-  <ul class="curso-numeros historia-numeros" aria-label="O DEELT em números">
-    {numeros.map((n) => <li><strong>{n.valor}</strong><span>{n.rotulo}</span>{n.detalhe && <small>{n.detalhe}</small>}</li>)}
-  </ul>
+  <h2 class="subtitulo">Onde estamos</h2>
+  <div class="texto-corrido historia-texto">
+    {ondeEstamos.texto.map((p) => <p>{p}</p>)}
+    <p><a class="link-seta" href={ondeEstamos.link.href}>{ondeEstamos.link.rotulo} ↗</a></p>
+  </div>
+  <div class="onde-estamos">
+    <MapaMinas />
+    <ul class="fatos-campus" aria-label="O campus e a cidade">
+      {fatosCampus.map((f) => <li><strong>{f.valor}</strong><span>{f.rotulo}</span></li>)}
+    </ul>
+  </div>
+
   <p class="historia-links">
     <a class="link-seta" href={href("departamento/docentes/")}>Conheça os docentes →</a>
     <a class="link-seta" href={href("departamento/infraestrutura/")}>Conheça os laboratórios →</a>

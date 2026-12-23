@@ -45,13 +45,5 @@ export const exemplos = {
     { orgao: "COEE", data: "2026-11-24", hora: "15h", titulo: "Reunião extraordinária (exemplo)", local: "Sala do Colegiado", pauta: "", ata: "" },
     { orgao: "COEE", data: "2026-12-03", hora: "14h", titulo: "Reunião ordinária (exemplo)", local: "Sala do Colegiado", pauta: "https://example.org/", ata: "" },
     { orgao: "COEE", data: "2026-12-17", hora: "14h", titulo: "Reunião ordinária (exemplo)", local: "Sala do Colegiado", pauta: "", ata: "" }
-  ],
-  catalogo: [
-    { publicar: "sim", secao: "Iniciação científica", titulo: "Desagregação de cargas com redes neurais (exemplo)", descricao: "Projeto de IC em monitoramento não intrusivo de cargas.", responsavel: "Prof. orientador", ano: "2026", prazo: "", link: "" },
-    { publicar: "sim", secao: "Grupo de pesquisa", titulo: "Grupo de Sistemas de Energia (exemplo)", descricao: "Linhas: qualidade de energia, geração distribuída.", responsavel: "Líder do grupo", ano: "", prazo: "", link: "" },
-    { publicar: "sim", secao: "Publicação", titulo: "Artigo de exemplo em periódico (exemplo)", descricao: "Autores et al., Revista, v. 1, 2026.", responsavel: "", ano: "2026", prazo: "", link: "" },
-    { publicar: "sim", secao: "Edital", titulo: "Edital de bolsas de extensão (exemplo)", descricao: "Seleção de bolsistas para projetos de extensão.", responsavel: "PROEX", ano: "2026", prazo: "2027-02-28", link: "" },
-    { publicar: "sim", secao: "Projeto de extensão", titulo: "Energia nas escolas (exemplo)", descricao: "Oficinas sobre uso consciente de energia.", responsavel: "Coordenação do projeto", ano: "2026", prazo: "", link: "" },
-    { publicar: "sim", secao: "Link de extensão", titulo: "Pró-Reitoria de Extensão e Cultura (exemplo)", descricao: "", responsavel: "", ano: "", prazo: "", link: "https://example.org/" }
   ]
 };

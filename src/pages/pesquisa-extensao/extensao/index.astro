@@ -1,0 +1,41 @@
+---
+/*
+ * Pesquisa e Extensão › Extensão: programas, projetos e cursos (tipo em lista fechada: tiposExtensao).
+ * Abre com as ações atuais, com filtro por tipo; as encerradas ficam num bloco recolhido, por ano.
+ */
+import Secao from "../../../layouts/Secao.astro";
+import CardProjeto from "../../../components/CardProjeto.astro";
+import EncerradosPorAno from "../../../components/EncerradosPorAno.astro";
+import { extensao, tiposExtensao } from "../../../data/pesquisa-extensao-exemplo.js";
+import { separarPorSituacao } from "../../../scripts/periodo.js";
+const base = "pesquisa-extensao/extensao/";
+const plural = { Programa: "Programas", Projeto: "Projetos", Curso: "Cursos" };
+const { atuais, encerrados } = separarPorSituacao(extensao);
+const lista = [...atuais].sort((a, b) => tiposExtensao.indexOf(a.tipo) - tiposExtensao.indexOf(b.tipo));
+---
+<Secao caminho={base} descricao="Programas, projetos e cursos de extensão do DEELT junto à comunidade.">
+  <p class="pe-intro">A extensão leva o conhecimento da universidade à comunidade. Um <strong>programa</strong> reúne várias ações sobre um mesmo tema; um <strong>projeto</strong> é uma ação com objetivo e prazo definidos, que pode fazer parte de um programa; um <strong>curso</strong> é uma formação aberta ao público externo.</p>
+  <h2 class="subtitulo">Ações atuais</h2>
+  <div class="filtro-tipos" role="group" aria-label="Filtrar por tipo" hidden data-filtro-extensao>
+    <button type="button" aria-pressed="true" data-tipo="">Todos</button>
+    {tiposExtensao.map((t) => <button type="button" aria-pressed="false" data-tipo={t}>{plural[t]}</button>)}
+  </div>
+  {lista.length > 0
+    ? <ul class="grade-projetos" data-lista-extensao>{lista.map((p) => <CardProjeto item={p} caminho={`${base}${p.slug}/`} rotulo={p.tipo} tipo={p.tipo} />)}</ul>
+    : <p class="lista-vazia">Nenhuma ação em andamento no momento.</p>}
+  <EncerradosPorAno itens={encerrados} base={base} titulo="Ações encerradas" campo={{ nome: "tipo", rotulo: "Tipo" }} unidade={["ação", "ações"]} />
+</Secao>
+<script>
+  // Filtro por tipo das ações atuais. Sem JavaScript, a lista aparece inteira e os botões ficam escondidos.
+  const filtro = document.querySelector<HTMLElement>("[data-filtro-extensao]");
+  const cards = [...document.querySelectorAll<HTMLElement>("[data-lista-extensao] > li")];
+  if (filtro && cards.length) {
+    filtro.hidden = false;
+    filtro.addEventListener("click", (e) => {
+      const botao = (e.target as HTMLElement).closest<HTMLButtonElement>("button");
+      if (!botao) return;
+      filtro.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b === botao)));
+      cards.forEach((c) => { c.hidden = !!botao.dataset.tipo && c.dataset.tipo !== botao.dataset.tipo; });
+    });
+  }
+</script>

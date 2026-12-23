@@ -15,6 +15,9 @@ import { colegiados, secoesColegiado } from "./colegiados.js";
 import { laboratorios, paginaDoTipo } from "../data/laboratorios.js";
 import { cursos, caminhoCurso } from "./cursos.js";
 import { secoesAluno } from "../data/area-aluno.js";
+import { iniciacaoCientifica, extensao } from "../data/pesquisa-extensao-exemplo.js";
+
+const avisoExemplo = "Conteúdo fictício para visualizar o layout. A fonte dos dados (planilha ou formulário) ainda será definida.";
 
 /* Abas que todo laboratório com "slug" tem (src/data/laboratorios.js). */
 export const secoesLaboratorio = [
@@ -67,29 +70,17 @@ export const navegacao = [
     ]
   },
   {
-    id: "pesquisa", rotulo: "Pesquisa", caminho: "pesquisa/",
+    // Pesquisa e Extensão juntas, como no DECSI (23/12). Conteúdo de exemplo em src/data/pesquisa-extensao-exemplo.js.
+    id: "pesquisa-extensao", rotulo: "Pesquisa e Extensão", caminho: "pesquisa-extensao/",
     filhos: [
-      { id: "iniciacao-cientifica", rotulo: "Iniciação científica", caminho: "pesquisa/iniciacao-cientifica/", fonte: "planilha",
-        modelo: "catalogo", props: { secao: "Iniciação científica" }, wip: "Campos da planilha (aba catalogo) ainda são uma proposta." },
-      { id: "grupos", rotulo: "Grupos de pesquisa", caminho: "pesquisa/grupos/", fonte: "planilha",
-        modelo: "catalogo", props: { secao: "Grupo de pesquisa" }, wip: "Campos da planilha (aba catalogo) ainda são uma proposta." },
-      { id: "publicacoes", rotulo: "Publicações", caminho: "pesquisa/publicacoes/", fonte: "planilha",
-        modelo: "catalogo", props: { secao: "Publicação" }, wip: "Campos da planilha (aba catalogo) ainda são uma proposta." },
-      { id: "laboratorios", rotulo: "Laboratórios", caminho: "pesquisa/laboratorios/", fonte: "estatico",
-        modelo: "laboratorios", props: { tipo: "pesquisa", titulo: "Laboratórios de pesquisa" },
-        wip: "Lista de laboratórios de pesquisa a definir.",
-        subpaginas: subpaginasLaboratorio("pesquisa") }
-    ]
-  },
-  {
-    id: "extensao", rotulo: "Extensão", caminho: "extensao/",
-    filhos: [
-      { id: "editais", rotulo: "Editais", caminho: "extensao/editais/", fonte: "planilha",
-        modelo: "catalogo", props: { secao: "Edital" }, wip: "Campos da planilha (aba catalogo) ainda são uma proposta." },
-      { id: "projetos", rotulo: "Projetos", caminho: "extensao/projetos/", fonte: "planilha",
-        modelo: "catalogo", props: { secao: "Projeto de extensão" }, wip: "Campos da planilha (aba catalogo) ainda são uma proposta." },
-      { id: "links", rotulo: "Links", caminho: "extensao/links/", fonte: "planilha",
-        modelo: "catalogo", props: { secao: "Link de extensão" }, wip: "Campos da planilha (aba catalogo) ainda são uma proposta." }
+      { id: "pe-visao-geral", rotulo: "Visão geral", caminho: "pesquisa-extensao/", fonte: "estatico", wip: avisoExemplo },
+      { id: "iniciacao-cientifica", rotulo: "Iniciação científica", caminho: "pesquisa-extensao/iniciacao-cientifica/", fonte: "estatico", wip: avisoExemplo,
+        subpaginas: iniciacaoCientifica.map((p) => ({ id: p.slug, rotulo: p.titulo, caminho: `pesquisa-extensao/iniciacao-cientifica/${p.slug}/`, wip: avisoExemplo })) },
+      { id: "extensao", rotulo: "Extensão", caminho: "pesquisa-extensao/extensao/", fonte: "estatico", wip: avisoExemplo,
+        subpaginas: extensao.map((p) => ({ id: p.slug, rotulo: p.titulo, caminho: `pesquisa-extensao/extensao/${p.slug}/`, wip: avisoExemplo })) },
+      { id: "grupos", rotulo: "Grupos de pesquisa", caminho: "pesquisa-extensao/grupos/", fonte: "estatico", wip: avisoExemplo },
+      { id: "publicacoes", rotulo: "Publicações", caminho: "pesquisa-extensao/publicacoes/", fonte: "estatico", wip: avisoExemplo },
+      { id: "tccs", rotulo: "TCCs", caminho: "pesquisa-extensao/tccs/", fonte: "estatico", wip: avisoExemplo }
     ]
   },
   {
@@ -113,9 +104,7 @@ export const navegacao = [
   {
     id: "area-do-aluno", rotulo: "Área do Aluno", caminho: "area-do-aluno/",
     filhos: [
-      { id: "aluno-visao-geral", rotulo: "Visão geral", caminho: "area-do-aluno/", fonte: "estatico", wip: "Link do Moodle a definir." },
-      { id: "calendario-academico", rotulo: "Calendário acadêmico", caminho: "area-do-aluno/calendario-academico/", fonte: "estatico",
-        wip: "Datas transcritas do PDF da Prograd (2027). Conferir antes de publicar." },
+      { id: "aluno-visao-geral", rotulo: "Visão geral", caminho: "area-do-aluno/", fonte: "estatico" },
       ...secoesAluno.map((s) => ({ id: s.id, rotulo: s.titulo, caminho: `area-do-aluno/${s.id}/`, fonte: "estatico",
         modelo: "areaAluno", props: { secao: s.id }, ...(s.wip ? { wip: s.wip } : {}) }))
     ]
@@ -126,9 +115,6 @@ export const navegacao = [
 export const paginas = navegacao.flatMap((grupo) =>
   grupo.filhos ? grupo.filhos.map((pagina) => ({ ...pagina, grupo })) : [{ ...grupo, grupo }]
 );
-
-/** Seções da aba "catalogo" da planilha (lista suspensa), derivadas do menu. */
-export const secoesCatalogo = paginas.filter((p) => p.modelo === "catalogo").map((p) => p.props.secao);
 
 /** Endereço do item do topo: a primeira subpágina, quando houver. */
 export const destinoDoGrupo = (grupo) => (grupo.filhos?.[0]?.caminho ?? grupo.caminho);

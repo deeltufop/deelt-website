@@ -1,0 +1,49 @@
+---
+/*
+ * Projetos encerrados (IC ou extensão), em bloco recolhido por ano de término, com busca e filtros
+ * (mesmo filtro dos TCCs: src/scripts/filtro-anos.js). Recebe itens já com "situacao" e "periodo" (separarPorSituacao).
+ */
+import { href } from "../scripts/caminhos.js";
+import { chave } from "../scripts/texto-planilha.js";
+import { anoFim } from "../scripts/periodo.js";
+interface Props {
+  itens: any[];
+  base: string;
+  titulo: string;
+  campo: { nome: string; rotulo: string };   // filtro extra, ex.: área (IC) ou tipo (extensão)
+  unidade: [string, string];                 // singular e plural, ex.: ["projeto", "projetos"]
+}
+const { itens, base, titulo, campo, unidade } = Astro.props;
+const anos = [...new Set(itens.map(anoFim))].sort((a, b) => b - a);
+const opcoes = [...new Set(itens.map((i) => i[campo.nome]))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+---
+{itens.length > 0 && (
+  <details class="pe-encerrados">
+    <summary><span>{titulo}</span><small>{itens.length} {itens.length === 1 ? unidade[0] : unidade[1]}</small></summary>
+    <form class="filtro-publicacoes filtro-anos" role="search" hidden data-filtro-anos>
+      <label>Buscar <input type="search" name="texto" placeholder="Título ou coordenação" /></label>
+      <label>Ano de término <select name="ano"><option value="">Todos</option>{anos.map((a) => <option value={a}>{a}</option>)}</select></label>
+      <label>{campo.rotulo} <select name={campo.nome}><option value="">Todos</option>{opcoes.map((o) => <option value={o}>{o}</option>)}</select></label>
+      <button class="botao-contorno" type="reset">Limpar filtros</button>
+    </form>
+    <p class="lista-vazia" hidden data-filtro-vazio>Nada encontrado com esses filtros.</p>
+    {anos.map((ano) => (
+      <details class="pe-ano" data-grupo-ano>
+        <summary><span>{ano}</span><small>{itens.filter((i) => anoFim(i) === ano).length}</small></summary>
+        <ul class="lista-publicacoes">
+          {itens.filter((i) => anoFim(i) === ano).map((i) => (
+            <li data-item data-ano={String(ano)} {...{ [`data-${campo.nome}`]: i[campo.nome] }} data-busca={chave(`${i.titulo} ${i.coordenador}`)}>
+              <span class="etiqueta etiqueta-restrito">{i[campo.nome]}</span>
+              <a href={href(`${base}${i.slug}/`)}>{i.titulo}</a>
+              <span>{i.coordenador} · {i.periodo}</span>
+            </li>
+          ))}
+        </ul>
+      </details>
+    ))}
+  </details>
+)}
+<script>
+  import { iniciarFiltroAnos } from "../scripts/filtro-anos.js";
+  document.querySelectorAll<HTMLElement>(".pe-encerrados").forEach((bloco) => iniciarFiltroAnos(bloco));
+</script>

@@ -1,0 +1,19 @@
+---
+/* Card com foto de um projeto atual (IC ou extensão). O card inteiro leva à página do projeto. */
+import { imagem } from "../scripts/imagens.js";
+import { href } from "../scripts/caminhos.js";
+interface Props { item: { titulo: string; resumo: string; foto?: string; coordenador?: string; situacao?: string; periodo?: string }; caminho: string; rotulo?: string; tipo?: string }
+const { item, caminho, rotulo, tipo } = Astro.props;
+---
+<li class="card-projeto" data-tipo={tipo}>
+  <a href={href(caminho)}>
+    <img src={imagem(item.foto)} alt="" loading="lazy" />
+    <div>
+      {rotulo && <span class="card-projeto-rotulo">{rotulo}</span>}
+      <h3>{item.titulo}</h3>
+      <p>{item.resumo}</p>
+      <p class="card-meta">{item.coordenador}</p>
+      {item.periodo && <p class="card-periodo"><span class:list={["etiqueta", { "etiqueta-destaque": item.situacao === "A iniciar" }]}>{item.situacao}</span> {item.periodo}</p>}
+    </div>
+  </a>
+</li>

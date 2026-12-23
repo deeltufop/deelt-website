@@ -16,6 +16,7 @@ interface Props {
 }
 const { titulo, descricao = site.descricao, grupo = "inicio" } = Astro.props;
 const tituloCompleto = grupo === "inicio" ? `${site.sigla} · ${site.nome} · UFOP` : `${titulo} · ${site.sigla} · UFOP`;
+import ContatoSecretaria from "../components/ContatoSecretaria.astro";
 ---
 <!doctype html>
 <html lang="pt-BR">
@@ -96,7 +97,7 @@ const tituloCompleto = grupo === "inicio" ? `${site.sigla} · ${site.nome} · UF
         <section>
           <h2>Contato</h2>
           <p>
-            {Object.values(site.contato).map((c) => <><span class:list={{ "valor-pendente": c.wip }}>{c.texto}</span><br /></>)}
+            <ContatoSecretaria />
           </p>
           <a class="link-seta" href={href("contatos/")}>Todos os contatos →</a>
         </section>

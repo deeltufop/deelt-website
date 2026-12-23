@@ -18,8 +18,11 @@ export const site = {
     mapaLink: "https://www.google.com/maps/search/?api=1&query=ICEA+UFOP+Jo%C3%A3o+Monlevade"
   },
 
+  // E-mail institucional da chefia (Chefia e secretaria, Contatos).
+  emailChefia: "chefia.deelt@ufop.edu.br",
+
   contato: {
-    email: { texto: "e-mail da secretaria (a definir)", wip: true },
+    email: { texto: "secretaria.deelt@ufop.edu.br", href: "mailto:secretaria.deelt@ufop.edu.br" },
     telefone: { texto: "telefone (a definir)", wip: true },
     atendimento: { texto: "horário de atendimento (a definir)", wip: true }
   },
@@ -51,7 +54,7 @@ export const site = {
     { rotulo: "Manual do aluno", descricao: "Orientações da UFOP", href: "https://www.prograd.ufop.br/sites/default/files/manual_do_aluno.pdf", icone: "manual" },
     { rotulo: "Bolsas e auxílios", descricao: "Bolsas e assistência estudantil", interno: "ensino/graduacao/engenharia-eletrica/bolsas/", icone: "bolsas" },
     { rotulo: "Moodle", descricao: "Ambiente virtual", href: "", wip: true, icone: "moodle" },
-    { rotulo: "Calendário acadêmico", descricao: "Datas do ano letivo", interno: "area-do-aluno/calendario-academico/", icone: "calendario" }
+    { rotulo: "Calendário acadêmico", descricao: "Datas do ano letivo (Prograd)", href: "https://prograd.ufop.br/calendario-academico", icone: "calendario" }
   ],
 
   // Painel de destaque do Início (no wireframe era o banner "Tecnólogos", que é só referência).

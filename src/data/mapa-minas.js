@@ -24,3 +24,13 @@ export const fatosCampus = [
   { valor: "83 mil", rotulo: "habitantes em João Monlevade" },
   { valor: "ArcelorMittal e Vale", rotulo: "entre as grandes empresas da região" }
 ];
+
+/* História › Onde estamos. Fonte da história da cidade: Câmara Municipal de João Monlevade. */
+export const ondeEstamos = {
+  texto: [
+    "O DEELT fica no Instituto de Ciências Exatas e Aplicadas (ICEA), o campus da UFOP em João Monlevade, no Médio Piracicaba, a cerca de 117 km de Belo Horizonte e 120 km de Ouro Preto.",
+    "A cidade leva o nome do francês Jean de Monlevade, que chegou ao Brasil em 1817 e construiu na região uma forja catalã e sua moradia, o Solar Monlevade. Marcada desde cedo pela siderurgia, João Monlevade tornou-se município em 29 de abril de 1964.",
+    "Hoje a região reúne grandes empresas de siderurgia e mineração, como a ArcelorMittal e a Vale. Esse ambiente industrial aproxima o curso de problemas reais da Engenharia Elétrica, da energia à automação."
+  ],
+  link: { rotulo: "Conheça a história da cidade (Câmara Municipal)", href: "https://www.joaomonlevade.mg.leg.br/institucional/historia" }
+};

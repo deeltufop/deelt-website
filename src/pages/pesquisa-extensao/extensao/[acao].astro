@@ -1,0 +1,28 @@
+---
+/* Página de cada ação de extensão. Um projeto pode pertencer a um programa; a página do programa lista as ações dele. */
+import { periodoTexto, situacao } from "../../../scripts/periodo.js";
+import ProjetoDetalhe from "../../../modelos/ProjetoDetalhe.astro";
+import { extensao } from "../../../data/pesquisa-extensao-exemplo.js";
+const base = "pesquisa-extensao/extensao/";
+export function getStaticPaths() {
+  return extensao.map((item) => {
+    if (item.programa && !extensao.some((p) => p.slug === item.programa && p.tipo === "Programa")) {
+      throw new Error(`Programa de extensão não encontrado: ${item.programa} (em ${item.slug})`);
+    }
+    return { params: { acao: item.slug }, props: { item } };
+  });
+}
+const { item } = Astro.props;
+const programa = extensao.find((p) => p.slug === item.programa);
+const ficha = [
+  { rotulo: "Tipo", valor: item.tipo },
+  { rotulo: "Coordenação", valor: item.coordenador },
+  { rotulo: "Programa", valor: programa?.titulo ?? "", caminho: programa ? `${base}${programa.slug}/` : undefined },
+  { rotulo: "Período", valor: periodoTexto(item) },
+  { rotulo: "Situação", valor: situacao(item) }
+];
+const relacionados = item.tipo === "Programa"
+  ? { titulo: "Ações deste programa", itens: extensao.filter((p) => p.programa === item.slug).map((p) => ({ ...p, situacao: situacao(p), periodo: periodoTexto(p) })), base }
+  : undefined;
+---
+<ProjetoDetalhe caminho={`${base}${item.slug}/`} item={item} ficha={ficha} relacionados={relacionados} voltar={{ rotulo: "Todas as ações de extensão", caminho: base }} />

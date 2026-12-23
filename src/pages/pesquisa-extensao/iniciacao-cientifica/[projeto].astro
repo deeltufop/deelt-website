@@ -1,0 +1,20 @@
+---
+/* Página de cada projeto de iniciação científica. */
+import { periodoTexto, situacao } from "../../../scripts/periodo.js";
+import ProjetoDetalhe from "../../../modelos/ProjetoDetalhe.astro";
+import { iniciacaoCientifica } from "../../../data/pesquisa-extensao-exemplo.js";
+const base = "pesquisa-extensao/iniciacao-cientifica/";
+export function getStaticPaths() {
+  return iniciacaoCientifica.map((item) => ({ params: { projeto: item.slug }, props: { item } }));
+}
+const { item } = Astro.props;
+const ficha = [
+  { rotulo: "Orientação", valor: item.coordenador },
+  { rotulo: item.bolsistas.length > 1 ? "Estudantes" : "Estudante", valor: item.bolsistas.join(", ") },
+  { rotulo: "Área", valor: item.area },
+  { rotulo: "Modalidade", valor: item.programa },
+  { rotulo: "Período", valor: periodoTexto(item) },
+  { rotulo: "Situação", valor: situacao(item) }
+];
+---
+<ProjetoDetalhe caminho={`${base}${item.slug}/`} item={item} ficha={ficha} voltar={{ rotulo: "Todos os projetos de iniciação científica", caminho: base }} />

@@ -1,0 +1,49 @@
+---
+/*
+ * Pesquisa e Extensão › TCCs concluídos (só TCC 2), por ano; só o ano mais recente começa aberto.
+ * Filtro por ano, orientador e busca por título ou aluno (src/scripts/filtro-anos.js).
+ * Vídeo de pitch (até 1 min) e link do Repositório Institucional são opcionais.
+ */
+import Secao from "../../layouts/Secao.astro";
+import { imagem } from "../../scripts/imagens.js";
+import { chave } from "../../scripts/texto-planilha.js";
+import { tccs } from "../../data/pesquisa-extensao-exemplo.js";
+const anos = [...new Set(tccs.map((t) => t.ano))].sort((a, b) => b - a);
+const orientadores = [...new Set(tccs.map((t) => t.orientador))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+---
+<Secao caminho="pesquisa-extensao/tccs/" descricao="Trabalhos de conclusão de curso concluídos e defendidos pelos estudantes do DEELT.">
+  <form class="filtro-publicacoes filtro-anos" role="search" hidden data-filtro-anos>
+    <label>Buscar <input type="search" name="texto" placeholder="Título ou aluno" /></label>
+    <label>Ano <select name="ano"><option value="">Todos</option>{anos.map((a) => <option value={a}>{a}</option>)}</select></label>
+    <label>Orientação <select name="orientador"><option value="">Todos</option>{orientadores.map((o) => <option value={o}>{o}</option>)}</select></label>
+    <button class="botao-contorno" type="reset">Limpar filtros</button>
+  </form>
+  <p class="lista-vazia" hidden data-filtro-vazio>Nenhum TCC encontrado com esses filtros.</p>
+
+  {anos.map((ano, i) => {
+    const lista = tccs.filter((t) => t.ano === ano);
+    return (
+      <details class="pe-ano" open={i === 0} data-grupo-ano>
+        <summary><span>{ano}</span><small>{lista.length} {lista.length === 1 ? "trabalho" : "trabalhos"}</small></summary>
+        <ul class="lista-tccs">
+          {lista.map((t) => (
+            <li data-item data-ano={String(t.ano)} data-orientador={t.orientador} data-busca={chave(`${t.titulo} ${t.aluno}`)}>
+              {t.pitch
+                ? <div class="tcc-pitch" title="Vídeo de exemplo: ainda sem link"><img src={imagem(t.foto)} alt="" loading="lazy" /><span>▶ Pitch · 1 min</span></div>
+                : <div class="tcc-pitch tcc-sem-pitch" aria-hidden="true"><span>Sem vídeo</span></div>}
+              <div>
+                <strong>{t.titulo}</strong>
+                <p class="card-meta">{t.aluno} · Orientação: {t.orientador}</p>
+                {t.repositorio && <a class="link-seta" href={t.repositorio}>Texto no Repositório Institucional ↗</a>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </details>
+    );
+  })}
+</Secao>
+<script>
+  import { iniciarFiltroAnos } from "../../scripts/filtro-anos.js";
+  iniciarFiltroAnos();
+</script>

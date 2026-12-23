@@ -6,7 +6,6 @@
  * Os NOMES das colunas são o contrato com o site: a ordem pode mudar, o nome não.
  */
 import { origens, orgaos } from "./colegiados.js";
-import { secoesCatalogo } from "./navegacao.js";
 import { laboratorios } from "../data/laboratorios.js";
 import { horasInicio, horasFim } from "../scripts/horarios.js";
 
@@ -110,19 +109,6 @@ export const abas = {
       { nome: "local", tipo: "texto" },
       { nome: "pauta", tipo: "link" },
       { nome: "ata", tipo: "link" }
-    ]
-  },
-  catalogo: {
-    descricao: "EM CONSTRUÇÃO — proposta de colunas para IC, grupos, publicações, editais, projetos e links.",
-    colunas: [
-      { nome: "publicar", tipo: "lista", opcoes: SIM_NAO, obrigatoria: true },
-      { nome: "secao", tipo: "lista", opcoes: secoesCatalogo, obrigatoria: true },
-      { nome: "titulo", tipo: "texto", obrigatoria: true },
-      { nome: "descricao", tipo: "texto" },
-      { nome: "responsavel", tipo: "texto" },
-      { nome: "ano", tipo: "texto" },
-      { nome: "prazo", tipo: "data", nota: "Para editais." },
-      { nome: "link", tipo: "link" }
     ]
   }
 };

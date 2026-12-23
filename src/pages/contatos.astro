@@ -1,26 +1,19 @@
 ---
 import Secao from "../layouts/Secao.astro";
-import MapaMinas from "../components/MapaMinas.astro";
 import { href } from "../scripts/caminhos.js";
 import { site } from "../config/site.js";
-import { fatosCampus } from "../data/mapa-minas.js";
+import ContatoSecretaria from "../components/ContatoSecretaria.astro";
 ---
-<Secao caminho="contatos/" descricao="Secretaria, chefia e localização do departamento.">
+<Secao caminho="contatos/" descricao="Secretaria, chefia e endereço do departamento.">
   <div class="grade-contato">
     <section class="card-topico">
       <h2>Secretaria do {site.sigla}</h2>
-      <p>{Object.values(site.contato).map((c) => <><span class:list={{ "valor-pendente": c.wip }}>{c.texto}</span><br /></>)}</p>
+      <p><ContatoSecretaria /></p>
+      <p>Chefia do departamento: <a href={`mailto:${site.emailChefia}`}>{site.emailChefia}</a></p>
       <address>{site.instituto}<br />{site.endereco.linhas.map((l) => <>{l}<br /></>)}<span class:list={{ "valor-pendente": site.endereco.sala.wip }}>{site.endereco.sala.texto}</span></address>
     </section>
     <iframe class="mapa" title="Mapa do ICEA" src={site.endereco.mapaEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
   </div>
   <p><a class="link-seta" href={href("departamento/chefia-e-secretaria/")}>Chefia e secretaria do departamento →</a></p>
 
-  <h2 class="subtitulo">Onde estamos</h2>
-  <div class="onde-estamos">
-    <MapaMinas />
-    <ul class="fatos-campus" aria-label="O campus e a cidade">
-      {fatosCampus.map((f) => <li><strong>{f.valor}</strong><span>{f.rotulo}</span></li>)}
-    </ul>
-  </div>
 </Secao>

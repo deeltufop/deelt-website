@@ -1,0 +1,37 @@
+---
+/* Página de um projeto (IC ou extensão), em formato de matéria: foto, ficha e texto. */
+import Secao from "../layouts/Secao.astro";
+import CardProjeto from "../components/CardProjeto.astro";
+import { imagem } from "../scripts/imagens.js";
+import { href } from "../scripts/caminhos.js";
+interface Props {
+  caminho: string;
+  item: { titulo: string; resumo: string; foto: string; texto: string[] };
+  ficha: { rotulo: string; valor: string; caminho?: string }[];
+  voltar: { rotulo: string; caminho: string };
+  relacionados?: { titulo: string; itens: any[]; base: string };
+}
+const { caminho, item, ficha, voltar, relacionados } = Astro.props;
+---
+<Secao caminho={caminho} descricao={item.resumo}>
+  <article class="projeto-materia">
+    <img class="projeto-foto" src={imagem(item.foto)} alt="" />
+    <div class="projeto-corpo">
+      <div class="projeto-texto">{item.texto.map((p) => <p>{p}</p>)}</div>
+      <dl class="projeto-ficha">
+        {ficha.filter((f) => f.valor).map((f) => (
+          <div><dt>{f.rotulo}</dt><dd>{f.caminho ? <a href={href(f.caminho)}>{f.valor}</a> : f.valor}</dd></div>
+        ))}
+      </dl>
+    </div>
+  </article>
+
+  {relacionados && relacionados.itens.length > 0 && <>
+    <h2 class="subtitulo">{relacionados.titulo}</h2>
+    <ul class="grade-projetos">
+      {relacionados.itens.map((p) => <CardProjeto item={p} caminho={`${relacionados.base}${p.slug}/`} rotulo={p.tipo} />)}
+    </ul>
+  </>}
+
+  <p><a class="link-seta" href={href(voltar.caminho)}>← {voltar.rotulo}</a></p>
+</Secao>

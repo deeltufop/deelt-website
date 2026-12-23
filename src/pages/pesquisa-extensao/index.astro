@@ -1,0 +1,49 @@
+---
+/* Pesquisa e Extensão › Visão geral (como no DECSI): texto curto com links, números e três destaques com foto. */
+import Secao from "../../layouts/Secao.astro";
+import CardProjeto from "../../components/CardProjeto.astro";
+import { separarPorSituacao } from "../../scripts/periodo.js";
+import { href } from "../../scripts/caminhos.js";
+import { textoPesquisaExtensao, iniciacaoCientifica, extensao, gruposPesquisa, tccs } from "../../data/pesquisa-extensao-exemplo.js";
+const ic = separarPorSituacao(iniciacaoCientifica);
+const ext = separarPorSituacao(extensao);
+const numeros = [
+  { valor: ic.atuais.filter((p) => p.situacao === "Em andamento").length, rotulo: "projetos de iniciação científica em andamento" },
+  { valor: ext.atuais.filter((p) => p.situacao === "Em andamento").length, rotulo: "programas, projetos e cursos de extensão em andamento" },
+  { valor: gruposPesquisa.length, rotulo: "grupos de pesquisa" },
+  { valor: tccs.filter((t) => t.ano === Math.max(...tccs.map((x) => x.ano))).length, rotulo: `TCCs em ${Math.max(...tccs.map((x) => x.ano))}` }
+];
+const destaques = [
+  { item: ic.atuais[0], caminho: `pesquisa-extensao/iniciacao-cientifica/${ic.atuais[0].slug}/`, rotulo: "Iniciação científica" },
+  { item: ext.atuais.find((p) => p.tipo === "Programa"), base: "extensao" },
+  { item: ext.atuais.find((p) => p.tipo === "Curso"), base: "extensao" }
+].filter((d) => d.item).map((d) => d.caminho ? d : { item: d.item, caminho: `pesquisa-extensao/extensao/${d.item.slug}/`, rotulo: `Extensão · ${d.item.tipo}` });
+const secoes = [
+  { titulo: "Iniciação científica", texto: "Projetos com orientação de professores, com bolsa ou voluntários.", caminho: "pesquisa-extensao/iniciacao-cientifica/" },
+  { titulo: "Extensão", texto: "Programas, projetos e cursos junto à comunidade.", caminho: "pesquisa-extensao/extensao/" },
+  { titulo: "Grupos de pesquisa", texto: "Grupos certificados e suas linhas de pesquisa.", caminho: "pesquisa-extensao/grupos/" },
+  { titulo: "Publicações", texto: "Artigos de professores e estudantes, por ano.", caminho: "pesquisa-extensao/publicacoes/" },
+  { titulo: "TCCs", texto: "Trabalhos de conclusão de curso, por ano.", caminho: "pesquisa-extensao/tccs/" },
+  { titulo: "Mestrado (PPGEE)", texto: "Continuidade da pesquisa após a graduação.", caminho: "ensino/pos-graduacao/" }
+];
+---
+<Secao caminho="pesquisa-extensao/" titulo="Pesquisa e Extensão" descricao="Iniciação científica, extensão, grupos de pesquisa, publicações e TCCs do DEELT.">
+  <div class="pe-intro">
+    <p>{textoPesquisaExtensao.intro[0]} Veja os projetos de <a href={href("pesquisa-extensao/iniciacao-cientifica/")}>iniciação científica</a> e de <a href={href("pesquisa-extensao/extensao/")}>extensão</a>.</p>
+    <p>{textoPesquisaExtensao.intro[1]} Saiba mais na página da <a href={href("ensino/pos-graduacao/")}>pós-graduação</a>.</p>
+  </div>
+
+  <ul class="curso-numeros" aria-label="Pesquisa e extensão em números">
+    {numeros.map((n) => <li><strong>{n.valor}</strong><span>{n.rotulo}</span></li>)}
+  </ul>
+
+  <h2 class="subtitulo">Destaques</h2>
+  <ul class="grade-projetos grade-projetos-3">
+    {destaques.map((d) => <CardProjeto item={d.item} caminho={d.caminho} rotulo={d.rotulo} />)}
+  </ul>
+
+  <h2 class="subtitulo">Explore</h2>
+  <ul class="lista-recursos lista-recursos-3">
+    {secoes.map((s) => <li><a href={href(s.caminho)}><strong>{s.titulo}</strong><span>{s.texto}</span></a></li>)}
+  </ul>
+</Secao>

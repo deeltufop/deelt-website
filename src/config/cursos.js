@@ -101,7 +101,7 @@ export const cursos = [
       { nome: "Ascender Jr", tipo: "Empresa júnior", texto: "Projetos elétricos, automação residencial, eficiência energética, sistemas fotovoltaicos e consultorias, feitos por estudantes.", href: "https://www.instagram.com/ascenderjr/", rotuloLink: "@ascenderjr" },
       { nome: "Locobots", tipo: "Núcleo de robótica", texto: "Desenvolve robôs para competições regionais, nacionais e internacionais e faz ações voluntárias na comunidade.", href: "https://www.instagram.com/locobots.ufop/", rotuloLink: "@locobots.ufop" },
       { nome: "Mentes Lógicas", tipo: "Projeto de extensão", texto: "Estudantes da graduação ensinam robótica para crianças de 8 a 10 anos em escolas parceiras.", href: "https://www.instagram.com/menteslogicasufop/", rotuloLink: "@menteslogicasufop" },
-      { nome: "Iniciação científica e TCCs", tipo: "Pesquisa", texto: "Exemplos recentes: display tátil para o ensino de braile, veículo elétrico movido a energia solar e previsão de preços de energia com redes neurais.", interno: "pesquisa/iniciacao-cientifica/", rotuloLink: "Pesquisa no DEELT" }
+      { nome: "Iniciação científica e TCCs", tipo: "Pesquisa", texto: "Exemplos recentes: display tátil para o ensino de braile, veículo elétrico movido a energia solar e previsão de preços de energia com redes neurais.", interno: "pesquisa-extensao/", rotuloLink: "Pesquisa e extensão no DEELT" }
     ],
     marcos: [
       { ano: "2009", titulo: "Início do curso", texto: "Primeira turma ingressa no 2º semestre, no ICEA, dentro do Reuni." },

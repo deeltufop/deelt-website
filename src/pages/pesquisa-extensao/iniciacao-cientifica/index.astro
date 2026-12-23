@@ -1,0 +1,21 @@
+---
+/*
+ * Pesquisa e Extensão › Iniciação científica. Abre com as atuais (em andamento e a iniciar), em cards com foto;
+ * as encerradas ficam num bloco recolhido, por ano. Exemplos em src/data/pesquisa-extensao-exemplo.js.
+ */
+import Secao from "../../../layouts/Secao.astro";
+import CardProjeto from "../../../components/CardProjeto.astro";
+import EncerradosPorAno from "../../../components/EncerradosPorAno.astro";
+import { iniciacaoCientifica } from "../../../data/pesquisa-extensao-exemplo.js";
+import { separarPorSituacao } from "../../../scripts/periodo.js";
+const base = "pesquisa-extensao/iniciacao-cientifica/";
+const { atuais, encerrados } = separarPorSituacao(iniciacaoCientifica);
+---
+<Secao caminho={base} descricao="Projetos de iniciação científica orientados por professores do DEELT.">
+  <p class="pe-intro">Na iniciação científica, o estudante participa de uma pesquisa sob orientação de um professor, com bolsa ou como voluntário. Para participar, procure um docente da área de interesse: é ele quem submete o projeto nos editais da Pró-Reitoria de Pesquisa (PROPP).</p>
+  <h2 class="subtitulo">Projetos atuais</h2>
+  {atuais.length > 0
+    ? <ul class="grade-projetos">{atuais.map((p) => <CardProjeto item={p} caminho={`${base}${p.slug}/`} rotulo={p.area} />)}</ul>
+    : <p class="lista-vazia">Nenhum projeto em andamento no momento.</p>}
+  <EncerradosPorAno itens={encerrados} base={base} titulo="Projetos encerrados" campo={{ nome: "area", rotulo: "Área" }} unidade={["projeto", "projetos"]} />
+</Secao>

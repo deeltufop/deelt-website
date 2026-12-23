@@ -4,68 +4,50 @@
  * "interno" = caminho dentro do site; "href" = link externo.
  * Só é escrito aqui o que não tem outro lugar no site (dicas de estudo, sites sugeridos, contato do NACE).
  * Os atalhos do topo vêm de site.acessoRapido (componente AcessoRapido), não daqui.
+ * Três seções (22/12): Vida acadêmica, Apoio ao estudante, Estudo e ferramentas.
  */
-export const areaAlunoIntro = "Reunimos aqui os caminhos mais procurados pelos estudantes: orientação acadêmica, monitorias, assistência estudantil, apoio psicológico e materiais para estudar melhor. Cada link leva à página onde a informação é mantida.";
+export const areaAlunoIntro = "Reunimos aqui os caminhos mais procurados pelos estudantes: regras e prazos do curso, monitorias e bolsas, apoio ao estudante e materiais para estudar melhor. Cada link leva à página onde a informação é mantida.";
+
+const calendarioPrograd = "https://prograd.ufop.br/calendario-academico";
 
 export const secoesAluno = [
   {
-    id: "orientacao-academica",
-    titulo: "Orientação acadêmica",
-    texto: "Regras da graduação, prazos e documentos do curso.",
+    id: "vida-academica",
+    titulo: "Vida acadêmica",
+    texto: "Regras da graduação, prazos, documentos do curso, monitorias e bolsas.",
     links: [
       { rotulo: "Manual do aluno da UFOP", href: "https://www.prograd.ufop.br/sites/default/files/manual_do_aluno.pdf" },
-      { rotulo: "Calendário acadêmico", interno: "area-do-aluno/calendario-academico/" },
+      { rotulo: "Calendário acadêmico (Prograd)", href: calendarioPrograd },
       { rotulo: "Documentos do colegiado (TCC, estágio, atividades)", interno: "colegiados/coee/documentos/" },
       { rotulo: "Formulários do colegiado", interno: "colegiados/coee/formularios/" },
-      { rotulo: "Matriz curricular interativa", interno: "ensino/graduacao/engenharia-eletrica/disciplinas/" }
-    ]
-  },
-  {
-    id: "monitorias-e-tutorias",
-    titulo: "Monitorias e tutorias",
-    texto: "Apoio de colegas nas disciplinas e nos laboratórios.",
-    links: [
+      { rotulo: "Matriz curricular interativa", interno: "ensino/graduacao/engenharia-eletrica/disciplinas/" },
       { rotulo: "Horários de aulas e monitoria nos laboratórios", interno: "departamento/horarios-laboratorios/" },
       { rotulo: "Programa de monitoria da Prograd", href: "https://prograd.ufop.br/monitoria" },
-      { rotulo: "Como ser monitor ou bolsista", interno: "ensino/graduacao/engenharia-eletrica/bolsas/" }
+      { rotulo: "Bolsas na graduação", interno: "ensino/graduacao/engenharia-eletrica/bolsas/" }
     ]
   },
   {
-    id: "assistencia-estudantil",
-    titulo: "Assistência estudantil (PRACE/NACE)",
-    texto: "Auxílios, bolsas e atendimento ao estudante.",
+    id: "apoio-ao-estudante",
+    titulo: "Apoio ao estudante",
+    texto: "Auxílios, assistência estudantil e acolhimento. Se estiver passando por um momento difícil, você não precisa lidar com isso sozinho: procure o NACE ou converse com um professor de confiança.",
+    wip: "Contato do NACE veio do site do DECSI (mesmo campus); confirmar.",
     links: [
       { rotulo: "Site da PRACE", href: "http://www.prace.ufop.br/" },
       { rotulo: "Bolsas e auxílios da PRACE", href: "http://www.prace.ufop.br/assistencia-estudantil/bolsas-0" },
-      { rotulo: "Bolsas na graduação", interno: "ensino/graduacao/engenharia-eletrica/bolsas/" }
+      { rotulo: "CVV: ligue 188 (gratuito, 24 horas)", href: "https://cvv.org.br/" }
     ],
-    wip: "Contato do NACE veio do site do DECSI (mesmo campus); confirmar.",
     contato: { titulo: "NACE no ICEA", linhas: ["Sala 104, bloco C", "Atendimento das 13h às 18h", "(31) 3852-8709"], wip: true }
   },
   {
-    id: "apoio-psicologico",
-    titulo: "Apoio psicológico",
-    texto: "Se estiver passando por um momento difícil, você não precisa lidar com isso sozinho. Procure o NACE, que faz o acolhimento dos estudantes no campus, ou converse com um professor de confiança.",
-    links: [
-      { rotulo: "Atendimento ao estudante na PRACE", href: "http://www.prace.ufop.br/" },
-      { rotulo: "CVV: ligue 188 (gratuito, 24 horas)", href: "https://cvv.org.br/" }
-    ]
-  },
-  {
-    id: "aperfeicoando-aprendizagem",
-    titulo: "Aperfeiçoando a aprendizagem",
-    texto: "Pequenos hábitos que fazem diferença ao longo do curso.",
+    id: "estudo-e-ferramentas",
+    titulo: "Estudo e ferramentas",
+    texto: "Pequenos hábitos que fazem diferença ao longo do curso e ferramentas gratuitas úteis para a Engenharia Elétrica.",
     dicas: [
       "Estude em blocos curtos e concentrados, com pausas entre eles (técnica Pomodoro).",
       "Refaça os exercícios sem olhar a resolução: é assim que se descobre o que ainda falta entender.",
       "Leve as dúvidas para o horário de atendimento do professor e para a monitoria.",
       "Estude em grupo para explicar a matéria aos colegas: ensinar é uma das melhores formas de aprender."
-    ]
-  },
-  {
-    id: "aplicativos-e-sites",
-    titulo: "Aplicativos e sites sugeridos",
-    texto: "Ferramentas gratuitas úteis para a Engenharia Elétrica.",
+    ],
     links: [
       { rotulo: "Khan Academy: matemática e física", href: "https://pt.khanacademy.org/" },
       { rotulo: "MIT OpenCourseWare: cursos abertos", href: "https://ocw.mit.edu/" },

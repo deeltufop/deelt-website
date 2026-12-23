@@ -1,7 +1,0 @@
----
-/* Modelo: itens da aba "catalogo" de uma seção (IC, grupos, publicações, editais…). */
-import ListaPlanilha from "../components/ListaPlanilha.astro";
-interface Props { secao: string }
-const { secao } = Astro.props;
----
-<ListaPlanilha tipo="catalogo" filtros={{ secao }} vazio="Nada publicado nesta seção por enquanto." />

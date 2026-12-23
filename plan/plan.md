@@ -264,3 +264,12 @@ Cada etapa termina com o site rodando (`npm run build` sem erro) e é revisada a
 - [ ] **Perguntas frequentes do COEE:** as perguntas de quem já é aluno (TCC, estágio, ênfase, aproveitamento…) estão guardadas em `perguntasCoee` (`src/data/ensino.js`), sem aparecer no site. Levar para a página do COEE na integração. A aba de Engenharia Elétrica agora tem perguntas de quem está conhecendo o curso (21/12).
 - [x] **Área do Aluno:** entra como último item do menu superior (ver 8.2).
 - [ ] Dados do curso para a Visão geral: ano de criação, vagas, duração, Enade, Guia do Estudante, vídeo.
+
+## Pesquisa e Extensão (23/12/2026)
+- Um item no topo, "Pesquisa e Extensão", no lugar de Pesquisa e Extensão separados (como no DECSI). Menu lateral: Visão geral, Iniciação científica, Extensão, Grupos de pesquisa, Publicações, TCCs.
+- Laboratórios de pesquisa retirados. Aba "catalogo" da planilha e o modelo Catalogo removidos (não eram mais usados).
+- Conteúdo FICTÍCIO em src/data/pesquisa-extensao-exemplo.js (marcado "(exemplo)"). Fonte definitiva a decidir (planilha ou formulário dos professores com coluna "aprovado").
+- IC e extensão: card com foto → página tipo matéria (foto, ficha, texto). Extensão: tipo em lista fechada (Programa, Projeto, Curso) com filtro; projeto pode pertencer a um programa, e a página do programa lista suas ações.
+- IC e extensão têm inicio/fim (datas, nunca texto); "Em andamento", "A iniciar" e "Encerrado" são calculados no build (src/scripts/periodo.js). A página abre com as atuais; as encerradas ficam num bloco recolhido por ano de término, com busca e filtro.
+- TCCs: só TCC 2 (o TCC 1 é proposta e não entra), por ano; pitch de 1 min e link do Repositório Institucional opcionais.
+- TCCs e Publicações podem crescer muito: anos recolhidos (só o mais recente aberto) + filtro (ano, orientador/tipo) e busca, sem paginação (src/scripts/filtro-anos.js).

@@ -3,7 +3,7 @@
  * Cada registro gera o card na lista e, quando tem "slug", as páginas do
  * laboratório com as abas Sobre, Normas e funcionamento, Equipe e Horários e monitoria.
  *
- *   tipo        "ensino" → Departamento › Infraestrutura · "pesquisa" → Pesquisa › Laboratórios
+ *   tipo        "ensino" → Departamento › Infraestrutura (laboratórios de pesquisa foram retirados em 23/12)
  *   slug        endereço do laboratório (letras minúsculas e hífens). Sem slug = só o card.
  *   resumo      uma frase para o card
  *   descricao   parágrafos da aba "Normas e funcionamento"
@@ -104,12 +104,11 @@ export const laboratorios = [
     coordenador: "Prof. Thainan Santos Theodoro", tecnicos: "Thiago e Diogo", documentos: [],
     foto: "imagem360-lab-digital-H304.jpg", panorama: "imagem360-lab-digital-H304.jpg", tour360: "",
     exemplo: "digital", wip: ""
-  },
-  { tipo: "pesquisa", nome: "Laboratório de pesquisa (exemplo)", sala: "a definir", coordenador: "Prof. Fulano (exemplo)", tecnicos: "", foto: "", panorama: "", tour360: "" }
+  }
 ];
 
 /** Página do mapa do site onde fica cada tipo de laboratório. */
-export const paginaDoTipo = { ensino: "departamento/infraestrutura/", pesquisa: "pesquisa/laboratorios/" };
+export const paginaDoTipo = { ensino: "departamento/infraestrutura/" };
 
 /* Aba Monitoria: textos iguais para todos os laboratórios. Os horários vêm da aba "monitorias" da planilha. */
 export const textosMonitoria = {

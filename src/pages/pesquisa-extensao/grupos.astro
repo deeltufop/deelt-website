@@ -1,0 +1,18 @@
+---
+/* Pesquisa e Extensão › Grupos de pesquisa. */
+import Secao from "../../layouts/Secao.astro";
+import { gruposPesquisa } from "../../data/pesquisa-extensao-exemplo.js";
+---
+<Secao caminho="pesquisa-extensao/grupos/" descricao="Grupos de pesquisa liderados por professores do DEELT.">
+  <ul class="grade-grupos">
+    {gruposPesquisa.map((g) => (
+      <li class="materia-caixa">
+        <span class="card-projeto-rotulo">{g.area}</span>
+        <h3>{g.nome}</h3>
+        <p class="card-meta">Liderança: {g.lider}</p>
+        <ul class="lista-chips" aria-label="Linhas de pesquisa">{g.linhas.map((l) => <li>{l}</li>)}</ul>
+        <a class="link-seta" href={g.href}>Espelho do grupo no CNPq ↗</a>
+      </li>
+    ))}
+  </ul>
+</Secao>

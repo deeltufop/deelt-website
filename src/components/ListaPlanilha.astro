@@ -2,11 +2,11 @@
 /*
  * Contêiner de uma lista alimentada pela planilha ou pelos índices Markdown.
  *
- *   tipo:    noticias | eventos | pessoas | integrantes | horarios | documentos | catalogo
+ *   tipo:    noticias | eventos | pessoas | integrantes | horarios | documentos
  *   filtros: colunas e valores exigidos, ex.: { origem: "COEE" }
  */
 interface Props {
-  tipo: "noticias" | "eventos" | "pessoas" | "integrantes" | "horarios" | "documentos" | "catalogo";
+  tipo: "noticias" | "eventos" | "pessoas" | "integrantes" | "horarios" | "documentos";
   filtros?: Record<string, string | string[]>;
   limite?: number;
   vazio?: string;

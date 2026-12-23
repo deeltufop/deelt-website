@@ -1,0 +1,42 @@
+---
+/*
+ * Pesquisa e Extensão › Publicações por ano (mais recentes primeiro); só o ano mais recente começa aberto.
+ * Filtro por ano e tipo, e busca por título, autor ou veículo (src/scripts/filtro-anos.js).
+ */
+import Secao from "../../layouts/Secao.astro";
+import { chave } from "../../scripts/texto-planilha.js";
+import { publicacoes } from "../../data/pesquisa-extensao-exemplo.js";
+const anos = [...new Set(publicacoes.map((p) => p.ano))].sort((a, b) => b - a);
+const tipos = [...new Set(publicacoes.map((p) => p.tipo))].sort((a, b) => a.localeCompare(b, "pt-BR"));
+---
+<Secao caminho="pesquisa-extensao/publicacoes/" descricao="Artigos em periódicos e conferências com participação de professores e estudantes do DEELT.">
+  <form class="filtro-publicacoes filtro-anos" role="search" hidden data-filtro-anos>
+    <label>Buscar <input type="search" name="texto" placeholder="Título, autor ou veículo" /></label>
+    <label>Ano <select name="ano"><option value="">Todos</option>{anos.map((a) => <option value={a}>{a}</option>)}</select></label>
+    <label>Tipo <select name="tipo"><option value="">Todos</option>{tipos.map((t) => <option value={t}>{t}</option>)}</select></label>
+    <button class="botao-contorno" type="reset">Limpar filtros</button>
+  </form>
+  <p class="lista-vazia" hidden data-filtro-vazio>Nenhuma publicação encontrada com esses filtros.</p>
+
+  {anos.map((ano, i) => {
+    const lista = publicacoes.filter((p) => p.ano === ano);
+    return (
+      <details class="pe-ano" open={i === 0} data-grupo-ano>
+        <summary><span>{ano}</span><small>{lista.length} {lista.length === 1 ? "publicação" : "publicações"}</small></summary>
+        <ul class="lista-publicacoes">
+          {lista.map((p) => (
+            <li data-item data-ano={String(p.ano)} data-tipo={p.tipo} data-busca={chave(`${p.titulo} ${p.autores} ${p.veiculo}`)}>
+              <span class="etiqueta">{p.tipo}</span>
+              <a href={p.href}>{p.titulo}</a>
+              <span>{p.autores}. <em>{p.veiculo}</em>, {p.ano}.</span>
+            </li>
+          ))}
+        </ul>
+      </details>
+    );
+  })}
+</Secao>
+<script>
+  import { iniciarFiltroAnos } from "../../scripts/filtro-anos.js";
+  iniciarFiltroAnos();
+</script>
