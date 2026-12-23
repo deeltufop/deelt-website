@@ -3,9 +3,11 @@
  * A mesma definição gera a planilha .xlsx (npm run planilha), os CSV de exemplo
  * em public/dados/ e é usada pelo site para ler e validar as linhas.
  *
+ * Colegiados têm planilha própria: ver src/config/planilha-colegiado.js.
+ *
  * Os NOMES das colunas são o contrato com o site: a ordem pode mudar, o nome não.
  */
-import { origens, orgaos } from "./colegiados.js";
+import { orgaosDepartamento } from "./colegiados.js";
 import { laboratorios } from "../data/laboratorios.js";
 import { horasInicio, horasFim } from "../scripts/horarios.js";
 
@@ -21,14 +23,15 @@ export const fontePlanilha = {
   googleSheetId: "1Yy8QwGOga-guXowU9tWV0mU1r-86lqqraDFgb5OQSHw"
 };
 
-export const abasAoVivo = ["reunioes"];
+/* Abas lidas do Google ao abrir a página (as demais são copiadas a cada push). */
+export const abasAoVivo = [];
 
 const SIM_NAO = ["sim", "não"];
 export const DIAS_SEMANA = ["Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado"];
 
 export const abas = {
   pessoas: {
-    descricao: "Um registro por pessoa. Participações em colegiados, NDE etc. ficam na aba funcoes.",
+    descricao: "Um registro por pessoa. Chefia, secretaria e equipes de laboratório ficam na aba funcoes; colegiado e NDE, na planilha do colegiado.",
     colunas: [
       { nome: "id", tipo: "texto", obrigatoria: true, nota: "Identificador único (sugestão: e-mail institucional)." },
       { nome: "nome", tipo: "texto", obrigatoria: true, ajustarMaiusculas: true },
@@ -49,7 +52,7 @@ export const abas = {
     descricao: "Uma linha por participação. A pessoa sai da página sozinha quando 'fim' passa; o histórico fica.",
     colunas: [
       { nome: "pessoa", tipo: "referencia", referencia: "pessoas.id", obrigatoria: true },
-      { nome: "orgao", tipo: "lista", opcoes: [...orgaos, ...orgaosLaboratorios], obrigatoria: true, nota: "Colegiado, NDE, chefia, secretaria ou o nome de um laboratório (equipe do laboratório)." },
+      { nome: "orgao", tipo: "lista", opcoes: [...orgaosDepartamento, ...orgaosLaboratorios], obrigatoria: true, nota: "Chefia, secretaria ou o nome de um laboratório (equipe do laboratório)." },
       { nome: "funcao", tipo: "texto", obrigatoria: true, ajustarMaiusculas: true, nota: "Ex.: Presidente, Membro titular, Representante discente, Coordenador do laboratório, Técnico, Monitor." },
       { nome: "inicio", tipo: "data" },
       { nome: "fim", tipo: "data", nota: "Vazio = mandato em vigor." }
@@ -83,32 +86,6 @@ export const abas = {
       { nome: "local", tipo: "texto", nota: "Ex.: Sala H304." },
       { nome: "inicio", tipo: "data" },
       { nome: "fim", tipo: "data", nota: "Último dia do semestre. Vazio = continua no site." }
-    ]
-  },
-  documentos: {
-    descricao: "Documentos e formulários. A página Formulários mostra só tipo = Formulário.",
-    colunas: [
-      { nome: "publicar", tipo: "lista", opcoes: SIM_NAO, obrigatoria: true },
-      { nome: "origem", tipo: "lista", opcoes: origens, obrigatoria: true },
-      { nome: "tipo", tipo: "lista", opcoes: ["Formulário", "Resolução", "Norma", "Modelo", "Documento"], obrigatoria: true },
-      { nome: "categoria", tipo: "texto", nota: "Igual a uma categoria da página Documentos do colegiado (ex.: TCC, Estágio)." },
-      { nome: "titulo", tipo: "texto", obrigatoria: true },
-      { nome: "descricao", tipo: "texto" },
-      { nome: "link", tipo: "link", obrigatoria: true },
-      { nome: "acesso", tipo: "lista", opcoes: ["Público", "Requer conta UFOP"] },
-      { nome: "data", tipo: "data" }
-    ]
-  },
-  reunioes: {
-    descricao: "Calendário de reuniões e atas dos colegiados.",
-    colunas: [
-      { nome: "orgao", tipo: "lista", opcoes: orgaos, obrigatoria: true },
-      { nome: "data", tipo: "data", obrigatoria: true },
-      { nome: "hora", tipo: "texto" },
-      { nome: "titulo", tipo: "texto", obrigatoria: true, nota: "Ex.: 5ª reunião ordinária." },
-      { nome: "local", tipo: "texto" },
-      { nome: "pauta", tipo: "link" },
-      { nome: "ata", tipo: "link" }
     ]
   }
 };

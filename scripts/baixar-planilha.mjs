@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { abas, abasAoVivo, fontePlanilha } from "../src/config/planilha.js";
+import { fontes, urlGoogle } from "../src/config/fontes.js";
 import { colunasAusentes, lerCsv } from "../src/scripts/csv.js";
 import { slug, urlFoto } from "../src/scripts/formatos.js";
 import { formatarCsv } from "./csv.mjs";
@@ -33,14 +33,23 @@ export function extensaoImagem(bytes) {
   throw new Error("Formato de imagem não suportado ou resposta não é uma imagem.");
 }
 
+/** Cópia da planilha do DEELT e, quando já têm ID, das planilhas dos colegiados. */
 export async function gerarCopia(pasta = PASTA) {
-  if (!fontePlanilha.googleSheetId) throw new Error("Configure o ID da planilha antes de gerar a cópia.");
-  const fotos = new Map();
-  await mkdir(join(pasta, "fotos"), { recursive: true });
+  const { deelt, ...colegiados } = fontes;
+  await copiarFonte(deelt, pasta);
+  // As abas ao vivo dos colegiados também são copiadas: são a reserva se o Google não responder.
+  for (const fonte of Object.values(colegiados)) if (fonte.googleSheetId) await copiarFonte({ ...fonte, aoVivo: [] }, pasta);
+}
 
-  for (const [nome, esquema] of Object.entries(abas)) {
-    if (abasAoVivo.includes(nome)) continue;
-    const url = `https://docs.google.com/spreadsheets/d/${fontePlanilha.googleSheetId}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(nome)}`;
+export async function copiarFonte(fonte, raiz) {
+  const pasta = join(raiz, fonte.pasta);
+  if (!fonte.googleSheetId) throw new Error("Configure o ID da planilha antes de gerar a cópia.");
+  const fotos = new Map();
+  await mkdir(fonte.abas.pessoas ? join(pasta, "fotos") : pasta, { recursive: true });
+
+  for (const [nome, esquema] of Object.entries(fonte.abas)) {
+    if (fonte.aoVivo.includes(nome)) continue;
+    const url = urlGoogle(fonte.googleSheetId, nome);
     const matriz = lerCsv((await baixar(url, `Aba ${nome}`, 10 * 1024 * 1024)).toString("utf8"));
     const cabecalho = (matriz[0] ?? []).map((coluna) => coluna.trim().toLowerCase());
     const faltando = colunasAusentes(esquema, cabecalho);
@@ -77,7 +86,7 @@ export async function gerarCopia(pasta = PASTA) {
     await writeFile(join(pasta, `${nome}.csv`), formatarCsv([colunas, ...linhas]), "utf8");
     console.log(`Aba ${nome}: ${linhas.length} registro(s).`);
   }
-  console.log(`Cópia gerada com ${fotos.size} foto(s).`);
+  console.log(`Cópia ${fonte.pasta || "do departamento"} gerada com ${fotos.size} foto(s).`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

@@ -19,11 +19,11 @@ const formatar = (coluna, valor) => {
   return valor ?? "";
 };
 
-export function escreverCsvs(abas, dadosPorAba) {
-  mkdirSync(PASTA, { recursive: true });
+export function escreverCsvs(abas, dadosPorAba, pasta = PASTA) {
+  mkdirSync(pasta, { recursive: true });
   for (const [nome, aba] of Object.entries(abas)) {
     const linhas = [aba.colunas.map((c) => c.nome)];
     for (const linha of dadosPorAba[nome] ?? []) linhas.push(aba.colunas.map((c) => formatar(c, linha[c.nome])));
-    writeFileSync(`${PASTA}/${nome}.csv`, formatarCsv(linhas));
+    writeFileSync(`${pasta.replace(/\/$/, "")}/${nome}.csv`, formatarCsv(linhas));
   }
 }

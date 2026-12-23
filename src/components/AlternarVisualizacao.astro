@@ -1,23 +1,30 @@
 ---
 /*
- * Alterna uma lista entre "cards" e "linhas" (lista compacta).
+ * Alterna o conteúdo entre duas visualizações. Padrão: "cards" e "linhas" (lista compacta).
+ * Outras opções vão em "modos"; a primeira é a inicial. Ex.: calendário e lista, em CalendarioReunioes.astro.
  * Envolve a lista: <AlternarVisualizacao chave="docentes"> …lista… </AlternarVisualizacao>
- * O CSS de cada lista em modo linhas fica em global.css ([data-visualizacao="linhas"]).
+ * O CSS de cada lista em cada modo fica em global.css (ex.: [data-visualizacao="linhas"]).
  * A escolha fica guardada no navegador por "chave".
  */
-interface Props { chave: string; rotulo?: string }
-const { chave, rotulo = "Visualização" } = Astro.props;
+type Modo = "cards" | "linhas" | "calendario" | "lista";
+interface Props { chave: string; rotulo?: string; modos?: { id: Modo; rotulo: string }[] }
+const { chave, rotulo = "Visualização", modos: opcoes = [{ id: "cards", rotulo: "Cards" }, { id: "linhas", rotulo: "Linhas" }] } = Astro.props;
+const LINHAS = "M1 2h14v3H1zM1 6.5h14v3H1zM1 11h14v3H1z";
+const ICONES: Record<Modo, string> = {
+  cards: "M1 1h6v6H1zM9 1h6v6H9zM1 9h6v6H1zM9 9h6v6H9z",
+  linhas: LINHAS,
+  calendario: "M4 0h2v2h4V0h2v2h3v13H1V2h3zM3 6v7h10V6z",
+  lista: LINHAS
+};
 ---
-<div class="visualizacao" data-visualizacao="cards" data-chave-visualizacao={chave}>
+<div class="visualizacao" data-visualizacao={opcoes[0].id} data-chave-visualizacao={chave}>
   <div class="visualizacao-controle" role="group" aria-label={rotulo}>
-    <button type="button" data-modo="cards" aria-pressed="true">
-      <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="6" height="6" rx="1" /><rect x="9" y="1" width="6" height="6" rx="1" /><rect x="1" y="9" width="6" height="6" rx="1" /><rect x="9" y="9" width="6" height="6" rx="1" /></svg>
-      Cards
-    </button>
-    <button type="button" data-modo="linhas" aria-pressed="false">
-      <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="2" width="14" height="3" rx="1" /><rect x="1" y="6.5" width="14" height="3" rx="1" /><rect x="1" y="11" width="14" height="3" rx="1" /></svg>
-      Linhas
-    </button>
+    {opcoes.map((m, i) => (
+      <button type="button" data-modo={m.id} aria-pressed={i === 0 ? "true" : "false"}>
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d={ICONES[m.id]} /></svg>
+        {m.rotulo}
+      </button>
+    ))}
   </div>
   <slot />
 </div>
@@ -33,7 +40,7 @@ const { chave, rotulo = "Visualização" } = Astro.props;
       botoes.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.modo === modo)));
     };
     const salvo = ler(chave);
-    if (salvo === "cards" || salvo === "linhas") aplicar(salvo);
+    if (salvo && [...botoes].some((b) => b.dataset.modo === salvo)) aplicar(salvo);
     botoes.forEach((b) => b.addEventListener("click", () => { aplicar(b.dataset.modo!); gravar(chave, b.dataset.modo!); }));
   });
 </script>

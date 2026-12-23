@@ -2,11 +2,14 @@
 /*
  * Contêiner de uma lista alimentada pela planilha ou pelos índices Markdown.
  *
- *   tipo:    noticias | eventos | pessoas | integrantes | horarios | documentos
+ *   tipo:    noticias | eventos | pessoas | integrantes | horarios
+ *            e, da planilha de um colegiado (com "fonte"): membros | documentos | atendimento
+ *   fonte:   slug do colegiado, ex.: "coee"
  *   filtros: colunas e valores exigidos, ex.: { origem: "COEE" }
  */
 interface Props {
-  tipo: "noticias" | "eventos" | "pessoas" | "integrantes" | "horarios" | "documentos";
+  tipo: "noticias" | "eventos" | "pessoas" | "integrantes" | "horarios" | "membros" | "documentos" | "atendimento";
+  fonte?: string;
   filtros?: Record<string, string | string[]>;
   limite?: number;
   vazio?: string;
@@ -14,9 +17,9 @@ interface Props {
   semMonitores?: boolean;     // horarios: só a grade, sem os cards de monitores
   ocultarSeVazio?: string;    // seletor do bloco a esconder quando não houver dados (ex.: "section")
 }
-const { tipo, filtros = {}, limite, vazio, organizarDocentes = false, semMonitores = false, ocultarSeVazio } = Astro.props;
+const { tipo, fonte, filtros = {}, limite, vazio, organizarDocentes = false, semMonitores = false, ocultarSeVazio } = Astro.props;
 ---
-<div class="lista-planilha" data-lista={tipo} data-filtros={JSON.stringify(filtros)} data-limite={limite} data-vazio={vazio} data-organizar-docentes={organizarDocentes ? "true" : undefined} data-sem-monitores={semMonitores ? "true" : undefined} data-ocultar-se-vazio={ocultarSeVazio} aria-busy="true" aria-live="polite">
+<div class="lista-planilha" data-lista={tipo} data-fonte={fonte} data-filtros={JSON.stringify(filtros)} data-limite={limite} data-vazio={vazio} data-organizar-docentes={organizarDocentes ? "true" : undefined} data-sem-monitores={semMonitores ? "true" : undefined} data-ocultar-se-vazio={ocultarSeVazio} aria-busy="true" aria-live="polite">
   <p class="lista-carregando">Carregando…</p>
   <noscript><p class="lista-vazia">Ative o JavaScript para ver esta lista.</p></noscript>
 </div>

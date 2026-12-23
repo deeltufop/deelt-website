@@ -12,6 +12,7 @@ import { filtrarPublicacoes } from "./busca-publicacoes.js";
 
 import { AVATAR } from "./avatar.js";
 import { chave } from "./texto-planilha.js";
+import { agruparAtendimento, ordenarDocumentos, ordenarIntegrantes, papelIntegrante, vigente } from "./colegiado.js";
 import { faixas, diasGrade, montarGrade, corDisciplina, codigoDisciplina } from "./horarios.js";
 
 const filtrar = (linhas, filtros = {}) =>
@@ -44,10 +45,25 @@ const card = {
       <a href="${esc(d.link)}">${esc(d.titulo)}</a>
       <span class="item-documento-info">${esc(d.tipo)}${d.acesso === "Requer conta UFOP" ? ' · <span class="etiqueta etiqueta-restrito">Requer conta UFOP</span>' : ""}</span>
       ${d.descricao ? `<p>${esc(d.descricao)}</p>` : ""}
-    </li>`
+    </li>`,
+
+  atendimento: (s) => `
+    <section class="card-topico">
+      <h2>${esc(s.setor)}</h2>
+      ${s.responsavel ? `<p>${esc(s.responsavel)}</p>` : ""}
+      <ul class="atendimento-dados">
+        ${s.email ? `<li><a href="mailto:${esc(s.email)}">${esc(s.email)}</a></li>` : ""}
+        ${s.telefone ? `<li>Telefone: ${esc(s.telefone)}</li>` : ""}
+        ${s.whatsapp ? `<li>WhatsApp: ${esc(s.whatsapp)}</li>` : ""}
+        ${s.sala ? `<li>Sala ${esc(s.sala)}</li>` : ""}
+        ${s.horarios.map((h) => `<li>${esc(h)}</li>`).join("")}
+      </ul>
+    </section>`
 };
 
 /* ---------- Tipos de lista ---------- */
+
+const REPRESENTA_DEPARTAMENTO = /^[A-Z]+$/; // siglas (DEELT, DECEA…); discente e técnico já aparecem no papel
 
 const tipos = {
   noticias: async ({ filtros, limite }) => {
@@ -68,6 +84,30 @@ const tipos = {
   pessoas: async ({ filtros }) => {
     const linhas = filtrar(await carregarAba("pessoas"), filtros).sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR"));
     return { html: linhas.map((p) => card.pessoa(p, p.cargo)).join(""), total: linhas.length, classe: "grade-pessoas" };
+  },
+
+  /* Integrantes de um órgão do colegiado (planilha do colegiado). Quem também está na aba pessoas do
+     departamento, com o mesmo e-mail, ganha foto, sala e links; sem isso, o card sai só com o nome. */
+  membros: async ({ filtros, fonte }) => {
+    const [membros, pessoas] = await Promise.all([carregarAba("integrantes", fonte), carregarAba("pessoas").catch(() => [])]);
+    const linhas = ordenarIntegrantes(filtrar(membros, filtros).filter((m) => vigente(m, hojeIso())));
+    const html = linhas.map((m) => {
+      const p = m.email && pessoas.find((x) => chave(x.email) === chave(m.email));
+      return card.pessoa({ ...p, nome: m.nome, email: m.email, area: REPRESENTA_DEPARTAMENTO.test(m.representacao) ? m.representacao : "" }, papelIntegrante(m));
+    }).join("");
+    return { html, total: linhas.length, classe: "grade-pessoas" };
+  },
+
+  /* Contatos e horários do colegiado. O nome de quem coordena o curso vem da aba integrantes. */
+  atendimento: async ({ fonte }) => {
+    const [linhas, membros] = await Promise.all([carregarAba("atendimento", fonte), carregarAba("integrantes", fonte).catch(() => [])]);
+    const quem = (funcao) => membros.find((m) => m.funcao === funcao && vigente(m, hojeIso()))?.nome;
+    const setores = agruparAtendimento(linhas).map((s) => {
+      if (s.setor !== "Coordenação do curso" || s.responsavel) return s;
+      const nomes = [["Coordenador(a)", "coordenação"], ["Vice-coordenador(a)", "vice"]].map(([f, r]) => quem(f) && `${quem(f)} (${r})`).filter(Boolean);
+      return { ...s, responsavel: nomes.join(" e ") };
+    });
+    return { html: setores.map(card.atendimento).join(""), total: setores.length, classe: "grade-atendimento" };
   },
 
   /* Integrantes de um órgão: aba funcoes (vigentes) + aba pessoas. */
@@ -144,8 +184,8 @@ const tipos = {
     return { html, total: aulas.length + atendimentos.length, classe: "grade-horarios" };
   },
 
-  documentos: async ({ filtros }) => {
-    const linhas = filtrar(await carregarAba("documentos"), filtros).sort((a, b) => a.titulo.localeCompare(b.titulo, "pt-BR"));
+  documentos: async ({ filtros, fonte }) => {
+    const linhas = ordenarDocumentos(filtrar(await carregarAba("documentos", fonte), filtros));
     return { html: linhas.map(card.documentos).join(""), total: linhas.length, classe: "lista-documentos", tag: "ul" };
   }
 };
@@ -161,7 +201,7 @@ async function montar(el) {
       el.removeAttribute("aria-busy");
       return;
     }
-    const { html, total, classe, tag = "div" } = await tipos[lista]({ filtros, limite, semMonitores: el.dataset.semMonitores === "true" });
+    const { html, total, classe, tag = "div" } = await tipos[lista]({ filtros, limite, fonte: el.dataset.fonte, semMonitores: el.dataset.semMonitores === "true" });
     el.innerHTML = total ? `<${tag} class="${classe}">${html}</${tag}>` : `<p class="lista-vazia">${esc(vazio)}</p>`;
     // Sem dados: esconde o bloco inteiro (e o atalho que aponta para ele), se pedido.
     if (!total && el.dataset.ocultarSeVazio) {

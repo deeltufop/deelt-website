@@ -1,12 +1,13 @@
 import { test, mock } from "node:test";
 import assert from "node:assert/strict";
-import { mkdtemp, readFile, readdir, rmdir, unlink } from "node:fs/promises";
+import { mkdtemp, readFile, readdir, rm, rmdir, unlink } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { abas, abasAoVivo } from "../src/config/planilha.js";
+import { abas } from "../src/config/planilha.js";
+import { fontes } from "../src/config/fontes.js";
 import { lerCsv } from "../src/scripts/csv.js";
 import { formatarCsv } from "./csv.mjs";
-import { gerarCopia } from "./baixar-planilha.mjs";
+import { copiarFonte, gerarCopia } from "./baixar-planilha.mjs";
 
 test("copia abas estáticas e fotos ativas sem baixar as abas ao vivo", async () => {
   const pasta = await mkdtemp(join(tmpdir(), "deelt-copia-"));
@@ -35,7 +36,7 @@ test("copia abas estáticas e fotos ativas sem baixar as abas ao vivo", async ()
     assert.equal(matriz[0].includes("extra"), false);
     assert.equal(requisicoes.filter((url) => url === "https://example.org/foto.png").length, 1);
     assert.equal(requisicoes.some((url) => url.includes("privada.png")), false);
-    assert.equal(requisicoes.some((url) => abasAoVivo.includes(new URL(url).searchParams.get("sheet"))), false);
+    assert.deepEqual(requisicoes.map((url) => new URL(url).searchParams.get("sheet")).filter(Boolean), Object.keys(abas));
     assert.equal((await readFile(join(pasta, matriz[1][foto]))).equals(png), true);
   } finally {
     fetch.mock.restore();
@@ -72,5 +73,22 @@ test("interrompe a cópia se uma foto ativa não puder ser baixada", async () =>
     fetch.mock.restore();
     await rmdir(join(pasta, "fotos"));
     await rmdir(pasta);
+  }
+});
+
+test("copia a planilha de um colegiado com ID, inclusive a aba ao vivo, sem exigir fotos", async () => {
+  const pasta = await mkdtemp(join(tmpdir(), "deelt-copia-colegiado-"));
+  const fonte = { ...fontes.coee, googleSheetId: "teste", aoVivo: [] };
+  const fetch = mock.method(globalThis, "fetch", async (url) => {
+    const colunas = fonte.abas[new URL(url).searchParams.get("sheet")].colunas.map((c) => c.nome);
+    return new Response(formatarCsv([colunas]));
+  });
+  try {
+    await copiarFonte(fonte, pasta);
+    const arquivos = await readdir(join(pasta, "colegiados/coee"));
+    assert.deepEqual(arquivos.sort(), ["atendimento.csv", "documentos.csv", "integrantes.csv", "reunioes.csv"]);
+  } finally {
+    fetch.mock.restore();
+    await rm(pasta, { recursive: true, force: true });
   }
 });

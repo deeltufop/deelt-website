@@ -61,28 +61,47 @@ npm run planilha:baixar  # baixa a cópia da planilha do Google para public/dado
 | Menu, páginas, o que é estático ou planilha | `src/config/navegacao.js` |
 | Endereço, contatos, links do topo/rodapé, acesso rápido, destaque | `src/config/site.js` |
 | Chefe, subchefe e secretário(a) | aba `funcoes` da planilha, órgãos `Chefia DEELT` e `Secretaria DEELT` |
-| Colegiados (criar um novo, categorias de documentos) | `src/config/colegiados.js` |
+| Colegiados (criar um novo, categorias de documentos, regras de TCC, estágio etc.) | `src/config/colegiados.js` |
+| Integrantes, reuniões, documentos e atendimento do COEE e do NDE | planilha do colegiado (`planilha/base-coee.xlsx`, ver *Planilha*) |
 | Cursos (criar um novo, dados, áreas de atuação, abas) | `src/config/cursos.js`; textos das abas de Engenharia Elétrica e da pós em `src/data/ensino.js` |
-| Colunas da planilha | `src/config/planilha.js` → depois `npm run planilha` |
-| Ligar a planilha do Google | `googleSheetId` em `src/config/planilha.js` |
+| Colunas da planilha do DEELT | `src/config/planilha.js` → depois `npm run planilha` |
+| Colunas da planilha dos colegiados | `src/config/planilha-colegiado.js`, e a mesma mudança na planilha |
+| Ligar a planilha do Google | DEELT: `googleSheetId` em `src/config/planilha.js`; COEE: `planilha.googleSheetId` em `src/config/colegiados.js` |
 | Cores e visual | `src/styles/global.css` |
 | Cores e nomes das áreas dos docentes | variáveis `--area-*` em `src/styles/global.css` e nomes em `src/config/areas-docentes.js` |
 | Laboratórios (criar um novo, descrição, equipamentos, responsáveis, documentos) | `src/data/laboratorios.js`: um registro por laboratório; com `slug`, as abas são geradas sozinhas (dados fixos até existir aba na planilha) |
 | Maquete 3D do campus (blocos, ambientes, tour) | projeto da maquete (`src/dados.js` de lá); depois copie o `dist/icea3d.js` dele para `public/maquete/`. O endereço do arquivo fica em `maquete`, em `src/config/site.js`; o componente é `src/components/Maquete3D.astro` |
-| Alternar cards/linhas | `src/components/AlternarVisualizacao.astro` + regras `[data-visualizacao="linhas"]` em `global.css` |
+| Alternar cards/linhas ou calendário/lista | `src/components/AlternarVisualizacao.astro` + regras `[data-visualizacao="linhas"]` em `global.css` |
 | Cards das listas (notícia, pessoa, documento…) | `src/scripts/listas.js` |
 
 ## Planilha
+
+São duas, uma por secretaria, e cada informação fica em uma só:
+
+| | DEELT | COEE e NDE |
+|---|---|---|
+| Abas | `pessoas`, `funcoes`, `turmas`, `monitorias` | `integrantes`, `reunioes`, `documentos`, `atendimento` |
+| Arquivo | `planilha/base-deelt.xlsx` | `planilha/base-coee.xlsx` |
+
+### COEE e NDE
+
+- **Enquanto não houver ID do Google**, o site usa `planilha/base-coee.xlsx`: edite, salve, faça commit e push. O `npm run dev` e o build leem o arquivo sozinhos, sem comando extra. Coluna ou aba faltando interrompe o build com o nome do que falta.
+- **Para ligar o Google:** suba o `.xlsx` no Drive, abra como Planilha Google, compartilhe como "qualquer pessoa com o link pode ver" e cole o ID em `planilha.googleSheetId`, em `src/config/colegiados.js`. A partir daí o `.xlsx` do repositório deixa de ser usado no site publicado.
+- Com o ID, `integrantes`, `documentos` e `atendimento` são copiadas a cada push. Só `reunioes` é lida ao vivo; se o Google não responder, vale a cópia do último deploy.
+- Integrante com mandato vencido (`fim`) sai do site sozinho. Se o e-mail dele também estiver na aba `pessoas` do DEELT, o card mostra foto, sala e links.
+- `npm run planilha` **não** mexe em `base-coee.xlsx`.
+
+### DEELT
 
 - `planilha/base-deelt.xlsx`: planilha para subir no Google Planilhas.
 - `npm run planilha`: gera de novo o .xlsx e os CSV de exemplo (`public/dados/`) a partir do esquema. **Sobrescreve o .xlsx.**
 - `npm run planilha:csv`: atualiza os CSV de `public/dados/` com o que foi preenchido no .xlsx, para testar localmente.
 
-No site publicado, somente `reunioes` é lida ao vivo da planilha, com CSV de `public/dados/` como fallback. As demais abas e as fotos de pessoas ativas são copiadas durante o deploy e servidas pelo próprio site. A cópia contém as colunas conhecidas do esquema e é pública; não coloque dados confidenciais na planilha.
+No site publicado, todas as abas do DEELT e as fotos de pessoas ativas são copiadas durante o deploy e servidas pelo próprio site. A cópia contém as colunas conhecidas do esquema e é pública; não coloque dados confidenciais na planilha.
 
-A cada push na `main`, o deploy atualiza essa cópia. Para atualizar sem alterar código, no GitHub abra **Actions → Publicar no GitHub Pages → Run workflow**, selecione `main` e execute. Se a planilha ou alguma foto ativa não puder ser baixada, a publicação falha e a versão anterior continua no ar. A cópia faz parte do site publicado, não é um backup histórico no repositório.
+A cada push na `main`, o deploy atualiza a cópia das duas planilhas. Para atualizar sem alterar código, no GitHub abra **Actions → Publicar no GitHub Pages → Run workflow**, selecione `main` e execute. Se a planilha ou alguma foto ativa não puder ser baixada, a publicação falha e a versão anterior continua no ar. A cópia faz parte do site publicado, não é um backup histórico no repositório.
 
-No desenvolvimento local (`npm run dev`), todas as abas continuam sendo lidas ao vivo. Para testar a cópia localmente, rode `npm run planilha:baixar` e depois, no PowerShell, `$env:PUBLIC_COPIA_PLANILHA="true"; npm run build`. A cópia gerada em `public/dados/copia/` é ignorada pelo Git.
+No desenvolvimento local (`npm run dev`), as planilhas que têm ID do Google são lidas ao vivo. Para testar a cópia localmente, rode `npm run planilha:baixar` e depois, no PowerShell, `$env:PUBLIC_COPIA_PLANILHA="true"; npm run build`. A cópia gerada em `public/dados/copia/` é ignorada pelo Git.
 
 Na aba `pessoas`, a coluna `foto` aceita um link direto de imagem ou um link de compartilhamento de arquivo do Google Drive. No Drive, permita a visualização por qualquer pessoa com o link. Para a cópia no deploy, as fotos devem ser PNG, JPEG, GIF ou WebP, com até 10 MB.
 
@@ -143,7 +162,7 @@ Nas notícias, `data_expiracao` é opcional: em branco, a notícia não expira. 
 
 ```
 plan/        plano (plan.md) e wireframes (.drawio)
-planilha/    planilha .xlsx e linhas de exemplo
+planilha/    planilhas .xlsx (DEELT e COEE) e linhas de exemplo do DEELT
 scripts/     geração da planilha e dos CSV
 public/dados CSV de exemplo (mesmas colunas da planilha)
 src/config/  fontes únicas: site, navegação, colegiados, planilha

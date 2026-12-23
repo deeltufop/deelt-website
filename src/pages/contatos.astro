@@ -2,6 +2,7 @@
 import Secao from "../layouts/Secao.astro";
 import { href } from "../scripts/caminhos.js";
 import { site } from "../config/site.js";
+import { colegiados } from "../config/colegiados.js";
 import ContatoSecretaria from "../components/ContatoSecretaria.astro";
 ---
 <Secao caminho="contatos/" descricao="Secretaria, chefia e endereço do departamento.">
@@ -15,5 +16,6 @@ import ContatoSecretaria from "../components/ContatoSecretaria.astro";
     <iframe class="mapa" title="Mapa do ICEA" src={site.endereco.mapaEmbed} loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
   </div>
   <p><a class="link-seta" href={href("departamento/chefia-e-secretaria/")}>Chefia e secretaria do departamento →</a></p>
+  {colegiados.map((c) => <p><a class="link-seta" href={href(`colegiados/${c.slug}/atendimento/`)}>{c.nome} ({c.sigla}): contatos e atendimento →</a></p>)}
 
 </Secao>

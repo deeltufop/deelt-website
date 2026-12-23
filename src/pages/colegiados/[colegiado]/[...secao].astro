@@ -15,6 +15,9 @@ export function getStaticPaths() {
   })));
 }
 const { c, s } = Astro.props;
+const fonte = c.slug; // planilha do colegiado (src/config/fontes.js)
+const categorias = c.categoriasDocumentos.filter((cat) => !cat.pagina);
+const daPaginaReunioes = c.categoriasDocumentos.filter((cat) => cat.pagina === "reunioes");
 const caminho = `colegiados/${c.slug}/${s.caminho}`;
 ---
 <Secao caminho={caminho} titulo={s.id === "noticias" ? c.nome : `${s.rotulo} · ${c.sigla}`}
@@ -27,15 +30,16 @@ const caminho = `colegiados/${c.slug}/${s.caminho}`;
 
   {s.id === "documentos" && <>
     <nav class="atalhos-ancora" aria-label="Categorias">
-      {c.categoriasDocumentos.map((cat) => <a href={`#${cat.id}`}>{cat.rotulo}</a>)}
+      {categorias.map((cat) => <a href={`#${cat.id}`}>{cat.rotulo}</a>)}
     </nav>
-    {c.categoriasDocumentos.map((cat) => (
+    {categorias.map((cat) => (
       <details class="sanfona" id={cat.id}>
         <summary>{cat.rotulo}{cat.codigo && <span class="sanfona-codigo">{cat.codigo}</span>}</summary>
         <div class="sanfona-corpo">
           <p>{cat.orientacao}</p>
+          {cat.regras && <><h3>Regras principais</h3><ul class="sanfona-regras">{cat.regras.map((r) => <li>{r}</li>)}</ul></>}
           <h3>Documentos</h3>
-          <ListaPlanilha tipo="documentos" filtros={{ origem: c.sigla, categoria: cat.rotulo }} vazio="Nenhum documento nesta categoria." />
+          <ListaPlanilha tipo="documentos" fonte={fonte} filtros={{ assunto: cat.rotulo }} vazio="Nenhum documento nesta categoria." />
         </div>
       </details>
     ))}
@@ -49,16 +53,25 @@ const caminho = `colegiados/${c.slug}/${s.caminho}`;
   {s.id === "integrantes" && c.orgaosIntegrantes.map((o) => <>
     <h2 class="subtitulo">{o.titulo}</h2>
     {o.descricao && <p class="texto-apoio texto-orgao">{o.descricao}</p>}
-    <ListaPlanilha tipo="integrantes" filtros={{ orgao: o.orgao }} vazio="Nenhum integrante cadastrado." />
+    <ListaPlanilha tipo="membros" fonte={fonte} filtros={{ orgao: o.orgao }} vazio="Nenhum integrante cadastrado." />
   </>)}
 
   {s.id === "reunioes" && <>
-    <p class="texto-apoio">O calendário de reuniões ordinárias é aprovado a cada semestre e pode sofrer alterações.</p>
-    <CalendarioReunioes orgao={c.sigla} />
+    <p class="texto-apoio">{c.textoReunioes}</p>
+    <CalendarioReunioes fonte={fonte} principal={c.sigla} />
+    {daPaginaReunioes.map((cat) => <section>
+      <h2 class="subtitulo">Atas e outros documentos</h2>
+      <ListaPlanilha tipo="documentos" fonte={fonte} filtros={{ assunto: cat.rotulo }} ocultarSeVazio="section" vazio="Nenhum documento." />
+    </section>)}
   </>}
 
   {s.id === "formularios" && <>
     <p class="texto-apoio">Todos os formulários do {c.sigla}. Eles também aparecem, por categoria, em Documentos.</p>
-    <ListaPlanilha tipo="documentos" filtros={{ origem: c.sigla, tipo: "Formulário" }} vazio="Nenhum formulário publicado." />
+    <ListaPlanilha tipo="documentos" fonte={fonte} filtros={{ tipo: "Formulário" }} vazio="Nenhum formulário publicado." />
+  </>}
+
+  {s.id === "atendimento" && <>
+    <p class="texto-apoio">Quem procurar, como e quando.</p>
+    <ListaPlanilha tipo="atendimento" fonte={fonte} vazio="Contatos ainda não cadastrados." />
   </>}
 </Secao>

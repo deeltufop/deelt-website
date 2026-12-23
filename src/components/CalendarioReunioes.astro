@@ -1,9 +1,12 @@
 ---
-/* Calendário de reuniões de um órgão (aba "reunioes" da planilha), montado no navegador. */
-interface Props { orgao: string }
-const { orgao } = Astro.props;
+/* Reuniões de um colegiado (aba "reunioes" da planilha dele), em calendário ou em lista, montadas no navegador. */
+import AlternarVisualizacao from "./AlternarVisualizacao.astro";
+interface Props { fonte: string; principal: string }
+const { fonte, principal } = Astro.props; // principal: órgão que não precisa ser citado no título
 ---
-<div class="calendario" data-calendario={orgao} aria-busy="true">
+<AlternarVisualizacao chave="reunioes" rotulo="Visualização das reuniões" modos={[{ id: "calendario", rotulo: "Calendário" }, { id: "lista", rotulo: "Lista" }]}>
+<div data-calendario={fonte} data-principal={principal} aria-busy="true">
+<div class="calendario">
   <div class="calendario-painel">
     <div class="calendario-cabecalho">
       <h2 class="calendario-mes" aria-live="polite">Carregando…</h2>
@@ -21,24 +24,51 @@ const { orgao } = Astro.props;
     <div class="calendario-itens"></div>
   </div>
 </div>
+<div class="reunioes-lista"></div>
+</div>
+</AlternarVisualizacao>
 <script>
   import { carregarAba } from "../scripts/planilha.js";
   import { esc, dataLonga, partesData, hojeIso } from "../scripts/formatos.js";
+  import { horaCurta, tituloReuniao } from "../scripts/colegiado.js";
 
   document.querySelectorAll<HTMLElement>("[data-calendario]").forEach(async (raiz) => {
-    const orgao = raiz.dataset.calendario;
+    const { calendario: fonte, principal } = raiz.dataset;
     const titulo = raiz.querySelector<HTMLElement>(".calendario-mes")!;
     const dias = raiz.querySelector<HTMLElement>(".calendario-dias")!;
     const itens = raiz.querySelector<HTMLElement>(".calendario-itens")!;
+    const lista = raiz.querySelector<HTMLElement>(".reunioes-lista")!;
     let reunioes: Record<string, string>[] = [];
+    let erro = "";
     try {
-      reunioes = (await carregarAba("reunioes")).filter((r) => r.orgao === orgao).sort((a, b) => a.data.localeCompare(b.data));
+      reunioes = (await carregarAba("reunioes", fonte))
+        .map((r: Record<string, string>) => ({ ...r, titulo: `${tituloReuniao(r)}${r.orgao === principal ? "" : ` · ${r.orgao}`}` })).sort((a, b) => a.data.localeCompare(b.data));
     } catch {
-      itens.innerHTML = '<p class="lista-vazia lista-erro">Não foi possível carregar as reuniões.</p>';
+      erro = '<p class="lista-vazia lista-erro">Não foi possível carregar as reuniões.</p>';
     }
     // Começa no mês da próxima reunião (ou no mês atual).
-    const proxima = reunioes.find((r) => r.data >= hojeIso());
+    const proxima = reunioes.find((r) => r.data >= hojeIso() && !["Adiada", "Cancelada", "Não realizada"].includes(r.situacao));
     let [ano, mes] = (proxima?.data ?? hojeIso()).split("-").map(Number);
+
+    const cartao = (r: Record<string, string>, id = "") => {
+      const p = partesData(r.data);
+      return `<article class="reuniao"${id && ` id="${id}"`}>
+          <div class="data-bloco"><strong>${p.dia}</strong><span>${p.mes}</span></div>
+          <div><h3>${esc(r.titulo)}${r.situacao ? ` <span class="etiqueta${r.situacao === "Confirmada" ? "" : " etiqueta-restrito"}">${esc(r.situacao)}</span>` : ""}</h3>
+            <p class="card-meta">${dataLonga(r.data)}${r.hora ? ` · ${esc(horaCurta(r.hora))}` : ""}${r.formato ? ` · ${esc(r.formato)}` : ""}</p>
+            <p class="reuniao-links">${r.pauta ? `<a href="${esc(r.pauta)}">Pauta ↗</a>` : ""}${r.ata ? `<a href="${esc(r.ata)}">Ata ↗</a>` : ""}</p>
+          </div></article>`;
+    };
+
+    // Lista: próximas em ordem de data; as que já passaram ficam recolhidas, da mais recente para a mais antiga.
+    const montarLista = () => {
+      const proximas = reunioes.filter((r) => r.data >= hojeIso());
+      const anteriores = reunioes.filter((r) => r.data < hojeIso()).reverse();
+      const cartoes = (l: Record<string, string>[]) => `<div class="calendario-itens">${l.map((r) => cartao(r)).join("")}</div>`;
+      lista.innerHTML = erro || `<h2 class="subtitulo">Próximas reuniões</h2>
+        ${proximas.length ? cartoes(proximas) : '<p class="lista-vazia">Nenhuma reunião marcada.</p>'}
+        ${anteriores.length ? `<details class="reunioes-anteriores"><summary>Reuniões anteriores (${anteriores.length})</summary>${cartoes(anteriores)}</details>` : ""}`;
+    };
 
     const desenhar = () => {
       const chave = `${ano}-${String(mes).padStart(2, "0")}`;
@@ -55,15 +85,7 @@ const { orgao } = Astro.props;
           : `<span class="dia${iso === hojeIso() ? " hoje" : ""}">${d}</span>`;
       }
       dias.innerHTML = html;
-      itens.innerHTML = doMes.length ? doMes.map((r) => {
-        const p = partesData(r.data);
-        return `<article class="reuniao" id="reuniao-${r.data}">
-          <div class="data-bloco"><strong>${p.dia}</strong><span>${p.mes}</span></div>
-          <div><h3>${esc(r.titulo)}</h3>
-            <p class="card-meta">${dataLonga(r.data)}${r.hora ? ` · ${esc(r.hora)}` : ""}${r.local ? ` · ${esc(r.local)}` : ""}</p>
-            <p class="reuniao-links">${r.pauta ? `<a href="${esc(r.pauta)}">Pauta ↗</a>` : ""}${r.ata ? `<a href="${esc(r.ata)}">Ata ↗</a>` : '<span class="card-meta">Ata ainda não publicada</span>'}</p>
-          </div></article>`;
-      }).join("") : '<p class="lista-vazia">Nenhuma reunião neste mês.</p>';
+      itens.innerHTML = erro || doMes.map((r) => cartao(r, `reuniao-${r.data}`)).join("") || '<p class="lista-vazia">Nenhuma reunião neste mês.</p>';
     };
 
     raiz.addEventListener("click", (ev) => {
@@ -74,6 +96,7 @@ const { orgao } = Astro.props;
       desenhar();
     });
     desenhar();
+    montarLista();
     raiz.removeAttribute("aria-busy");
   });
 </script>

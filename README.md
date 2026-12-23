@@ -33,7 +33,7 @@ O antigo site do Colegiado do Curso de Engenharia Elétrica (COEE) foi incorpora
 | 🎓 **Ensino** | Graduação em Engenharia Elétrica, cursos tecnólogos e pós-graduação |
 | 🔬 **Pesquisa** | Iniciação científica, grupos de pesquisa, publicações e laboratórios de pesquisa |
 | 🤝 **Extensão** | Editais, projetos e links de extensão |
-| 📋 **Colegiados** | Notícias, documentos, integrantes, calendário de reuniões e formulários de cada colegiado |
+| 📋 **Colegiados** | Notícias, documentos, integrantes, calendário de reuniões, formulários e atendimento de cada colegiado |
 | 📰 **Comunicação** | Todas as notícias e eventos, com busca e filtros |
 | 📍 **Contatos** | Secretaria, chefia, endereço e mapa |
 
@@ -57,7 +57,7 @@ Quer conhecer o espaço antes de ir? Clique em **Ver em 360°** e passeie pelo l
 
 ## 📋 Colegiados sem mistério
 
-Cada colegiado tem as mesmas abas: **Notícias**, **Documentos**, **Integrantes**, **Reuniões** e **Formulários**. Em *Documentos*, as orientações de TCC, estágio, extensão, atividades extracurriculares, aproveitamento de estudos e ênfase ficam organizadas por assunto. Em *Reuniões*, um calendário mostra as datas, com pauta e ata de cada encontro.
+Cada colegiado tem as mesmas abas: **Notícias**, **Documentos**, **Integrantes**, **Reuniões**, **Formulários** e **Atendimento**. Em *Documentos*, as orientações de TCC, estágio, extensão, atividades extracurriculares, aproveitamento de estudos e ênfase ficam organizadas por assunto. Em *Reuniões*, um calendário mostra as datas, com pauta e ata de cada encontro.
 
 <p align="center">
   <a href="docs/readme/colegiado-reunioes.jpg"><img src="docs/readme/colegiado-reunioes.jpg" alt="Calendário de reuniões do COEE" width="85%"></a>
@@ -69,7 +69,7 @@ Cada colegiado tem as mesmas abas: **Notícias**, **Documentos**, **Integrantes*
 
 Quem mantém o site não precisa programar:
 
-- 👥 **Pessoas, funções, documentos, reuniões e catálogos** vêm de uma **planilha do Google**, preenchida pela secretaria.
+- 👥 **Pessoas, funções e horários** vêm da **planilha do departamento**; **integrantes, reuniões, documentos e atendimento** do colegiado vêm da **planilha do COEE**. Cada secretaria preenche a sua.
 - 📰 **Notícias e eventos** são escritos no Google Docs, baixados em Markdown e enviados ao GitHub. O site é publicado sozinho em seguida.
 - 🏗️ **Textos fixos** (história, cursos, laboratórios) ficam no próprio repositório e mudam a cada publicação.
 

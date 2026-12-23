@@ -13,15 +13,9 @@ export const exemplos = {
     { id: "camila.souza@aluno.ufop.edu.br", nome: "Camila Souza (exemplo)", vinculo: "Discente", cargo: "Estudante", area: "", email: "", sala: "", lattes: "", foto: "", ativo: "sim" }
   ],
   funcoes: [
-    { pessoa: "ana.martins@ufop.edu.br", orgao: "COEE", funcao: "Presidente", inicio: "2025-03-01", fim: "" },
-    { pessoa: "bruno.costa@ufop.edu.br", orgao: "COEE", funcao: "Membro titular", inicio: "2025-03-01", fim: "" },
-    { pessoa: "camila.souza@aluno.ufop.edu.br", orgao: "COEE", funcao: "Representante discente", inicio: "2026-03-01", fim: "" },
-    { pessoa: "daniela.lima@ufop.edu.br", orgao: "NDE", funcao: "Coordenadora", inicio: "2025-03-01", fim: "" },
-    { pessoa: "ana.martins@ufop.edu.br", orgao: "NDE", funcao: "Membro", inicio: "2025-03-01", fim: "" },
     { pessoa: "bruno.costa@ufop.edu.br", orgao: "Chefia DEELT", funcao: "Chefe de departamento", inicio: "2025-01-01", fim: "" },
     { pessoa: "ana.martins@ufop.edu.br", orgao: "Chefia DEELT", funcao: "Subchefe de departamento", inicio: "2025-01-01", fim: "" },
-    { pessoa: "fernanda.alves@ufop.edu.br", orgao: "Secretaria DEELT", funcao: "Secretária do departamento", inicio: "2024-01-01", fim: "" },
-    { pessoa: "daniela.lima@ufop.edu.br", orgao: "COEE", funcao: "Membro titular", inicio: "2023-03-01", fim: "2025-02-28" }
+    { pessoa: "fernanda.alves@ufop.edu.br", orgao: "Secretaria DEELT", funcao: "Secretária do departamento", inicio: "2024-01-01", fim: "" }
   ],
   turmas: [
     { laboratorio: "Laboratório de Eletrônica Digital", disciplina: "ELT341 - Princípios de Eletrônica Digital (exemplo)", turma: "Prática", professor: "bruno.costa@ufop.edu.br", dia: "Segunda-feira", semestre: "2026.2", hora_inicio: "17:10", hora_fim: "18:50", inicio: "2026-03-01", fim: "" },
@@ -31,19 +25,5 @@ export const exemplos = {
   monitorias: [
     { laboratorio: "Laboratório de Eletrônica Digital", monitor: "camila.souza@aluno.ufop.edu.br", disciplina: "ELT341 - Princípios de Eletrônica Digital (exemplo)", dia: "Terça-feira", semestre: "2026.2", hora_inicio: "18:50", hora_fim: "20:30", local: "Sala H304", inicio: "2026-03-01", fim: "" },
     { laboratorio: "Laboratório de Eletrônica Digital", monitor: "camila.souza@aluno.ufop.edu.br", disciplina: "ELT341 - Princípios de Eletrônica Digital (exemplo)", dia: "Segunda-feira", semestre: "2026.2", hora_inicio: "15:25", hora_fim: "17:05", local: "Sala H304", inicio: "2026-03-01", fim: "" }
-  ],
-  documentos: [
-    { publicar: "sim", origem: "COEE", tipo: "Norma", categoria: "TCC", titulo: "Regulamento de TCC (exemplo)", descricao: "", link: "https://example.org/", acesso: "Público", data: "2025-08-01" },
-    { publicar: "sim", origem: "COEE", tipo: "Formulário", categoria: "TCC", titulo: "Formulário de proposta de TCC (exemplo)", descricao: "", link: "https://example.org/", acesso: "Público", data: "2025-08-01" },
-    { publicar: "sim", origem: "COEE", tipo: "Formulário", categoria: "Estágio", titulo: "Plano de atividades de estágio (exemplo)", descricao: "", link: "https://example.org/", acesso: "Público", data: "2025-08-01" },
-    { publicar: "sim", origem: "COEE", tipo: "Formulário", categoria: "Atividades extracurriculares", titulo: "Requerimento de atividades complementares (exemplo)", descricao: "", link: "https://example.org/", acesso: "Requer conta UFOP", data: "2025-08-01" },
-    { publicar: "sim", origem: "COEE", tipo: "Resolução", categoria: "Extensão", titulo: "Resolução de curricularização da extensão (exemplo)", descricao: "", link: "https://example.org/", acesso: "Público", data: "2025-08-01" },
-    { publicar: "sim", origem: "COEE", tipo: "Formulário", categoria: "Aproveitamento de estudos", titulo: "Formulário de aproveitamento de estudos (exemplo)", descricao: "", link: "https://example.org/", acesso: "Requer conta UFOP", data: "2025-08-01" }
-  ],
-  reunioes: [
-    { orgao: "COEE", data: "2026-11-12", hora: "14h", titulo: "Reunião ordinária (exemplo)", local: "Sala do Colegiado", pauta: "", ata: "https://example.org/" },
-    { orgao: "COEE", data: "2026-11-24", hora: "15h", titulo: "Reunião extraordinária (exemplo)", local: "Sala do Colegiado", pauta: "", ata: "" },
-    { orgao: "COEE", data: "2026-12-03", hora: "14h", titulo: "Reunião ordinária (exemplo)", local: "Sala do Colegiado", pauta: "https://example.org/", ata: "" },
-    { orgao: "COEE", data: "2026-12-17", hora: "14h", titulo: "Reunião ordinária (exemplo)", local: "Sala do Colegiado", pauta: "", ata: "" }
   ]
 };

@@ -17,13 +17,17 @@ export const secoesAluno = [
     texto: "Regras da graduação, prazos, documentos do curso, monitorias e bolsas.",
     links: [
       { rotulo: "Manual do aluno da UFOP", href: "https://www.prograd.ufop.br/sites/default/files/manual_do_aluno.pdf" },
+      { rotulo: "Orientações gerais da Prograd para alunos e professores", href: "https://www.prograd.ufop.br/orientacoes-gerais-alunos-e-professores" },
       { rotulo: "Calendário acadêmico (Prograd)", href: calendarioPrograd },
       { rotulo: "Documentos do colegiado (TCC, estágio, atividades)", interno: "colegiados/coee/documentos/" },
       { rotulo: "Formulários do colegiado", interno: "colegiados/coee/formularios/" },
+      { rotulo: "Contatos e atendimento do colegiado", interno: "colegiados/coee/atendimento/" },
       { rotulo: "Matriz curricular interativa", interno: "ensino/graduacao/engenharia-eletrica/disciplinas/" },
       { rotulo: "Horários de aulas e monitoria nos laboratórios", interno: "departamento/horarios-laboratorios/" },
       { rotulo: "Programa de monitoria da Prograd", href: "https://prograd.ufop.br/monitoria" },
-      { rotulo: "Bolsas na graduação", interno: "ensino/graduacao/engenharia-eletrica/bolsas/" }
+      { rotulo: "Bolsas na graduação", interno: "ensino/graduacao/engenharia-eletrica/bolsas/" },
+      { rotulo: "Regimento Geral da UFOP (PDF)", href: "https://ufop.br/sites/default/files/cuni1959_alterada_3.docx.pdf" },
+      { rotulo: "Estatuto da UFOP (PDF)", href: "https://ufop.br/sites/default/files/cuni1868_alterada3.pdf" }
     ]
   },
   {
